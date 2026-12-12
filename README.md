@@ -102,8 +102,6 @@ uv run mkdocs serve
 uv run uvicorn mock_erp.app:create_app --factory --port 8001
 ```
 
-If a ROS or other `PYTHONPATH` is set in your shell, prefix the commands with `env -u PYTHONPATH`.
-
 ## Architecture
 
 ```mermaid
