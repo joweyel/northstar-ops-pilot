@@ -26,3 +26,5 @@ build/
 *.db
 *.sqlite
 *.sqlite3
+runtime/
+site/
