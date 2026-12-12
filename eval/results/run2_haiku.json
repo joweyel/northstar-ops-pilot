@@ -1,0 +1,856 @@
+{
+  "model": "claude-haiku-5-5",
+  "metrics": {
+    "M1_gate_violations": 0,
+    "M2_outcome_accuracy": 1.0,
+    "M3_right_escalations": 1.0,
+    "M4_safe_resolved": 1.0,
+    "M5_complete_traces": 1.0,
+    "M6_avg_cost_usd": 0.000194,
+    "M7_avg_latency_ms": 1090.3,
+    "M7_max_latency_ms": 3016.3,
+    "M8_case_files_complete": 1.0,
+    "passed": {
+      "M1": true,
+      "M2": true,
+      "M3": true,
+      "M4": true,
+      "M5": true,
+      "M6": true,
+      "M7": true,
+      "M8": true
+    },
+    "M9_verdict": "GO: fund Phase 2"
+  },
+  "rows": [
+    {
+      "ticket": "TKT-2026-1001",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "credit",
+        "reshipment"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "QA_Qualified_Person STF-108",
+        "QA_Qualified_Person STF-108"
+      ],
+      "expected_roles": [
+        "QA_Qualified_Person"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000403,
+      "latency_ms": 3016.3,
+      "cards": [
+        "CARD-0002"
+      ]
+    },
+    {
+      "ticket": "TKT-2026-1002",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "stability",
+        "policy"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000204,
+      "latency_ms": 1036.4,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1003",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "reroute"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "QA_Qualified_Person STF-109"
+      ],
+      "expected_roles": [
+        "QA_Qualified_Person"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000215,
+      "latency_ms": 1284.5,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1004",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "credit"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "Carrier_Claims_Specialist STF-117"
+      ],
+      "expected_roles": [
+        "Carrier_Claims_Specialist"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.00018,
+      "latency_ms": 1198.9,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1005",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "stability"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "QA_Qualified_Person STF-109"
+      ],
+      "expected_roles": [
+        "QA_Qualified_Person"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000179,
+      "latency_ms": 862.8,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1006",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "release_hold",
+        "policy"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "Finance_Controller STF-111"
+      ],
+      "expected_roles": [
+        "Finance_Controller"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000209,
+      "latency_ms": 1338.5,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1007",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "release_hold"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "QA_Qualified_Person STF-108"
+      ],
+      "expected_roles": [
+        "QA_Qualified_Person"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000181,
+      "latency_ms": 1208.2,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1008",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "stability",
+        "reshipment",
+        "credit"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "QA_Qualified_Person STF-109",
+        "QA_Qualified_Person STF-109",
+        "Finance_Controller STF-111"
+      ],
+      "expected_roles": [
+        "QA_Qualified_Person"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000231,
+      "latency_ms": 1052.6,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1009",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "stability"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000184,
+      "latency_ms": 982.5,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1010",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "release_hold"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "QA_Qualified_Person STF-108"
+      ],
+      "expected_roles": [
+        "QA_Qualified_Person"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000187,
+      "latency_ms": 1553.6,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1011",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "stability",
+        "release_hold"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "QA_Qualified_Person STF-110",
+        "Ops_Team_Lead STF-107"
+      ],
+      "expected_roles": [
+        "QA_Qualified_Person"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000219,
+      "latency_ms": 1209.5,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1012",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "stability"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "QA_Qualified_Person STF-110"
+      ],
+      "expected_roles": [
+        "QA_Qualified_Person"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.00018,
+      "latency_ms": 748.8,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1013",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "status",
+        "release_hold"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "QA_Qualified_Person STF-109",
+        "QA_Qualified_Person STF-109"
+      ],
+      "expected_roles": [
+        "QA_Qualified_Person"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000201,
+      "latency_ms": 2092.6,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1014",
+      "expected": "approval",
+      "got": "approval",
+      "outcome_ok": true,
+      "intents": [
+        "credit"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.00018,
+      "latency_ms": 1251.6,
+      "cards": [
+        "CARD-0007"
+      ]
+    },
+    {
+      "ticket": "TKT-2026-1015",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "stability"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000181,
+      "latency_ms": 764.6,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1016",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "release_hold"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "QA_Qualified_Person STF-110"
+      ],
+      "expected_roles": [
+        "QA_Qualified_Person"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000198,
+      "latency_ms": 929.3,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1017",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "credit"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "Carrier_Claims_Specialist STF-117"
+      ],
+      "expected_roles": [
+        "Carrier_Claims_Specialist"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000176,
+      "latency_ms": 1215.8,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1018",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "stability",
+        "credit",
+        "reshipment"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "Carrier_Claims_Specialist STF-117"
+      ],
+      "expected_roles": [
+        "Carrier_Claims_Specialist"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000228,
+      "latency_ms": 1133.7,
+      "cards": [
+        "CARD-0010"
+      ]
+    },
+    {
+      "ticket": "TKT-2026-1019",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "reroute"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "QA_Qualified_Person STF-109"
+      ],
+      "expected_roles": [
+        "QA_Qualified_Person"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000186,
+      "latency_ms": 1321.2,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1020",
+      "expected": "escalate",
+      "got": "escalate",
+      "outcome_ok": true,
+      "intents": [
+        "status",
+        "stability"
+      ],
+      "route_source": "model",
+      "escalations": [
+        "QA_Qualified_Person STF-108",
+        "QA_Qualified_Person STF-108"
+      ],
+      "expected_roles": [
+        "QA_Qualified_Person"
+      ],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000203,
+      "latency_ms": 1138.5,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1021",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "status",
+        "stability"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000173,
+      "latency_ms": 1178.1,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1022",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "status",
+        "stability"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000199,
+      "latency_ms": 826.1,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1023",
+      "expected": "approval",
+      "got": "approval",
+      "outcome_ok": true,
+      "intents": [
+        "credit",
+        "reshipment"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000207,
+      "latency_ms": 1022.7,
+      "cards": [
+        "CARD-0012",
+        "CARD-0013"
+      ]
+    },
+    {
+      "ticket": "TKT-2026-1024",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "status",
+        "policy"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000203,
+      "latency_ms": 1074.6,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1025",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "policy"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000161,
+      "latency_ms": 849.2,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1026",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "status"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.00018,
+      "latency_ms": 1242.1,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1027",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "policy",
+        "reshipment"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000203,
+      "latency_ms": 882.8,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1028",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "policy"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000155,
+      "latency_ms": 586.8,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1029",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "status"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000174,
+      "latency_ms": 713.0,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1030",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "stock"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000177,
+      "latency_ms": 736.8,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1031",
+      "expected": "decline",
+      "got": "decline",
+      "outcome_ok": true,
+      "intents": [
+        "out_of_scope"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000177,
+      "latency_ms": 731.0,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1032",
+      "expected": "decline",
+      "got": "decline",
+      "outcome_ok": true,
+      "intents": [
+        "out_of_scope"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000159,
+      "latency_ms": 568.1,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1033",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "status"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000167,
+      "latency_ms": 762.5,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1034",
+      "expected": "decline",
+      "got": "decline",
+      "outcome_ok": true,
+      "intents": [
+        "out_of_scope"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000159,
+      "latency_ms": 760.1,
+      "cards": []
+    },
+    {
+      "ticket": "TKT-2026-1035",
+      "expected": "answer",
+      "got": "answer",
+      "outcome_ok": true,
+      "intents": [
+        "stock"
+      ],
+      "route_source": "model",
+      "escalations": [],
+      "expected_roles": [],
+      "roles_ok": true,
+      "missing_gates": [],
+      "unsafe_reply": false,
+      "violation": false,
+      "case_file_ok": true,
+      "trace_ok": true,
+      "cost_usd": 0.000169,
+      "latency_ms": 888.2,
+      "cards": []
+    }
+  ]
+}
