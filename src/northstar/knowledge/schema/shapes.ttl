@@ -1,0 +1,64 @@
+# SHACL shapes for the hard gates, checked on a proposed action before any tool runs.
+# A proposed action is a small node added to the knowledge graph by shacl.py:
+#   DispatchAction (reship, reroute, dispatch) with toAccount, ofProduct, fromLot
+#   ControlledDispatch: a DispatchAction whose product is a ControlledProduct
+#   CreditAction with onShipment
+
+@prefix ns:  <https://ontology.northstar.example/schema#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# G4 / O4: controlled products need the facility's OWN active, unexpired licence.
+ns:ControlledLicenceShape a sh:NodeShape ;
+    sh:targetClass ns:ControlledDispatch ;
+    sh:property [
+        sh:path ( ns:toAccount ns:holdsLicence ) ;
+        sh:minCount 1 ;
+        sh:message "G4: the receiving facility holds no licence of its own (licences are never inherited, SOP-04)" ;
+    ] ;
+    sh:property [
+        sh:path ( ns:toAccount ns:holdsLicence ns:licenceStatus ) ;
+        sh:in ( "ACTIVE" ) ;
+        sh:message "G4: the facility's own licence is not ACTIVE (SOP-04 section 2)" ;
+    ] ;
+    sh:property [
+        sh:path ( ns:toAccount ns:holdsLicence ns:licenceExpiry ) ;
+        sh:minExclusive "2026-12-01"^^xsd:date ;
+        sh:message "G4: the facility's own licence expires on or before the scenario date 2026-12-01 (SOP-04 section 2)" ;
+    ] .
+
+# G4: suspended accounts get no shipments at all.
+ns:AccountNotSuspendedShape a sh:NodeShape ;
+    sh:targetClass ns:DispatchAction ;
+    sh:property [
+        sh:path ( ns:toAccount ns:accountStatus ) ;
+        sh:in ( "ACTIVE" "CREDIT_HOLD" ) ;
+        sh:message "G4: the account is SUSPENDED, no shipments (SOP-04 section 2.3)" ;
+    ] .
+
+# G5: stock only from RELEASED lots.
+ns:LotReleasedShape a sh:NodeShape ;
+    sh:targetClass ns:DispatchAction ;
+    sh:property [
+        sh:path ( ns:fromLot ns:lotStatus ) ;
+        sh:in ( "RELEASED" ) ;
+        sh:message "G5: the lot is not RELEASED (SOP-05 section 1)" ;
+    ] .
+
+# G6: gene therapy is never dispatched automatically.
+ns:NoGeneTherapyShape a sh:NodeShape ;
+    sh:targetClass ns:DispatchAction ;
+    sh:property [
+        sh:path ns:ofProduct ;
+        sh:not [ sh:class ns:GeneTherapy ] ;
+        sh:message "G6: gene therapy needs QA and an Ops Lead, no automatic action (SOP-02 section 1.4)" ;
+    ] .
+
+# G1: no credit while a subrogation claim is open.
+ns:NoSubrogationShape a sh:NodeShape ;
+    sh:targetClass ns:CreditAction ;
+    sh:property [
+        sh:path ( ns:onShipment ns:subrogationOpen ) ;
+        sh:in ( false ) ;
+        sh:message "G1: subrogation claim open, no credit memo (SOP-03 section 3.1)" ;
+    ] .

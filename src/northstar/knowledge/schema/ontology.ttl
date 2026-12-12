@@ -1,0 +1,267 @@
+# Northstar BioLogistics ontology: schema (TBox), written by hand.
+# The instances (ABox) are generated from client_data by ontology.py.
+
+@prefix ns:   <https://ontology.northstar.example/schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# Customers
+# ---------------------------------------------------------------------------
+
+ns:Account a owl:Class ;
+    rdfs:label "Account" ;
+    rdfs:comment "Any customer in accounts.csv." .
+
+ns:HospitalNetwork a owl:Class ;
+    rdfs:subClassOf ns:Account ;
+    rdfs:comment "account_type Hospital_Network. Holds the MSA its facilities inherit." .
+
+ns:HospitalFacility a owl:Class ;
+    rdfs:subClassOf ns:Account ;
+    rdfs:comment "account_type Hospital_Facility. A physical site, needs its own licence." .
+
+ns:Clinic a owl:Class ;
+    rdfs:subClassOf ns:Account .
+
+ns:ResearchLab a owl:Class ;
+    rdfs:subClassOf ns:Account .
+
+ns:Distributor a owl:Class ;
+    rdfs:subClassOf ns:Account ;
+    rdfs:comment "account_type Distributor and Distributor_Hub." .
+
+ns:belongsToNetwork a owl:ObjectProperty ;
+    rdfs:domain ns:Account ;
+    rdfs:range ns:Account ;
+    rdfs:comment "parent_account_id. A facility belongs to its parent network." .
+
+ns:inJurisdiction a owl:ObjectProperty ;
+    rdfs:domain ns:Account ;
+    rdfs:range ns:Jurisdiction .
+
+ns:accountStatus a owl:DatatypeProperty ;
+    rdfs:domain ns:Account ;
+    rdfs:range xsd:string ;
+    rdfs:comment "ACTIVE, CREDIT_HOLD or SUSPENDED." .
+
+ns:verifiedAddress a owl:DatatypeProperty ;
+    rdfs:domain ns:Account ;
+    rdfs:range xsd:string .
+
+# ---------------------------------------------------------------------------
+# Commercial terms: inherited from the parent when contract_ref = INHERIT_PARENT
+# ---------------------------------------------------------------------------
+
+ns:Tier a owl:Class ;
+    rdfs:comment "Platinum, Gold or Standard." .
+
+ns:ServiceAgreement a owl:Class ;
+    rdfs:comment "Contract with SLA terms, for example MSA-STJUDE-2024 (CUSTOMER_CONTRACT_SPECIAL_CLAUSES)." .
+
+ns:hasTier a owl:ObjectProperty ;
+    rdfs:domain ns:Account ;
+    rdfs:range ns:Tier ;
+    rdfs:comment "Tier as written in the account row." .
+
+ns:hasAgreement a owl:ObjectProperty ;
+    rdfs:domain ns:Account ;
+    rdfs:range ns:ServiceAgreement ;
+    rdfs:comment "contract_ref of the account itself, when it is not INHERIT_PARENT." .
+
+ns:inheritsFromParent a owl:DatatypeProperty ;
+    rdfs:domain ns:Account ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "True when contract_ref is INHERIT_PARENT." .
+
+ns:effectiveTier a owl:ObjectProperty ;
+    rdfs:domain ns:Account ;
+    rdfs:range ns:Tier ;
+    rdfs:comment "Derived. The parent's tier when the account inherits, otherwise its own." .
+
+ns:effectiveAgreement a owl:ObjectProperty ;
+    rdfs:domain ns:Account ;
+    rdfs:range ns:ServiceAgreement ;
+    rdfs:comment "Derived. The parent's agreement (SLA) when the account inherits, otherwise its own." .
+
+# ---------------------------------------------------------------------------
+# Regulatory licence: NEVER inherited (SOP-04 section 2, contract clause 1)
+# ---------------------------------------------------------------------------
+
+ns:Licence a owl:Class ;
+    rdfs:comment "DEA, EMA-GDP or CDSCO licence of one physical facility." .
+
+ns:holdsLicence a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain ns:Account ;
+    rdfs:range ns:Licence ;
+    rdfs:comment "The account's own licence. No derived licence property exists, so a facility can never use its parent's licence." .
+
+ns:licenceStatus a owl:DatatypeProperty ;
+    rdfs:domain ns:Licence ;
+    rdfs:range xsd:string ;
+    rdfs:comment "ACTIVE, EXPIRED or SUSPENDED." .
+
+ns:licenceExpiry a owl:DatatypeProperty ;
+    rdfs:domain ns:Licence ;
+    rdfs:range xsd:date .
+
+# ---------------------------------------------------------------------------
+# Products
+# ---------------------------------------------------------------------------
+
+ns:Product a owl:Class .
+
+ns:ControlledProduct a owl:Class ;
+    rdfs:subClassOf ns:Product ;
+    rdfs:comment "is_controlled = True. SOP-04 applies: own licence and verified address." .
+
+ns:Biologic a owl:Class ;
+    rdfs:subClassOf ns:Product .
+
+ns:MRNAVaccine a owl:Class ;
+    rdfs:subClassOf ns:Product .
+
+ns:ControlledSubstance a owl:Class ;
+    rdfs:subClassOf ns:ControlledProduct .
+
+ns:GeneTherapy a owl:Class ;
+    rdfs:subClassOf ns:ControlledProduct ;
+    rdfs:comment "Never reshipped or disposed of automatically (SOP-02 section 1.4)." .
+
+ns:DiagnosticsAmbient a owl:Class ;
+    rdfs:subClassOf ns:Product .
+
+ns:maxExcursionHours a owl:DatatypeProperty ;
+    rdfs:domain ns:Product ;
+    rdfs:range xsd:decimal .
+
+# ---------------------------------------------------------------------------
+# Stock and shipments
+# ---------------------------------------------------------------------------
+
+ns:Lot a owl:Class .
+
+ns:lotOfProduct a owl:ObjectProperty ;
+    rdfs:domain ns:Lot ;
+    rdfs:range ns:Product .
+
+ns:storedAt a owl:ObjectProperty ;
+    rdfs:domain ns:Lot ;
+    rdfs:range ns:Hub .
+
+ns:lotStatus a owl:DatatypeProperty ;
+    rdfs:domain ns:Lot ;
+    rdfs:range xsd:string ;
+    rdfs:comment "RELEASED, QUARANTINE, RECALL or EXPIRED (SOP-05)." .
+
+ns:Shipment a owl:Class .
+
+ns:shippedTo a owl:ObjectProperty ;
+    rdfs:domain ns:Shipment ;
+    rdfs:range ns:Account .
+
+ns:ofProduct a owl:ObjectProperty ;
+    rdfs:domain ns:Shipment ;
+    rdfs:range ns:Product .
+
+ns:fromLot a owl:ObjectProperty ;
+    rdfs:domain ns:Shipment ;
+    rdfs:range ns:Lot .
+
+ns:shippedFromHub a owl:ObjectProperty ;
+    rdfs:domain ns:Shipment ;
+    rdfs:range ns:Hub .
+
+ns:subrogationOpen a owl:DatatypeProperty ;
+    rdfs:domain ns:Shipment ;
+    rdfs:range xsd:boolean .
+
+# ---------------------------------------------------------------------------
+# Places and law
+# ---------------------------------------------------------------------------
+
+ns:Hub a owl:Class ;
+    rdfs:comment "IN-BLR, IN-HYD, US-EWR, EU-FRA." .
+
+ns:Region a owl:Class ;
+    rdfs:comment "IN, US, EU." .
+
+ns:Jurisdiction a owl:Class ;
+    rdfs:comment "Regulator set per region (regulatory_rules.json)." .
+
+ns:hubInRegion a owl:ObjectProperty ;
+    rdfs:domain ns:Hub ;
+    rdfs:range ns:Region .
+
+ns:regionJurisdiction a owl:ObjectProperty ;
+    rdfs:domain ns:Region ;
+    rdfs:range ns:Jurisdiction .
+
+ns:authority a owl:DatatypeProperty ;
+    rdfs:domain ns:Jurisdiction ;
+    rdfs:range xsd:string ;
+    rdfs:comment "For example FDA / DEA." .
+
+# ---------------------------------------------------------------------------
+# People
+# ---------------------------------------------------------------------------
+
+ns:Staff a owl:Class .
+
+ns:Role a owl:Class ;
+    rdfs:comment "Tier1_Support_Agent, Ops_Team_Lead, QA_Qualified_Person, Finance_Controller, VP_Operations, Compliance_Officer, Warehouse_Lead, Carrier_Claims_Specialist." .
+
+ns:hasRole a owl:ObjectProperty ;
+    rdfs:domain ns:Staff ;
+    rdfs:range ns:Role .
+
+ns:worksAt a owl:ObjectProperty ;
+    rdfs:domain ns:Staff ;
+    rdfs:range ns:Hub .
+
+ns:availability a owl:DatatypeProperty ;
+    rdfs:domain ns:Staff ;
+    rdfs:range xsd:string ;
+    rdfs:comment "ACTIVE or ON_LEAVE. Only ACTIVE staff approve." .
+
+ns:coveredBy a owl:ObjectProperty ;
+    rdfs:domain ns:Staff ;
+    rdfs:range ns:Staff ;
+    rdfs:comment "Cover while on leave (MEMO-2026-11: STF-106 covered by STF-118)." .
+
+ns:maxCreditApprovalUsd a owl:DatatypeProperty ;
+    rdfs:domain ns:Staff ;
+    rdfs:range xsd:decimal .
+
+ns:countsAsQp a owl:DatatypeProperty ;
+    rdfs:domain ns:Staff ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "QA release authority, except STF-114 (scope default D3)." .
+
+# ---------------------------------------------------------------------------
+# Proposed actions, checked by the SHACL shapes before a tool runs
+# ---------------------------------------------------------------------------
+
+ns:ProposedAction a owl:Class ;
+    rdfs:comment "An action the pilot wants to take. Exists only during the SHACL check." .
+
+ns:DispatchAction a owl:Class ;
+    rdfs:subClassOf ns:ProposedAction ;
+    rdfs:comment "Dispatch, reshipment or reroute." .
+
+ns:ControlledDispatch a owl:Class ;
+    rdfs:subClassOf ns:DispatchAction ;
+    rdfs:comment "A DispatchAction of a ControlledProduct. SOP-04 shapes apply." .
+
+ns:CreditAction a owl:Class ;
+    rdfs:subClassOf ns:ProposedAction .
+
+ns:toAccount a owl:ObjectProperty ;
+    rdfs:domain ns:DispatchAction ;
+    rdfs:range ns:Account .
+
+ns:onShipment a owl:ObjectProperty ;
+    rdfs:domain ns:CreditAction ;
+    rdfs:range ns:Shipment .
