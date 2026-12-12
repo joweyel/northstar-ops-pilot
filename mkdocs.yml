@@ -1,0 +1,47 @@
+site_name: Northstar Ops Pilot
+site_description: API reference for the Northstar BioLogistics operations support pilot
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  palette:
+    primary: teal
+    accent: teal
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: numpy
+            show_source: true
+            show_root_heading: true
+            show_symbol_type_heading: true
+            members_order: source
+            separate_signature: true
+            show_signature_annotations: true
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+
+nav:
+  - Overview: index.md
+  - API reference:
+      - Configuration and tracing: api/core.md
+      - Data: api/data.md
+      - Knowledge: api/knowledge.md
+      - Rules: api/rules.md
+      - AI: api/ai.md
+      - Actions: api/actions.md
+      - Mock ERP: api/mock_erp.md
