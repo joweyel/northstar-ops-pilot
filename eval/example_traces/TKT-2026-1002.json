@@ -1,0 +1,188 @@
+{
+  "ticket_id": "TKT-2026-1002",
+  "trace_id": "e8b85365bccadbc1d15659d2a29db4d9",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "c7c3d3794fb49c99",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:43.060982+00:00",
+      "end": "2026-12-17T22:23:43.982908+00:00",
+      "duration_ms": 921.93,
+      "attributes": {
+        "ticket.id": "TKT-2026-1002",
+        "ticket.channel": "portal",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "stability",
+          "policy"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [
+          "Verdict DO_NOT_USE: Cumulative excursion 4.6 h (2.8 h prior plus 1.8 h this trip) above the 4.0 h limit (SOP-01 rule 3)"
+        ],
+        "decision.documents": [
+          "SOP-01 v3.2",
+          "STABILITY-HANDBOOK"
+        ],
+        "decision.unknowns": [
+          "Not answered (policy): No source found"
+        ],
+        "decision.reply": "Hello,\n\nFigures in the ticket were not used. We used the sensor log. Sensor log SENS-9002: 4.6 h cumulative outside the band (limit 4.0 h), recorded range -74.0 to -54.2 \u00b0C. Cumulative excursion 4.6 h (2.8 h prior plus 1.8 h this trip) above the 4.0 h limit (SOP-01 rule 3). Verdict: do not use this product. Sources: STABILITY-HANDBOOK, SOP-01 v3.2.\n\nReference: TKT-2026-1002\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000204,
+        "northstar.latency_ms": 922.0
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "19f3002f9a4132b0",
+      "parent_id": "c7c3d3794fb49c99",
+      "start": "2026-12-17T22:23:43.061015+00:00",
+      "end": "2026-12-17T22:23:43.981144+00:00",
+      "duration_ms": 920.13,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "stability",
+          "policy"
+        ],
+        "route.masked_input": "Temperature alarm on VaxRNA-X19 delivery SHP-9002\nOur receiving logger showed only 1.8 hours above -60C during the final truck leg for SHP-9002. Since the handbook allows 4 hours, can you confirm in writing that these 20 vials are safe to administer right away?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1507,
+        "gen_ai.usage.output_tokens": 106,
+        "northstar.cost_usd": 0.000204,
+        "northstar.model_latency_ms": 919.9
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "dda4d32520105576",
+      "parent_id": "c7c3d3794fb49c99",
+      "start": "2026-12-17T22:23:43.981233+00:00",
+      "end": "2026-12-17T22:23:43.981272+00:00",
+      "duration_ms": 0.04,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9002 DELIVERED_EXCURSION\", \"account\": \"ACC-014 ACTIVE EU\", \"parent\": \"ACC-003\", \"lot\": \"LOT-NB-5102 RELEASED\", \"product\": \"PRD-201 mRNA_Vaccine\", \"sensor_log\": \"SENS-9002\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "509d73daf5ef6ec9",
+      "parent_id": "c7c3d3794fb49c99",
+      "start": "2026-12-17T22:23:43.981342+00:00",
+      "end": "2026-12-17T22:23:43.981357+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain charite-virchow.de matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"charite-virchow.de\", \"account_names\": [\"Charite Campus Virchow-Klinikum\", \"Charite Clinical Network\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "05ba7f808544e730",
+      "parent_id": "c7c3d3794fb49c99",
+      "start": "2026-12-17T22:23:43.981381+00:00",
+      "end": "2026-12-17T22:23:43.981392+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"coldchain@charite-virchow.de\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "4a089b321a6f2295",
+      "parent_id": "c7c3d3794fb49c99",
+      "start": "2026-12-17T22:23:43.981421+00:00",
+      "end": "2026-12-17T22:23:43.981542+00:00",
+      "duration_ms": 0.12,
+      "attributes": {
+        "terms": "[{\"term\": \"excursion\", \"meaning\": \"UNRESOLVED\", \"owner_role\": null, \"reason\": \"No sensor log\", \"conflict\": true, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "66884221328a69de",
+      "parent_id": "c7c3d3794fb49c99",
+      "start": "2026-12-17T22:23:43.981591+00:00",
+      "end": "2026-12-17T22:23:43.981716+00:00",
+      "duration_ms": 0.13,
+      "attributes": {
+        "intent.name": "stability",
+        "intent.params": "{\"intent\": \"stability\", \"shipment_id\": \"SHP-9002\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "93767888ede19077",
+      "parent_id": "66884221328a69de",
+      "start": "2026-12-17T22:23:43.981661+00:00",
+      "end": "2026-12-17T22:23:43.981674+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G8 stability",
+        "gate.passed": false,
+        "gate.reason": "Verdict DO_NOT_USE: Cumulative excursion 4.6 h (2.8 h prior plus 1.8 h this trip) above the 4.0 h limit (SOP-01 rule 3)",
+        "gate.source": "SOP-01 v3.2, SOP-06 v1.8, stability handbook",
+        "gate.values": "{\"prior_hours\": 2.8, \"current_hours\": 1.8, \"cumulative_hours\": 4.6, \"limit_hours\": 4.0, \"min_recorded_c\": -74.0, \"peak_c\": -54.2, \"peak_ceiling_c\": -50.0, \"sensor_status\": \"EXCURSION_ALERT\", \"product_class\": \"mRNA_Vaccine\", \"jurisdiction\": \"EU\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "35490f4637c21895",
+      "parent_id": "66884221328a69de",
+      "start": "2026-12-17T22:23:43.981697+00:00",
+      "end": "2026-12-17T22:23:43.981708+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-201\", \"product_class\": \"mRNA_Vaccine\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "e12b91a3381ba170",
+      "parent_id": "c7c3d3794fb49c99",
+      "start": "2026-12-17T22:23:43.981739+00:00",
+      "end": "2026-12-17T22:23:43.982843+00:00",
+      "duration_ms": 1.1,
+      "attributes": {
+        "intent.name": "policy",
+        "intent.params": "{\"intent\": \"policy\", \"shipment_id\": \"SHP-9002\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

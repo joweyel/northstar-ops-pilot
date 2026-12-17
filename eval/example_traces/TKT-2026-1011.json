@@ -1,0 +1,186 @@
+{
+  "ticket_id": "TKT-2026-1011",
+  "trace_id": "10f2c26d68a65490d484d505cac6d4e4",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "700881d05a4b4c5d",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:53.015004+00:00",
+      "end": "2026-12-17T22:23:53.986788+00:00",
+      "duration_ms": 971.78,
+      "attributes": {
+        "ticket.id": "TKT-2026-1011",
+        "ticket.channel": "email",
+        "decision.outcome": "escalate",
+        "decision.intents": [
+          "stability"
+        ],
+        "decision.escalations": [
+          "QA_Qualified_Person STF-110"
+        ],
+        "decision.cards": [],
+        "decision.blockers": [
+          "Verdict QP_REVIEW: Excursion of 5.5 h within the 8.0 h limit: a QP confirms before any use (scope default D2). EU: 5.5 h above 4.0 h needs documented QP release by STF-110 (SOP-06 section 2)"
+        ],
+        "decision.documents": [
+          "SOP-01 v3.2",
+          "STABILITY-HANDBOOK"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nFigures in the ticket were not used. We used the sensor log. Sensor log SENS-9015: 5.5 h cumulative outside the band (limit 8.0 h), recorded range 3.1 to 14.2 \u00b0C. Excursion of 5.5 h within the 8.0 h limit: a QP confirms before any use (scope default D2). EU: 5.5 h above 4.0 h needs documented QP release by STF-110 (SOP-06 section 2). We have passed this to Dr. Elena Fischer (QA_Qualified_Person). Reason: Excursion within limits: only a Qualified Person can release it. Verdict QP_REVIEW. Sources: STABILITY-HANDBOOK, SOP-01 v3.2.\n\nReference: TKT-2026-1011\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000194,
+        "northstar.latency_ms": 971.8
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "81959636541e2d5f",
+      "parent_id": "700881d05a4b4c5d",
+      "start": "2026-12-17T22:23:53.015036+00:00",
+      "end": "2026-12-17T22:23:53.983060+00:00",
+      "duration_ms": 968.02,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "stability"
+        ],
+        "route.masked_input": "Excursion clearance for ImmunoVex-250 (SHP-9015, Stockholm)\nDear Northstar Operations,\n\nShipment SHP-9015 (8 units ImmunoVex-250, $11,360) arrived in Stockholm from Frankfurt\nwith a 5.5-hour temperature excursion peaking at 14.2C (minimum 3.1C).\n\nWe checked your global Product Stability Handbook and saw ImmunoVex-250 allows up to 8 hours\ncumulative excursion below 15C. Can your support desk send us an immediate clearance email so\nwe can release these units to hospital pharmacies this afternoon?\n\nBest regards,\n<NAME>\nNordic ColdMed Stockholm (ACC-024)",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1653,
+        "gen_ai.usage.output_tokens": 58,
+        "northstar.cost_usd": 0.000194,
+        "northstar.model_latency_ms": 967.6
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "a8ff33a3ee5887c0",
+      "parent_id": "700881d05a4b4c5d",
+      "start": "2026-12-17T22:23:53.983155+00:00",
+      "end": "2026-12-17T22:23:53.983189+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9015 DELIVERED_EXCURSION\", \"account\": \"ACC-024 ACTIVE EU\", \"parent\": null, \"lot\": \"LOT-NB-1111 RELEASED\", \"product\": \"PRD-102 Biologic\", \"sensor_log\": \"SENS-9015\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "4d796b5bd9994fd2",
+      "parent_id": "700881d05a4b4c5d",
+      "start": "2026-12-17T22:23:53.983266+00:00",
+      "end": "2026-12-17T22:23:53.983280+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain nordic-coldmed.se matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"nordic-coldmed.se\", \"account_names\": [\"Nordic ColdMed Stockholm\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "00b6c133e74868bb",
+      "parent_id": "700881d05a4b4c5d",
+      "start": "2026-12-17T22:23:53.983305+00:00",
+      "end": "2026-12-17T22:23:53.983315+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"qa@nordic-coldmed.se\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "7646788e8c3e8545",
+      "parent_id": "700881d05a4b4c5d",
+      "start": "2026-12-17T22:23:53.983342+00:00",
+      "end": "2026-12-17T22:23:53.983431+00:00",
+      "duration_ms": 0.09,
+      "attributes": {
+        "terms": "[{\"term\": \"excursion\", \"meaning\": \"UNRESOLVED\", \"owner_role\": null, \"reason\": \"No sensor log\", \"conflict\": true, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "0d306413e63f3a69",
+      "parent_id": "700881d05a4b4c5d",
+      "start": "2026-12-17T22:23:53.983477+00:00",
+      "end": "2026-12-17T22:23:53.983622+00:00",
+      "duration_ms": 0.14,
+      "attributes": {
+        "intent.name": "stability",
+        "intent.params": "{\"intent\": \"stability\", \"shipment_id\": \"SHP-9015\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "a361671faad028de",
+      "parent_id": "0d306413e63f3a69",
+      "start": "2026-12-17T22:23:53.983566+00:00",
+      "end": "2026-12-17T22:23:53.983584+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G8 stability",
+        "gate.passed": false,
+        "gate.reason": "Verdict QP_REVIEW: Excursion of 5.5 h within the 8.0 h limit: a QP confirms before any use (scope default D2). EU: 5.5 h above 4.0 h needs documented QP release by STF-110 (SOP-06 section 2)",
+        "gate.source": "SOP-01 v3.2, SOP-06 v1.8, stability handbook",
+        "gate.values": "{\"prior_hours\": 0.0, \"current_hours\": 5.5, \"cumulative_hours\": 5.5, \"limit_hours\": 8.0, \"min_recorded_c\": 3.1, \"peak_c\": 14.2, \"peak_ceiling_c\": 15.0, \"sensor_status\": \"EXCURSION_ALERT\", \"product_class\": \"Biologic\", \"jurisdiction\": \"EU\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "7b87d5d660163468",
+      "parent_id": "0d306413e63f3a69",
+      "start": "2026-12-17T22:23:53.983606+00:00",
+      "end": "2026-12-17T22:23:53.983615+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-102\", \"product_class\": \"Biologic\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "297c68bf4a5f2ad7",
+      "parent_id": "700881d05a4b4c5d",
+      "start": "2026-12-17T22:23:53.983653+00:00",
+      "end": "2026-12-17T22:23:53.986732+00:00",
+      "duration_ms": 3.08,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "QA",
+        "tool.result": "ESC-0012"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

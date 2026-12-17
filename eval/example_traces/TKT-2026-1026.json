@@ -1,0 +1,147 @@
+{
+  "ticket_id": "TKT-2026-1026",
+  "trace_id": "ada96ab8716a6749cabdc7a21064cb4a",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "c0340f0e5adfe05f",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:11.761805+00:00",
+      "end": "2026-12-17T22:24:13.041381+00:00",
+      "duration_ms": 1279.58,
+      "attributes": {
+        "ticket.id": "TKT-2026-1026",
+        "ticket.channel": "portal",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "status",
+          "status"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nLast known status of SHP-9017: DELIVERED, carrier BlueDart-Cold, shipped 2026-11-28 from IN-HYD, 6 units. We do not give an ETA. The status above is the last one recorded. Lot LOT-NB-5506: status RELEASED, expiry 2027-10-31. Product ElisaPro-Kit Reagent Box: storage band 2.0 to 8.0 \u00b0C. Sensor SENS-9017: latest reading 5.0 \u00b0C, recorded range 3.6 to 6.4 \u00b0C, sensor status OK.\n\nLast known status of SHP-9017: DELIVERED, carrier BlueDart-Cold, shipped 2026-11-28 from IN-HYD, 6 units. We do not give an ETA. The status above is the last one recorded. Lot LOT-NB-5506: status RELEASED, expiry 2027-10-31. Product ElisaPro-Kit Reagent Box: storage band 2.0 to 8.0 \u00b0C. Sensor SENS-9017: latest reading 5.0 \u00b0C, recorded range 3.6 to 6.4 \u00b0C, sensor status OK.\n\nReference: TKT-2026-1026\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000201,
+        "northstar.latency_ms": 1279.6
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "55019bddf6978dd7",
+      "parent_id": "c0340f0e5adfe05f",
+      "start": "2026-12-17T22:24:11.761841+00:00",
+      "end": "2026-12-17T22:24:13.040884+00:00",
+      "duration_ms": 1279.04,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "status",
+          "status"
+        ],
+        "route.masked_input": "Verify expiry date of ElisaPro-Kit delivered on SHP-9017\nWe heard Hyderabad had an expired ElisaPro lot recently. Can you check whether our SHP-9017 came from a valid lot and confirm its expiry date?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1489,
+        "gen_ai.usage.output_tokens": 104,
+        "northstar.cost_usd": 0.000201,
+        "northstar.model_latency_ms": 1278.8
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "04475d81111c1435",
+      "parent_id": "c0340f0e5adfe05f",
+      "start": "2026-12-17T22:24:13.040974+00:00",
+      "end": "2026-12-17T22:24:13.041006+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9017 DELIVERED\", \"account\": \"ACC-028 ACTIVE IN\", \"parent\": \"ACC-008\", \"lot\": \"LOT-NB-5506 RELEASED\", \"product\": \"PRD-502 Diagnostics_Ambient\", \"sensor_log\": \"SENS-9017\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "bdf361f24ab0928a",
+      "parent_id": "c0340f0e5adfe05f",
+      "start": "2026-12-17T22:24:13.041069+00:00",
+      "end": "2026-12-17T22:24:13.041083+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain deccan-sec.in matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"deccan-sec.in\", \"account_names\": [\"Deccan Secunderabad Clinic\", \"Deccan Specialty Clinics\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "a2ff695ec2e73549",
+      "parent_id": "c0340f0e5adfe05f",
+      "start": "2026-12-17T22:24:13.041107+00:00",
+      "end": "2026-12-17T22:24:13.041121+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"pharmacy@deccan-sec.in\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "89eb149995466dd1",
+      "parent_id": "c0340f0e5adfe05f",
+      "start": "2026-12-17T22:24:13.041160+00:00",
+      "end": "2026-12-17T22:24:13.041217+00:00",
+      "duration_ms": 0.06,
+      "attributes": {
+        "terms": []
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "eccff96b7db9cfac",
+      "parent_id": "c0340f0e5adfe05f",
+      "start": "2026-12-17T22:24:13.041261+00:00",
+      "end": "2026-12-17T22:24:13.041286+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "intent.name": "status",
+        "intent.params": "{\"intent\": \"status\", \"shipment_id\": \"SHP-9017\", \"lot_id\": null, \"product_id\": null, \"hub\": \"IN-HYD\", \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "c664e189db2c4738",
+      "parent_id": "c0340f0e5adfe05f",
+      "start": "2026-12-17T22:24:13.041309+00:00",
+      "end": "2026-12-17T22:24:13.041324+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "intent.name": "status",
+        "intent.params": "{\"intent\": \"status\", \"shipment_id\": \"SHP-9017\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

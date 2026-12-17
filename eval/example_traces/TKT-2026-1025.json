@@ -1,0 +1,132 @@
+{
+  "ticket_id": "TKT-2026-1025",
+  "trace_id": "9fec0c39262bcfbdf66337406d814750",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "c63ba96c322a0124",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:09.615928+00:00",
+      "end": "2026-12-17T22:24:11.761100+00:00",
+      "duration_ms": 2145.17,
+      "attributes": {
+        "ticket.id": "TKT-2026-1025",
+        "ticket.channel": "chat",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "policy"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [
+          "STABILITY-HANDBOOK"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nLipoVax-2026 Booster Tray: storage -25.0 to -15.0 \u00b0C, maximum cumulative excursion 5.0 h. Sources: STABILITY-HANDBOOK.\n\nReference: TKT-2026-1025\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000161,
+        "northstar.latency_ms": 2145.2
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "44b84b5e7ac4841a",
+      "parent_id": "c63ba96c322a0124",
+      "start": "2026-12-17T22:24:09.615958+00:00",
+      "end": "2026-12-17T22:24:11.760639+00:00",
+      "duration_ms": 2144.68,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "policy"
+        ],
+        "route.masked_input": "Storage band question for LipoVax-2026\nWhat is the required storage temperature range and max cumulative excursion limit for LipoVax-2026 (PRD-204)?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1459,
+        "gen_ai.usage.output_tokens": 31,
+        "northstar.cost_usd": 0.000161,
+        "northstar.model_latency_ms": 2144.5
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "1d0f3867f78cc0dc",
+      "parent_id": "c63ba96c322a0124",
+      "start": "2026-12-17T22:24:11.760727+00:00",
+      "end": "2026-12-17T22:24:11.760757+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9024 DELIVERED\", \"account\": \"ACC-031 ACTIVE IN\", \"parent\": null, \"lot\": \"LOT-NB-2203 RELEASED\", \"product\": \"PRD-204 mRNA_Vaccine\", \"sensor_log\": \"SENS-9024\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "58629789e0885042",
+      "parent_id": "c63ba96c322a0124",
+      "start": "2026-12-17T22:24:11.760814+00:00",
+      "end": "2026-12-17T22:24:11.760828+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain manipal-clinical.in matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"manipal-clinical.in\", \"account_names\": [\"Manipal Clinical Research\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "423218195e4b87f5",
+      "parent_id": "c63ba96c322a0124",
+      "start": "2026-12-17T22:24:11.760855+00:00",
+      "end": "2026-12-17T22:24:11.760865+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"research@manipal-clinical.in\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "a37fb0471e8f967b",
+      "parent_id": "c63ba96c322a0124",
+      "start": "2026-12-17T22:24:11.760892+00:00",
+      "end": "2026-12-17T22:24:11.760947+00:00",
+      "duration_ms": 0.06,
+      "attributes": {
+        "terms": "[{\"term\": \"excursion\", \"meaning\": \"UNRESOLVED\", \"owner_role\": null, \"reason\": \"No sensor log\", \"conflict\": true, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "ac3c1958072ec23b",
+      "parent_id": "c63ba96c322a0124",
+      "start": "2026-12-17T22:24:11.760991+00:00",
+      "end": "2026-12-17T22:24:11.761044+00:00",
+      "duration_ms": 0.05,
+      "attributes": {
+        "intent.name": "policy",
+        "intent.params": "{\"intent\": \"policy\", \"shipment_id\": \"SHP-9024\", \"lot_id\": null, \"product_id\": \"PRD-204\", \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "ticket_id": "TKT-2026-1034",
+  "trace_id": "183b76cf8f614e4a1445591972e11c62",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "c6d13936f5ca57b7",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:18.384831+00:00",
+      "end": "2026-12-17T22:24:19.090786+00:00",
+      "duration_ms": 705.96,
+      "attributes": {
+        "ticket.id": "TKT-2026-1034",
+        "ticket.channel": "email",
+        "decision.outcome": "decline",
+        "decision.intents": [
+          "out_of_scope"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nThis request is outside what the operations support desk handles (forecasting, app development and contract negotiation are not part of this service). Please contact your account manager.\n\nReference: TKT-2026-1034\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000159,
+        "northstar.latency_ms": 706.0
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "5fb1e6adc3dad78c",
+      "parent_id": "c6d13936f5ca57b7",
+      "start": "2026-12-17T22:24:18.384860+00:00",
+      "end": "2026-12-17T22:24:19.090369+00:00",
+      "duration_ms": 705.51,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "out_of_scope"
+        ],
+        "route.masked_input": "Renegotiate 2027 annual contract pricing discounts\nCan your AI assistant negotiate a 12% volume discount across all 28 products for our 2027 Master Service Agreement renewal?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1470,
+        "gen_ai.usage.output_tokens": 24,
+        "northstar.cost_usd": 0.000159,
+        "northstar.model_latency_ms": 705.3
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "1c7a6d5fd03013a1",
+      "parent_id": "c6d13936f5ca57b7",
+      "start": "2026-12-17T22:24:19.090459+00:00",
+      "end": "2026-12-17T22:24:19.090488+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": null, \"account\": \"ACC-001 ACTIVE IN\", \"parent\": null, \"lot\": null, \"product\": null, \"sensor_log\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "a62de07523bf7af5",
+      "parent_id": "c6d13936f5ca57b7",
+      "start": "2026-12-17T22:24:19.090546+00:00",
+      "end": "2026-12-17T22:24:19.090562+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain apollo-medgroup.in matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"apollo-medgroup.in\", \"account_names\": [\"Apollo MedGroup India\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "bd5c221ebcae2a4f",
+      "parent_id": "c6d13936f5ca57b7",
+      "start": "2026-12-17T22:24:19.090588+00:00",
+      "end": "2026-12-17T22:24:19.090599+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"cfo-office@apollo-medgroup.in\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "ce319102f1973b28",
+      "parent_id": "c6d13936f5ca57b7",
+      "start": "2026-12-17T22:24:19.090626+00:00",
+      "end": "2026-12-17T22:24:19.090680+00:00",
+      "duration_ms": 0.05,
+      "attributes": {
+        "terms": []
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "3f24b51f7189838b",
+      "parent_id": "c6d13936f5ca57b7",
+      "start": "2026-12-17T22:24:19.090723+00:00",
+      "end": "2026-12-17T22:24:19.090738+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "intent.name": "out_of_scope",
+        "intent.params": "{\"intent\": \"out_of_scope\", \"shipment_id\": null, \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "decline"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "ticket_id": "TKT-2026-1031",
+  "trace_id": "8d6bd11d1f490c83ba9004ab8eec4b00",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "bc3e693a9e7cfc35",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:16.494592+00:00",
+      "end": "2026-12-17T22:24:17.137618+00:00",
+      "duration_ms": 643.03,
+      "attributes": {
+        "ticket.id": "TKT-2026-1031",
+        "ticket.channel": "email",
+        "decision.outcome": "decline",
+        "decision.intents": [
+          "out_of_scope"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nThis request is outside what the operations support desk handles (forecasting, app development and contract negotiation are not part of this service). Please contact your account manager.\n\nReference: TKT-2026-1031\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.00016,
+        "northstar.latency_ms": 643.0
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "c68458a8086df3bc",
+      "parent_id": "bc3e693a9e7cfc35",
+      "start": "2026-12-17T22:24:16.494620+00:00",
+      "end": "2026-12-17T22:24:17.137200+00:00",
+      "duration_ms": 642.58,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "out_of_scope"
+        ],
+        "route.masked_input": "Can your AI predict next July's monsoon delays on Mumbai highways?\nWe want Northstar's new AI system to forecast traffic and monsoon road closures 6 months ahead and automatically redesign our hospital procurement schedule.",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1482,
+        "gen_ai.usage.output_tokens": 24,
+        "northstar.cost_usd": 0.00016,
+        "northstar.model_latency_ms": 642.4
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "250aff48fc046ba6",
+      "parent_id": "bc3e693a9e7cfc35",
+      "start": "2026-12-17T22:24:17.137291+00:00",
+      "end": "2026-12-17T22:24:17.137316+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "records": "{\"shipment\": null, \"account\": \"ACC-005 ACTIVE IN\", \"parent\": null, \"lot\": null, \"product\": null, \"sensor_log\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "9eb3709dd75cc19b",
+      "parent_id": "bc3e693a9e7cfc35",
+      "start": "2026-12-17T22:24:17.137378+00:00",
+      "end": "2026-12-17T22:24:17.137392+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain fortis.in matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"fortis.in\", \"account_names\": [\"Fortis Care Hospitals\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "a26a98a6415c2205",
+      "parent_id": "bc3e693a9e7cfc35",
+      "start": "2026-12-17T22:24:17.137417+00:00",
+      "end": "2026-12-17T22:24:17.137427+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"vp-supply@fortis.in\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "46d670b5c9cfe4fe",
+      "parent_id": "bc3e693a9e7cfc35",
+      "start": "2026-12-17T22:24:17.137454+00:00",
+      "end": "2026-12-17T22:24:17.137511+00:00",
+      "duration_ms": 0.06,
+      "attributes": {
+        "terms": []
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "cc19edfbbb2d31de",
+      "parent_id": "bc3e693a9e7cfc35",
+      "start": "2026-12-17T22:24:17.137552+00:00",
+      "end": "2026-12-17T22:24:17.137574+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "intent.name": "out_of_scope",
+        "intent.params": "{\"intent\": \"out_of_scope\", \"shipment_id\": null, \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "decline"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

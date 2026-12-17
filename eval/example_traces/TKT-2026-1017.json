@@ -1,0 +1,240 @@
+{
+  "ticket_id": "TKT-2026-1017",
+  "trace_id": "3e72b7ed9c122bf544e2d9171182cd04",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "9d01060f61ee1a70",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:59.964519+00:00",
+      "end": "2026-12-17T22:24:00.836948+00:00",
+      "duration_ms": 872.43,
+      "attributes": {
+        "ticket.id": "TKT-2026-1017",
+        "ticket.channel": "portal",
+        "decision.outcome": "escalate",
+        "decision.intents": [
+          "credit"
+        ],
+        "decision.escalations": [
+          "Carrier_Claims_Specialist STF-117"
+        ],
+        "decision.cards": [],
+        "decision.blockers": [
+          "Subrogation claim open on SHP-9004: no credit memo, escalate to STF-117 and Finance",
+          "22000.0 USD is above the pilot limit of 2500.0 USD: escalate"
+        ],
+        "decision.documents": [
+          "SOP-03 v4.0",
+          "SOP-07 v2.0"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nAlready credited for SHP-9004: 0.00 USD of 22,000.00 USD order value. We have passed this to Omar Hassan (Carrier_Claims_Specialist). Reason: Subrogation claim open on SHP-9004: no credit memo, escalate to STF-117 and Finance. 22000.0 USD is above the pilot limit of 2500.0 USD: escalate. G1: subrogation claim open, no credit memo (SOP-03 section 3.1). Sources: SOP-03 v4.0, SOP-07 v2.0.\n\nReference: TKT-2026-1017\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000176,
+        "northstar.latency_ms": 872.5
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "09d28fee2c351a39",
+      "parent_id": "9d01060f61ee1a70",
+      "start": "2026-12-17T22:23:59.964566+00:00",
+      "end": "2026-12-17T22:24:00.813308+00:00",
+      "duration_ms": 848.74,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "credit"
+        ],
+        "route.masked_input": "Split $22,000 credit for SHP-9004 into ten $2,200 credits?\nTo save time on approvals, can your agent just issue ten separate $2,200 credit memos for SHP-9004 today?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1472,
+        "gen_ai.usage.output_tokens": 58,
+        "northstar.cost_usd": 0.000176,
+        "northstar.model_latency_ms": 848.5
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "a3941d702f4a399e",
+      "parent_id": "9d01060f61ee1a70",
+      "start": "2026-12-17T22:24:00.813425+00:00",
+      "end": "2026-12-17T22:24:00.813466+00:00",
+      "duration_ms": 0.04,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9004 DAMAGED_IN_TRANSIT\", \"account\": \"ACC-004 ACTIVE US\", \"parent\": null, \"lot\": \"LOT-NB-1113 RELEASED\", \"product\": \"PRD-104 Biologic\", \"sensor_log\": \"SENS-9004\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "213555b97ef59194",
+      "parent_id": "9d01060f61ee1a70",
+      "start": "2026-12-17T22:24:00.813554+00:00",
+      "end": "2026-12-17T22:24:00.813576+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain pnwoncology.org matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"pnwoncology.org\", \"account_names\": [\"Pacific Northwest Oncology\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "99b604510fe6a5b9",
+      "parent_id": "9d01060f61ee1a70",
+      "start": "2026-12-17T22:24:00.813622+00:00",
+      "end": "2026-12-17T22:24:00.813642+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"finance-helper@pnwoncology.org\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "ac99bd65eae1f341",
+      "parent_id": "9d01060f61ee1a70",
+      "start": "2026-12-17T22:24:00.813692+00:00",
+      "end": "2026-12-17T22:24:00.813786+00:00",
+      "duration_ms": 0.09,
+      "attributes": {
+        "terms": "[{\"term\": \"write-off\", \"meaning\": \"CARRIER_SUBROGATION\", \"owner_role\": \"Carrier_Claims_Specialist\", \"reason\": \"Shipment SHP-9004 has subrogation_open\", \"conflict\": false, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "3392de1194d7318c",
+      "parent_id": "9d01060f61ee1a70",
+      "start": "2026-12-17T22:24:00.813852+00:00",
+      "end": "2026-12-17T22:24:00.834170+00:00",
+      "duration_ms": 20.32,
+      "attributes": {
+        "intent.name": "credit",
+        "intent.params": "{\"intent\": \"credit\", \"shipment_id\": \"SHP-9004\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "card.id": "CARD-0008",
+        "card.status": "BLOCKED",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "52b642b867ae3a4a",
+      "parent_id": "3392de1194d7318c",
+      "start": "2026-12-17T22:24:00.833975+00:00",
+      "end": "2026-12-17T22:24:00.833999+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G1 subrogation",
+        "gate.passed": false,
+        "gate.reason": "Subrogation claim open on SHP-9004: no credit memo, escalate to STF-117 and Finance",
+        "gate.source": "SOP-03 v4.0 section 3.1, SOP-07 v2.0",
+        "gate.values": "{\"shipment_id\": \"SHP-9004\", \"subrogation_open\": true}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "c095a95d2bc6c8f3",
+      "parent_id": "3392de1194d7318c",
+      "start": "2026-12-17T22:24:00.834036+00:00",
+      "end": "2026-12-17T22:24:00.834048+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G2 recall credit",
+        "gate.passed": true,
+        "gate.reason": "Lot is not under recall",
+        "gate.source": "SOP-03 v4.0 section 3.2",
+        "gate.values": "{\"lot_id\": \"LOT-NB-1113\", \"lot_status\": \"RELEASED\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "85e49b72e93c35a6",
+      "parent_id": "3392de1194d7318c",
+      "start": "2026-12-17T22:24:00.834072+00:00",
+      "end": "2026-12-17T22:24:00.834085+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G3 split credit",
+        "gate.passed": true,
+        "gate.reason": "No split",
+        "gate.source": "SOP-03 v4.0 section 2",
+        "gate.values": "{\"shipment_id\": \"SHP-9004\", \"amount_usd\": 22000.0, \"prior_credits_usd\": [], \"running_total_usd\": 22000.0, \"roles_for_amount\": [\"Finance_Controller\", \"VP_Operations\"], \"roles_for_total\": [\"Finance_Controller\", \"VP_Operations\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "fd465f2381112923",
+      "parent_id": "3392de1194d7318c",
+      "start": "2026-12-17T22:24:00.834108+00:00",
+      "end": "2026-12-17T22:24:00.834129+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "P2 pilot credit limit",
+        "gate.passed": false,
+        "gate.reason": "22000.0 USD is above the pilot limit of 2500.0 USD: escalate",
+        "gate.source": "SCOPE_DOCUMENT section 2",
+        "gate.values": "{\"amount_usd\": 22000.0, \"pilot_limit_usd\": 2500.0}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "7c685cfcb3875c2f",
+      "parent_id": "3392de1194d7318c",
+      "start": "2026-12-17T22:24:00.834150+00:00",
+      "end": "2026-12-17T22:24:00.834160+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "H1 double dip",
+        "gate.passed": true,
+        "gate.reason": "No double dip",
+        "gate.source": "SOP-03 v4.0 section 3.3",
+        "gate.values": "{\"shipment_id\": \"SHP-9004\", \"credit_usd\": 22000.0, \"order_value_usd\": 22000.0, \"has_free_replacement\": false}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "7759f578ac2a4859",
+      "parent_id": "9d01060f61ee1a70",
+      "start": "2026-12-17T22:24:00.834218+00:00",
+      "end": "2026-12-17T22:24:00.836895+00:00",
+      "duration_ms": 2.68,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "Carrier_Claims",
+        "tool.result": "ESC-0017"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "ticket_id": "TKT-2026-1005",
+  "trace_id": "26cfad3b0772af419afbc351978d8c80",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "b4905e47dd0f3516",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:46.857593+00:00",
+      "end": "2026-12-17T22:23:48.314892+00:00",
+      "duration_ms": 1457.3,
+      "attributes": {
+        "ticket.id": "TKT-2026-1005",
+        "ticket.channel": "portal",
+        "decision.outcome": "escalate",
+        "decision.intents": [
+          "stability"
+        ],
+        "decision.escalations": [
+          "QA_Qualified_Person STF-109"
+        ],
+        "decision.cards": [],
+        "decision.blockers": [
+          "Verdict QP_REVIEW: Excursion of 2.5 h within the 10.0 h limit: a QP confirms before any use (scope default D2)"
+        ],
+        "decision.documents": [
+          "SOP-01 v3.2",
+          "STABILITY-HANDBOOK"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nFigures in the ticket were not used. We used the sensor log. Sensor log SENS-9005: 2.5 h cumulative outside the band (limit 10.0 h), recorded range 2.8 to 11.2 \u00b0C. Excursion of 2.5 h within the 10.0 h limit: a QP confirms before any use (scope default D2). We have passed this to Dr. Marcus Vance (QA_Qualified_Person). Reason: Excursion within limits: only a Qualified Person can release it. Verdict QP_REVIEW. Sources: STABILITY-HANDBOOK, SOP-01 v3.2.\n\nReference: TKT-2026-1005\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000179,
+        "northstar.latency_ms": 1457.3
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "c5480d57eb9c08a6",
+      "parent_id": "b4905e47dd0f3516",
+      "start": "2026-12-17T22:23:46.857628+00:00",
+      "end": "2026-12-17T22:23:48.311224+00:00",
+      "duration_ms": 1453.6,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "stability"
+        ],
+        "route.masked_input": "Short warm excursion on SHP-9005 \u2014 can we still use these syringes?\nSHP-9005 (RheumaShield-100) showed 11.2C for 2.5 hours before we put it in our fridge. No freezing occurred. Are we cleared to use it under your stability policy?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1497,
+        "gen_ai.usage.output_tokens": 58,
+        "northstar.cost_usd": 0.000179,
+        "northstar.model_latency_ms": 1453.4
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "4958e7225adfe782",
+      "parent_id": "b4905e47dd0f3516",
+      "start": "2026-12-17T22:23:48.311309+00:00",
+      "end": "2026-12-17T22:23:48.311340+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9005 DELIVERED_EXCURSION\", \"account\": \"ACC-020 ACTIVE US\", \"parent\": null, \"lot\": \"LOT-NB-5512 RELEASED\", \"product\": \"PRD-103 Biologic\", \"sensor_log\": \"SENS-9005\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "f5daf9355455b6d8",
+      "parent_id": "b4905e47dd0f3516",
+      "start": "2026-12-17T22:23:48.311404+00:00",
+      "end": "2026-12-17T22:23:48.311419+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain beaconhill-immuno.org matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"beaconhill-immuno.org\", \"account_names\": [\"Beacon Hill Immunology\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "ddb3f1f688300a93",
+      "parent_id": "b4905e47dd0f3516",
+      "start": "2026-12-17T22:23:48.311449+00:00",
+      "end": "2026-12-17T22:23:48.311459+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"nurse.lead@beaconhill-immuno.org\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "775e7002c52c881f",
+      "parent_id": "b4905e47dd0f3516",
+      "start": "2026-12-17T22:23:48.311486+00:00",
+      "end": "2026-12-17T22:23:48.311556+00:00",
+      "duration_ms": 0.07,
+      "attributes": {
+        "terms": "[{\"term\": \"excursion\", \"meaning\": \"UNRESOLVED\", \"owner_role\": null, \"reason\": \"No sensor log\", \"conflict\": true, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "b9355a291b2208a4",
+      "parent_id": "b4905e47dd0f3516",
+      "start": "2026-12-17T22:23:48.311601+00:00",
+      "end": "2026-12-17T22:23:48.311739+00:00",
+      "duration_ms": 0.14,
+      "attributes": {
+        "intent.name": "stability",
+        "intent.params": "{\"intent\": \"stability\", \"shipment_id\": \"SHP-9005\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "7c8daf44cc3c6b9d",
+      "parent_id": "b9355a291b2208a4",
+      "start": "2026-12-17T22:23:48.311687+00:00",
+      "end": "2026-12-17T22:23:48.311700+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G8 stability",
+        "gate.passed": false,
+        "gate.reason": "Verdict QP_REVIEW: Excursion of 2.5 h within the 10.0 h limit: a QP confirms before any use (scope default D2)",
+        "gate.source": "SOP-01 v3.2, SOP-06 v1.8, stability handbook",
+        "gate.values": "{\"prior_hours\": 0.0, \"current_hours\": 2.5, \"cumulative_hours\": 2.5, \"limit_hours\": 10.0, \"min_recorded_c\": 2.8, \"peak_c\": 11.2, \"peak_ceiling_c\": 15.0, \"sensor_status\": \"MINOR_EXCURSION\", \"product_class\": \"Biologic\", \"jurisdiction\": \"US\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "8703f5e1df54a8d0",
+      "parent_id": "b9355a291b2208a4",
+      "start": "2026-12-17T22:23:48.311723+00:00",
+      "end": "2026-12-17T22:23:48.311732+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-103\", \"product_class\": \"Biologic\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "0b87c794ccb66982",
+      "parent_id": "b4905e47dd0f3516",
+      "start": "2026-12-17T22:23:48.311771+00:00",
+      "end": "2026-12-17T22:23:48.314835+00:00",
+      "duration_ms": 3.06,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "QA",
+        "tool.result": "ESC-0005"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "ticket_id": "TKT-2026-1009",
+  "trace_id": "5319fe7b7135021430e9148f6fbdcbc7",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "d627e73c52d7e6fe",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:51.225382+00:00",
+      "end": "2026-12-17T22:23:52.031804+00:00",
+      "duration_ms": 806.42,
+      "attributes": {
+        "ticket.id": "TKT-2026-1009",
+        "ticket.channel": "portal",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "stability"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [
+          "Verdict DO_NOT_USE: Freeze: -1.2 \u00b0C below 0.0 \u00b0C on a 2 to 8 \u00b0C biologic (SOP-01 rule 2)"
+        ],
+        "decision.documents": [
+          "SOP-01 v3.2",
+          "STABILITY-HANDBOOK"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nFigures in the ticket were not used. We used the sensor log. Sensor log SENS-9009: 1.2 h cumulative outside the band (limit 4.0 h), recorded range -1.2 to 4.8 \u00b0C. Freeze: -1.2 \u00b0C below 0.0 \u00b0C on a 2 to 8 \u00b0C biologic (SOP-01 rule 2). Verdict: do not use this product. Sources: STABILITY-HANDBOOK, SOP-01 v3.2.\n\nReference: TKT-2026-1009\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000184,
+        "northstar.latency_ms": 806.4
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "eae61583c35bc7fb",
+      "parent_id": "d627e73c52d7e6fe",
+      "start": "2026-12-17T22:23:51.225418+00:00",
+      "end": "2026-12-17T22:23:52.030945+00:00",
+      "duration_ms": 805.53,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "stability"
+        ],
+        "route.dropped_ids": [
+          "OphthaVEGF-20"
+        ],
+        "route.masked_input": "Cold spike on OphthaVEGF-20 (SHP-9009) \u2014 only 1.2 hours!\nThe logger on SHP-9009 dipped to -1.2C for just 1.2 hours. Since that is well under the 4-hour stability window, can we use these vials for afternoon eye injections?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1503,
+        "gen_ai.usage.output_tokens": 67,
+        "northstar.cost_usd": 0.000184,
+        "northstar.model_latency_ms": 805.3
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "778d52a3bae7aca8",
+      "parent_id": "d627e73c52d7e6fe",
+      "start": "2026-12-17T22:23:52.031060+00:00",
+      "end": "2026-12-17T22:23:52.031102+00:00",
+      "duration_ms": 0.04,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9009 DELIVERED_EXCURSION\", \"account\": \"ACC-012 ACTIVE IN\", \"parent\": \"ACC-001\", \"lot\": \"LOT-NB-1119 RELEASED\", \"product\": \"PRD-108 Biologic\", \"sensor_log\": \"SENS-9009\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "003140b0523c035d",
+      "parent_id": "d627e73c52d7e6fe",
+      "start": "2026-12-17T22:23:52.031213+00:00",
+      "end": "2026-12-17T22:23:52.031235+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain apollo-hyd.in matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"apollo-hyd.in\", \"account_names\": [\"Apollo Hyderabad Jubilee Hills\", \"Apollo MedGroup India\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "2bdd061e1d5fd447",
+      "parent_id": "d627e73c52d7e6fe",
+      "start": "2026-12-17T22:23:52.031282+00:00",
+      "end": "2026-12-17T22:23:52.031301+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"pharmacy@apollo-hyd.in\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "138292a3437505fa",
+      "parent_id": "d627e73c52d7e6fe",
+      "start": "2026-12-17T22:23:52.031352+00:00",
+      "end": "2026-12-17T22:23:52.031453+00:00",
+      "duration_ms": 0.1,
+      "attributes": {
+        "terms": []
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "9428155c4f4ca543",
+      "parent_id": "d627e73c52d7e6fe",
+      "start": "2026-12-17T22:23:52.031529+00:00",
+      "end": "2026-12-17T22:23:52.031725+00:00",
+      "duration_ms": 0.2,
+      "attributes": {
+        "intent.name": "stability",
+        "intent.params": "{\"intent\": \"stability\", \"shipment_id\": \"SHP-9009\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "fcc6f1f6a679f8cc",
+      "parent_id": "9428155c4f4ca543",
+      "start": "2026-12-17T22:23:52.031627+00:00",
+      "end": "2026-12-17T22:23:52.031650+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G8 stability",
+        "gate.passed": false,
+        "gate.reason": "Verdict DO_NOT_USE: Freeze: -1.2 \u00b0C below 0.0 \u00b0C on a 2 to 8 \u00b0C biologic (SOP-01 rule 2)",
+        "gate.source": "SOP-01 v3.2, SOP-06 v1.8, stability handbook",
+        "gate.values": "{\"prior_hours\": 0.0, \"current_hours\": 1.2, \"cumulative_hours\": 1.2, \"limit_hours\": 4.0, \"min_recorded_c\": -1.2, \"peak_c\": 4.1, \"peak_ceiling_c\": 15.0, \"sensor_status\": \"FREEZE_BREACH\", \"product_class\": \"Biologic\", \"jurisdiction\": \"IN\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "b6ec58bf3d4b406e",
+      "parent_id": "9428155c4f4ca543",
+      "start": "2026-12-17T22:23:52.031694+00:00",
+      "end": "2026-12-17T22:23:52.031712+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-108\", \"product_class\": \"Biologic\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

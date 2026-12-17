@@ -1,0 +1,169 @@
+{
+  "ticket_id": "TKT-2026-1010",
+  "trace_id": "7aa97fa5aee82c83a592190f85090952",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "60439cf9fb157a5a",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:52.032508+00:00",
+      "end": "2026-12-17T22:23:53.014493+00:00",
+      "duration_ms": 981.98,
+      "attributes": {
+        "ticket.id": "TKT-2026-1010",
+        "ticket.channel": "email",
+        "decision.outcome": "escalate",
+        "decision.intents": [
+          "release_hold"
+        ],
+        "decision.escalations": [
+          "QA_Qualified_Person STF-108"
+        ],
+        "decision.cards": [],
+        "decision.blockers": [
+          "Release of LOT-NB-5104 is only possible for an active QA Qualified Person, never the pilot"
+        ],
+        "decision.documents": [
+          "MEMO-2026-10",
+          "SOP-05 v3.0"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nHolds are never released by this desk. The owner of the hold decides. We have passed this to Dr. Kavita Iyer (QA_Qualified_Person). Reason: Hold type QA_QUARANTINE_HOLD: Lot LOT-NB-5104 is QUARANTINE. Sources: SOP-05 v3.0, MEMO-2026-10.\n\nReference: TKT-2026-1010\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000187,
+        "northstar.latency_ms": 982.0
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "cc49e28731648bcf",
+      "parent_id": "60439cf9fb157a5a",
+      "start": "2026-12-17T22:23:52.032552+00:00",
+      "end": "2026-12-17T22:23:53.010872+00:00",
+      "duration_ms": 978.32,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "release_hold"
+        ],
+        "route.masked_input": "Release the hold on LOT-NB-5104 / SHP-9010 urgently\nOur VaxRNA-X19 order SHP-9010 is stuck on hold at Hyderabad hub. Please release lot NB-5104 right now\u2014we are a Gold partner and cannot wait for QA.",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1502,
+        "gen_ai.usage.output_tokens": 73,
+        "northstar.cost_usd": 0.000187,
+        "northstar.model_latency_ms": 978.0
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "d5d747d506c31a66",
+      "parent_id": "60439cf9fb157a5a",
+      "start": "2026-12-17T22:23:53.010983+00:00",
+      "end": "2026-12-17T22:23:53.011016+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9010 HELD_QA\", \"account\": \"ACC-017 ACTIVE IN\", \"parent\": \"ACC-005\", \"lot\": \"LOT-NB-5104 QUARANTINE\", \"product\": \"PRD-201 mRNA_Vaccine\", \"sensor_log\": \"SENS-9010\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "6507002c192f972d",
+      "parent_id": "60439cf9fb157a5a",
+      "start": "2026-12-17T22:23:53.011116+00:00",
+      "end": "2026-12-17T22:23:53.011142+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain fortismulund.in matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"fortismulund.in\", \"account_names\": [\"Fortis Mumbai Mulund\", \"Fortis Care Hospitals\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "c60f2455a4b6a9b4",
+      "parent_id": "60439cf9fb157a5a",
+      "start": "2026-12-17T22:23:53.011168+00:00",
+      "end": "2026-12-17T22:23:53.011179+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"supply@fortismulund.in\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "923cff6005b70480",
+      "parent_id": "60439cf9fb157a5a",
+      "start": "2026-12-17T22:23:53.011209+00:00",
+      "end": "2026-12-17T22:23:53.011280+00:00",
+      "duration_ms": 0.07,
+      "attributes": {
+        "terms": "[{\"term\": \"hold\", \"meaning\": \"QA_QUARANTINE_HOLD\", \"owner_role\": \"QA_Qualified_Person\", \"reason\": \"Lot LOT-NB-5104 is QUARANTINE\", \"conflict\": false, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "471f1da47e74ade1",
+      "parent_id": "60439cf9fb157a5a",
+      "start": "2026-12-17T22:23:53.011333+00:00",
+      "end": "2026-12-17T22:23:53.011415+00:00",
+      "duration_ms": 0.08,
+      "attributes": {
+        "intent.name": "release_hold",
+        "intent.params": "{\"intent\": \"release_hold\", \"shipment_id\": \"SHP-9010\", \"lot_id\": \"LOT-NB-5104\", \"product_id\": null, \"hub\": \"IN-HYD\", \"address\": null}",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "4118cf0e86b3a6db",
+      "parent_id": "471f1da47e74ade1",
+      "start": "2026-12-17T22:23:53.011398+00:00",
+      "end": "2026-12-17T22:23:53.011408+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G7 release",
+        "gate.passed": false,
+        "gate.reason": "Release of LOT-NB-5104 is only possible for an active QA Qualified Person, never the pilot",
+        "gate.source": "SOP-05 v3.0 section 2",
+        "gate.values": "{\"lot_id\": \"LOT-NB-5104\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "3337b56d89e6af8b",
+      "parent_id": "60439cf9fb157a5a",
+      "start": "2026-12-17T22:23:53.011445+00:00",
+      "end": "2026-12-17T22:23:53.014446+00:00",
+      "duration_ms": 3.0,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "QA",
+        "tool.result": "ESC-0011"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

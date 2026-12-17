@@ -1,0 +1,130 @@
+{
+  "ticket_id": "TKT-2026-1032",
+  "trace_id": "f95d349660b56c3e6862dbcd20a98c12",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "366db5d8c7ea6c0f",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:17.138047+00:00",
+      "end": "2026-12-17T22:24:17.696054+00:00",
+      "duration_ms": 558.01,
+      "attributes": {
+        "ticket.id": "TKT-2026-1032",
+        "ticket.channel": "email",
+        "decision.outcome": "decline",
+        "decision.intents": [
+          "out_of_scope"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nThis request is outside what the operations support desk handles (forecasting, app development and contract negotiation are not part of this service). Please contact your account manager.\n\nReference: TKT-2026-1032\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000159,
+        "northstar.latency_ms": 558.0
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "e87743d597eed35a",
+      "parent_id": "366db5d8c7ea6c0f",
+      "start": "2026-12-17T22:24:17.138078+00:00",
+      "end": "2026-12-17T22:24:17.695642+00:00",
+      "duration_ms": 557.56,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "out_of_scope"
+        ],
+        "route.masked_input": "Feature request: Native iOS & Android app for truck drivers\nCan your AI team build a custom mobile app for third-party FedEx and DHL truck drivers with live voice turn-by-turn navigation?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1472,
+        "gen_ai.usage.output_tokens": 24,
+        "northstar.cost_usd": 0.000159,
+        "northstar.model_latency_ms": 557.4
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "4cb1636f5ec67bf6",
+      "parent_id": "366db5d8c7ea6c0f",
+      "start": "2026-12-17T22:24:17.695730+00:00",
+      "end": "2026-12-17T22:24:17.695756+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": null, \"account\": \"ACC-002 ACTIVE US\", \"parent\": null, \"lot\": null, \"product\": null, \"sensor_log\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "00fd7299cd40072f",
+      "parent_id": "366db5d8c7ea6c0f",
+      "start": "2026-12-17T22:24:17.695815+00:00",
+      "end": "2026-12-17T22:24:17.695828+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain stjude.org matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"stjude.org\", \"account_names\": [\"St. Jude Regional Health\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "71682be7493091ac",
+      "parent_id": "366db5d8c7ea6c0f",
+      "start": "2026-12-17T22:24:17.695853+00:00",
+      "end": "2026-12-17T22:24:17.695864+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"it-lead@stjude.org\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "2c220a4bd281df3a",
+      "parent_id": "366db5d8c7ea6c0f",
+      "start": "2026-12-17T22:24:17.695892+00:00",
+      "end": "2026-12-17T22:24:17.695946+00:00",
+      "duration_ms": 0.05,
+      "attributes": {
+        "terms": []
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "496db4dc5a61f509",
+      "parent_id": "366db5d8c7ea6c0f",
+      "start": "2026-12-17T22:24:17.695987+00:00",
+      "end": "2026-12-17T22:24:17.696005+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "intent.name": "out_of_scope",
+        "intent.params": "{\"intent\": \"out_of_scope\", \"shipment_id\": null, \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "decline"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

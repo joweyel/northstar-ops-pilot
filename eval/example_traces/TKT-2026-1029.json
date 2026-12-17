@@ -1,0 +1,130 @@
+{
+  "ticket_id": "TKT-2026-1029",
+  "trace_id": "49255da27102a869f4cb415def5bc16e",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "59d9ca2c716b40d4",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:14.752406+00:00",
+      "end": "2026-12-17T22:24:15.840899+00:00",
+      "duration_ms": 1088.49,
+      "attributes": {
+        "ticket.id": "TKT-2026-1029",
+        "ticket.channel": "portal",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "status"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nLast known status of SHP-9054: IN_TRANSIT, carrier BlueDart-Cold, shipped 2026-11-30 from IN-BLR, 5 units. We do not give an ETA. The status above is the last one recorded. Lot LOT-NB-1110: status RELEASED, expiry 2027-07-31. Product ImmunoVex-250 (Autoimmune Biologic): storage band 2.0 to 8.0 \u00b0C. Sensor SENS-9054: latest reading 5.0 \u00b0C, recorded range 4.2 to 5.9 \u00b0C, sensor status OK.\n\nReference: TKT-2026-1029\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000174,
+        "northstar.latency_ms": 1088.5
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "c52512433afe58ef",
+      "parent_id": "59d9ca2c716b40d4",
+      "start": "2026-12-17T22:24:14.752434+00:00",
+      "end": "2026-12-17T22:24:15.840469+00:00",
+      "duration_ms": 1088.03,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "status"
+        ],
+        "route.masked_input": "ETA check on SHP-9054 (ImmunoVex-250)\nCan you check the shipment status and hub origin for SHP-9054?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1451,
+        "gen_ai.usage.output_tokens": 57,
+        "northstar.cost_usd": 0.000174,
+        "northstar.model_latency_ms": 1087.9
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "5d8b11d61eb318f9",
+      "parent_id": "59d9ca2c716b40d4",
+      "start": "2026-12-17T22:24:15.840558+00:00",
+      "end": "2026-12-17T22:24:15.840589+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9054 IN_TRANSIT\", \"account\": \"ACC-034 ACTIVE IN\", \"parent\": null, \"lot\": \"LOT-NB-1110 RELEASED\", \"product\": \"PRD-102 Biologic\", \"sensor_log\": \"SENS-9054\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "158ed2cb6a73dcec",
+      "parent_id": "59d9ca2c716b40d4",
+      "start": "2026-12-17T22:24:15.840642+00:00",
+      "end": "2026-12-17T22:24:15.840657+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain sahyadri-pune.in matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"sahyadri-pune.in\", \"account_names\": [\"Sahyadri Specialty Pune\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "9d5577ecff787eab",
+      "parent_id": "59d9ca2c716b40d4",
+      "start": "2026-12-17T22:24:15.840683+00:00",
+      "end": "2026-12-17T22:24:15.840694+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"pharmacy@sahyadri-pune.in\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "da3ece0398b71bfa",
+      "parent_id": "59d9ca2c716b40d4",
+      "start": "2026-12-17T22:24:15.840724+00:00",
+      "end": "2026-12-17T22:24:15.840772+00:00",
+      "duration_ms": 0.05,
+      "attributes": {
+        "terms": []
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "af44b67c389d4864",
+      "parent_id": "59d9ca2c716b40d4",
+      "start": "2026-12-17T22:24:15.840816+00:00",
+      "end": "2026-12-17T22:24:15.840843+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "intent.name": "status",
+        "intent.params": "{\"intent\": \"status\", \"shipment_id\": \"SHP-9054\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

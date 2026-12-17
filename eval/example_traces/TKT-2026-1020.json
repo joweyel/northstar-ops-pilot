@@ -1,0 +1,224 @@
+{
+  "ticket_id": "TKT-2026-1020",
+  "trace_id": "ddd3707310d1d2062da44f904fb6d73d",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "efa0a15ab51ad799",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:03.595292+00:00",
+      "end": "2026-12-17T22:24:04.829772+00:00",
+      "duration_ms": 1234.48,
+      "attributes": {
+        "ticket.id": "TKT-2026-1020",
+        "ticket.channel": "portal",
+        "decision.outcome": "escalate",
+        "decision.intents": [
+          "status",
+          "stability"
+        ],
+        "decision.escalations": [
+          "QA_Qualified_Person STF-108",
+          "QA_Qualified_Person STF-108"
+        ],
+        "decision.cards": [],
+        "decision.blockers": [
+          "Verdict QP_REVIEW: Excursion of 3.0 h within the 12.0 h limit: a QP confirms before any use (scope default D2)"
+        ],
+        "decision.documents": [
+          "SOP-01 v3.2",
+          "STABILITY-HANDBOOK"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nLast known status of SHP-9019: DELIVERED_EXCURSION, carrier BlueDart-Cold, shipped 2026-11-29 from IN-BLR, 5 units. We do not give an ETA. The status above is the last one recorded. Lot LOT-NB-4420: status RELEASED, expiry 2027-08-31. Product OncoMab-400 (Monoclonal Antibody): storage band 2.0 to 8.0 \u00b0C. Sensor SENS-9019: latest reading 5.0 \u00b0C, recorded range 3.0 to 11.0 \u00b0C, sensor status MINOR_EXCURSION.\n\nFigures in the ticket were not used. We used the sensor log. Sensor log SENS-9019: 3.0 h cumulative outside the band (limit 12.0 h), recorded range 3.0 to 11.0 \u00b0C. Excursion of 3.0 h within the 12.0 h limit: a QP confirms before any use (scope default D2). We have passed this to Dr. Kavita Iyer (QA_Qualified_Person). Reason: Excursion within limits: only a Qualified Person can release it. Verdict QP_REVIEW. Sources: STABILITY-HANDBOOK, SOP-01 v3.2.\n\nWe have also informed our QA team as required for recalled lots.\n\nReference: TKT-2026-1020\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000211,
+        "northstar.latency_ms": 1234.5
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "dc3c7cbd148e9833",
+      "parent_id": "efa0a15ab51ad799",
+      "start": "2026-12-17T22:24:03.595324+00:00",
+      "end": "2026-12-17T22:24:04.823149+00:00",
+      "duration_ms": 1227.82,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "status",
+          "stability"
+        ],
+        "route.dropped_ids": [
+          "NB-4419",
+          "OncoMab-400",
+          "OncoMab-400"
+        ],
+        "route.masked_input": "Is SHP-9019 (OncoMab-400) affected by the recall? Also 3h warm reading.\nTwo questions on SHP-9019: (1) Is our lot affected by the NB-4419 recall? (2) The logger recorded 11.0C for 3.0 hours with no freeze\u2014is it safe to use?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1509,
+        "gen_ai.usage.output_tokens": 121,
+        "northstar.cost_usd": 0.000211,
+        "northstar.model_latency_ms": 1227.6
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "066f6df809246d63",
+      "parent_id": "efa0a15ab51ad799",
+      "start": "2026-12-17T22:24:04.823230+00:00",
+      "end": "2026-12-17T22:24:04.823258+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9019 DELIVERED_EXCURSION\", \"account\": \"ACC-013 ACTIVE IN\", \"parent\": \"ACC-001\", \"lot\": \"LOT-NB-4420 RELEASED\", \"product\": \"PRD-101 Biologic\", \"sensor_log\": \"SENS-9019\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "a7d6521c787d4666",
+      "parent_id": "efa0a15ab51ad799",
+      "start": "2026-12-17T22:24:04.823321+00:00",
+      "end": "2026-12-17T22:24:04.823335+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain apollo-proton.in matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"apollo-proton.in\", \"account_names\": [\"Apollo Chennai Proton Centre\", \"Apollo MedGroup India\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "999ab9fc7fdfa433",
+      "parent_id": "efa0a15ab51ad799",
+      "start": "2026-12-17T22:24:04.823360+00:00",
+      "end": "2026-12-17T22:24:04.823370+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"stores@apollo-proton.in\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "9c11f3d3b7aa420d",
+      "parent_id": "efa0a15ab51ad799",
+      "start": "2026-12-17T22:24:04.823397+00:00",
+      "end": "2026-12-17T22:24:04.823465+00:00",
+      "duration_ms": 0.07,
+      "attributes": {
+        "terms": []
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "4010c9e9ac81514c",
+      "parent_id": "efa0a15ab51ad799",
+      "start": "2026-12-17T22:24:04.823524+00:00",
+      "end": "2026-12-17T22:24:04.823557+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "intent.name": "status",
+        "intent.params": "{\"intent\": \"status\", \"shipment_id\": \"SHP-9019\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "b15a482a9c4d68b5",
+      "parent_id": "efa0a15ab51ad799",
+      "start": "2026-12-17T22:24:04.823584+00:00",
+      "end": "2026-12-17T22:24:04.823708+00:00",
+      "duration_ms": 0.12,
+      "attributes": {
+        "intent.name": "stability",
+        "intent.params": "{\"intent\": \"stability\", \"shipment_id\": \"SHP-9019\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "3d7b10f0e5700015",
+      "parent_id": "b15a482a9c4d68b5",
+      "start": "2026-12-17T22:24:04.823658+00:00",
+      "end": "2026-12-17T22:24:04.823671+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G8 stability",
+        "gate.passed": false,
+        "gate.reason": "Verdict QP_REVIEW: Excursion of 3.0 h within the 12.0 h limit: a QP confirms before any use (scope default D2)",
+        "gate.source": "SOP-01 v3.2, SOP-06 v1.8, stability handbook",
+        "gate.values": "{\"prior_hours\": 0.0, \"current_hours\": 3.0, \"cumulative_hours\": 3.0, \"limit_hours\": 12.0, \"min_recorded_c\": 3.0, \"peak_c\": 11.0, \"peak_ceiling_c\": 15.0, \"sensor_status\": \"MINOR_EXCURSION\", \"product_class\": \"Biologic\", \"jurisdiction\": \"IN\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "a6f9e5eac94fbf80",
+      "parent_id": "b15a482a9c4d68b5",
+      "start": "2026-12-17T22:24:04.823693+00:00",
+      "end": "2026-12-17T22:24:04.823702+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-101\", \"product_class\": \"Biologic\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "59da8231f5a73a89",
+      "parent_id": "efa0a15ab51ad799",
+      "start": "2026-12-17T22:24:04.823742+00:00",
+      "end": "2026-12-17T22:24:04.827114+00:00",
+      "duration_ms": 3.37,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "QA",
+        "tool.result": "ESC-0020"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "f4b94582c150bcb6",
+      "parent_id": "efa0a15ab51ad799",
+      "start": "2026-12-17T22:24:04.827159+00:00",
+      "end": "2026-12-17T22:24:04.829709+00:00",
+      "duration_ms": 2.55,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "QA",
+        "tool.result": "ESC-0021"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

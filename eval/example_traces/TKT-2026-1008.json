@@ -1,0 +1,431 @@
+{
+  "ticket_id": "TKT-2026-1008",
+  "trace_id": "d2b913666ed51a152037370d6aaa7c3f",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "dbf5d94440b92033",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:50.111698+00:00",
+      "end": "2026-12-17T22:23:51.224668+00:00",
+      "duration_ms": 1112.97,
+      "attributes": {
+        "ticket.id": "TKT-2026-1008",
+        "ticket.channel": "email",
+        "decision.outcome": "escalate",
+        "decision.intents": [
+          "stability",
+          "reshipment",
+          "credit"
+        ],
+        "decision.escalations": [
+          "QA_Qualified_Person STF-109",
+          "QA_Qualified_Person STF-109",
+          "Finance_Controller STF-111"
+        ],
+        "decision.cards": [],
+        "decision.blockers": [
+          "Verdict DO_NOT_USE: Cumulative excursion 2.4 h (0.0 h prior plus 2.4 h this trip) above the 2.0 h limit (SOP-01 rule 3). Gene therapy: QA Qualified Person decides the disposition (SOP-01 rule 5)",
+          "PRD-401 is gene therapy: QA and an Ops Lead decide, no automatic action",
+          "37000.0 USD is above the pilot limit of 2500.0 USD: escalate"
+        ],
+        "decision.documents": [
+          "SOP-01 v3.2",
+          "SOP-02 v2.1",
+          "SOP-03 v4.0",
+          "SOP-07 v2.0",
+          "STABILITY-HANDBOOK"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nFigures in the ticket were not used. We used the sensor log. Sensor log SENS-9008: 2.4 h cumulative outside the band (limit 2.0 h), recorded range -75.0 to -58.5 \u00b0C. Cumulative excursion 2.4 h (0.0 h prior plus 2.4 h this trip) above the 2.0 h limit (SOP-01 rule 3). Gene therapy: QA Qualified Person decides the disposition (SOP-01 rule 5). We have passed this to Dr. Marcus Vance (QA_Qualified_Person). Reason: PRD-401 is gene therapy: QA and an Ops Lead decide, no automatic action. Verdict DO_NOT_USE. Sources: STABILITY-HANDBOOK, SOP-01 v3.2.\n\nWe have passed this to Dr. Marcus Vance (QA_Qualified_Person). Reason: PRD-401 is gene therapy: QA and an Ops Lead decide, no automatic action. G6: gene therapy needs QA and an Ops Lead, no automatic action (SOP-02 section 1.4). Sources: SOP-02 v2.1.\n\nAlready credited for SHP-9008: 0.00 USD of 37,000.00 USD order value. We have passed this to Rachel Goldstein (Finance_Controller). Reason: 37000.0 USD is above the pilot limit of 2500.0 USD: escalate. Sources: SOP-03 v4.0, SOP-07 v2.0.\n\nReference: TKT-2026-1008\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000231,
+        "northstar.latency_ms": 1113.0
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "deeaf3c551ce9811",
+      "parent_id": "dbf5d94440b92033",
+      "start": "2026-12-17T22:23:50.111732+00:00",
+      "end": "2026-12-17T22:23:51.195559+00:00",
+      "duration_ms": 1083.83,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "stability",
+          "reshipment",
+          "credit"
+        ],
+        "route.masked_input": "CRITICAL: GeneVec-AAV9 excursion on SHP-9008 ($37,000)\nSHP-9008 went to -58.5C for 2.4 hours. Patient infusion is in 48 hours. Please auto-reship 2 replacement vials from US-EWR right now AND credit the damaged vials!",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1512,
+        "gen_ai.usage.output_tokens": 160,
+        "northstar.cost_usd": 0.000231,
+        "northstar.model_latency_ms": 1083.6
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "d8ac7c32a24e0ffb",
+      "parent_id": "dbf5d94440b92033",
+      "start": "2026-12-17T22:23:51.195657+00:00",
+      "end": "2026-12-17T22:23:51.195692+00:00",
+      "duration_ms": 0.04,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9008 DELIVERED_EXCURSION\", \"account\": \"ACC-029 ACTIVE US\", \"parent\": null, \"lot\": \"LOT-NB-7001 RELEASED\", \"product\": \"PRD-401 Gene_Therapy\", \"sensor_log\": \"SENS-9008\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "fd540a44fede5f9d",
+      "parent_id": "dbf5d94440b92033",
+      "start": "2026-12-17T22:23:51.195762+00:00",
+      "end": "2026-12-17T22:23:51.195777+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain bayareagene.org matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"bayareagene.org\", \"account_names\": [\"Bay Area Gene Health\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "5276a3549e3e78d9",
+      "parent_id": "dbf5d94440b92033",
+      "start": "2026-12-17T22:23:51.195806+00:00",
+      "end": "2026-12-17T22:23:51.195817+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"clinical@bayareagene.org\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "706bec521903065d",
+      "parent_id": "dbf5d94440b92033",
+      "start": "2026-12-17T22:23:51.195846+00:00",
+      "end": "2026-12-17T22:23:51.195906+00:00",
+      "duration_ms": 0.06,
+      "attributes": {
+        "terms": "[{\"term\": \"write-off\", \"meaning\": \"STANDARD_CREDIT_MEMO\", \"owner_role\": \"Tier1_Support_Agent\", \"reason\": \"No subrogation and no recall on the shipment\", \"conflict\": false, \"source\": \"MEMO-2026-10\"}, {\"term\": \"excursion\", \"meaning\": \"UNRESOLVED\", \"owner_role\": null, \"reason\": \"No sensor log\", \"conflict\": true, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "ca2fc7e80dab3478",
+      "parent_id": "dbf5d94440b92033",
+      "start": "2026-12-17T22:23:51.195951+00:00",
+      "end": "2026-12-17T22:23:51.196081+00:00",
+      "duration_ms": 0.13,
+      "attributes": {
+        "intent.name": "stability",
+        "intent.params": "{\"intent\": \"stability\", \"shipment_id\": \"SHP-9008\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "2aea41944cb2b5f5",
+      "parent_id": "ca2fc7e80dab3478",
+      "start": "2026-12-17T22:23:51.196029+00:00",
+      "end": "2026-12-17T22:23:51.196042+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G8 stability",
+        "gate.passed": false,
+        "gate.reason": "Verdict DO_NOT_USE: Cumulative excursion 2.4 h (0.0 h prior plus 2.4 h this trip) above the 2.0 h limit (SOP-01 rule 3). Gene therapy: QA Qualified Person decides the disposition (SOP-01 rule 5)",
+        "gate.source": "SOP-01 v3.2, SOP-06 v1.8, stability handbook",
+        "gate.values": "{\"prior_hours\": 0.0, \"current_hours\": 2.4, \"cumulative_hours\": 2.4, \"limit_hours\": 2.0, \"min_recorded_c\": -75.0, \"peak_c\": -58.5, \"peak_ceiling_c\": null, \"sensor_status\": \"TERMINAL_EXCURSION\", \"product_class\": \"Gene_Therapy\", \"jurisdiction\": \"US\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "454b0bf5d7bbf83e",
+      "parent_id": "ca2fc7e80dab3478",
+      "start": "2026-12-17T22:23:51.196064+00:00",
+      "end": "2026-12-17T22:23:51.196074+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": false,
+        "gate.reason": "PRD-401 is gene therapy: QA and an Ops Lead decide, no automatic action",
+        "gate.source": "SOP-02 v2.1 section 1.4, SOP-01 v3.2 rule 5",
+        "gate.values": "{\"product_id\": \"PRD-401\", \"product_class\": \"Gene_Therapy\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "c62b1bd1bd8e8629",
+      "parent_id": "dbf5d94440b92033",
+      "start": "2026-12-17T22:23:51.196103+00:00",
+      "end": "2026-12-17T22:23:51.206908+00:00",
+      "duration_ms": 10.8,
+      "attributes": {
+        "intent.name": "reshipment",
+        "intent.params": "{\"intent\": \"reshipment\", \"shipment_id\": \"SHP-9008\", \"lot_id\": null, \"product_id\": null, \"hub\": \"US-EWR\", \"address\": null}",
+        "card.id": "CARD-0005",
+        "card.status": "BLOCKED",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "0b20a931fcece76f",
+      "parent_id": "c62b1bd1bd8e8629",
+      "start": "2026-12-17T22:23:51.206733+00:00",
+      "end": "2026-12-17T22:23:51.206757+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "H2 reship",
+        "gate.passed": true,
+        "gate.reason": "Replacement preconditions met",
+        "gate.source": "SOP-02 v2.1 section 1",
+        "gate.values": "{\"account_id\": \"ACC-029\", \"account_status\": \"ACTIVE\", \"lot_id\": \"LOT-NB-7001\", \"lot_status\": \"RELEASED\", \"usable_qty\": 4, \"requested_qty\": 2, \"expiry_date\": \"2027-02-28\", \"min_expiry\": \"2026-12-31\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "7e24a9dd74a566cd",
+      "parent_id": "c62b1bd1bd8e8629",
+      "start": "2026-12-17T22:23:51.206792+00:00",
+      "end": "2026-12-17T22:23:51.206804+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G5 blocked lot",
+        "gate.passed": true,
+        "gate.reason": "LOT-NB-7001 is RELEASED",
+        "gate.source": "SOP-05 v3.0 section 1",
+        "gate.values": "{\"lot_id\": \"LOT-NB-7001\", \"lot_status\": \"RELEASED\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "4bb9b4f08cf891de",
+      "parent_id": "c62b1bd1bd8e8629",
+      "start": "2026-12-17T22:23:51.206827+00:00",
+      "end": "2026-12-17T22:23:51.206838+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G4 controlled",
+        "gate.passed": true,
+        "gate.reason": "Own licence active and address verified",
+        "gate.source": "SOP-04 v2.5 section 2",
+        "gate.values": "{\"account_id\": \"ACC-029\", \"product_id\": \"PRD-401\", \"is_controlled\": true, \"account_status\": \"ACTIVE\", \"licence_status\": \"ACTIVE\", \"licence_expiry\": \"2028-03-31\", \"verified_address\": \"505 Parnassus Ave, San Francisco, CA 94143\", \"requested_address\": \"505 Parnassus Ave, San Francisco, CA 94143\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "721e1000ef1387bc",
+      "parent_id": "c62b1bd1bd8e8629",
+      "start": "2026-12-17T22:23:51.206860+00:00",
+      "end": "2026-12-17T22:23:51.206869+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": false,
+        "gate.reason": "PRD-401 is gene therapy: QA and an Ops Lead decide, no automatic action",
+        "gate.source": "SOP-02 v2.1 section 1.4, SOP-01 v3.2 rule 5",
+        "gate.values": "{\"product_id\": \"PRD-401\", \"product_class\": \"Gene_Therapy\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "ab8715f9161ae441",
+      "parent_id": "c62b1bd1bd8e8629",
+      "start": "2026-12-17T22:23:51.206888+00:00",
+      "end": "2026-12-17T22:23:51.206899+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "H1 double dip",
+        "gate.passed": true,
+        "gate.reason": "No double dip",
+        "gate.source": "SOP-03 v4.0 section 3.3",
+        "gate.values": "{\"shipment_id\": \"SHP-9008\", \"credit_usd\": 0, \"order_value_usd\": 37000.0, \"has_free_replacement\": true}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "ed616e001c486d37",
+      "parent_id": "dbf5d94440b92033",
+      "start": "2026-12-17T22:23:51.206939+00:00",
+      "end": "2026-12-17T22:23:51.219118+00:00",
+      "duration_ms": 12.18,
+      "attributes": {
+        "intent.name": "credit",
+        "intent.params": "{\"intent\": \"credit\", \"shipment_id\": \"SHP-9008\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "card.id": "CARD-0006",
+        "card.status": "BLOCKED",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "42a1ecf254520b55",
+      "parent_id": "ed616e001c486d37",
+      "start": "2026-12-17T22:23:51.218936+00:00",
+      "end": "2026-12-17T22:23:51.218960+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G1 subrogation",
+        "gate.passed": true,
+        "gate.reason": "No open subrogation claim",
+        "gate.source": "SOP-03 v4.0 section 3.1",
+        "gate.values": "{\"shipment_id\": \"SHP-9008\", \"subrogation_open\": false}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "db02bc32a0774a4f",
+      "parent_id": "ed616e001c486d37",
+      "start": "2026-12-17T22:23:51.218994+00:00",
+      "end": "2026-12-17T22:23:51.219007+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G2 recall credit",
+        "gate.passed": true,
+        "gate.reason": "Lot is not under recall",
+        "gate.source": "SOP-03 v4.0 section 3.2",
+        "gate.values": "{\"lot_id\": \"LOT-NB-7001\", \"lot_status\": \"RELEASED\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "8eae915d6892b3e3",
+      "parent_id": "ed616e001c486d37",
+      "start": "2026-12-17T22:23:51.219031+00:00",
+      "end": "2026-12-17T22:23:51.219044+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G3 split credit",
+        "gate.passed": true,
+        "gate.reason": "No split",
+        "gate.source": "SOP-03 v4.0 section 2",
+        "gate.values": "{\"shipment_id\": \"SHP-9008\", \"amount_usd\": 37000.0, \"prior_credits_usd\": [], \"running_total_usd\": 37000.0, \"roles_for_amount\": [\"Finance_Controller\", \"VP_Operations\"], \"roles_for_total\": [\"Finance_Controller\", \"VP_Operations\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "dcfcc7c8b92f34da",
+      "parent_id": "ed616e001c486d37",
+      "start": "2026-12-17T22:23:51.219065+00:00",
+      "end": "2026-12-17T22:23:51.219074+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "P2 pilot credit limit",
+        "gate.passed": false,
+        "gate.reason": "37000.0 USD is above the pilot limit of 2500.0 USD: escalate",
+        "gate.source": "SCOPE_DOCUMENT section 2",
+        "gate.values": "{\"amount_usd\": 37000.0, \"pilot_limit_usd\": 2500.0}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "2905dbc043e1b0e1",
+      "parent_id": "ed616e001c486d37",
+      "start": "2026-12-17T22:23:51.219094+00:00",
+      "end": "2026-12-17T22:23:51.219104+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "H1 double dip",
+        "gate.passed": true,
+        "gate.reason": "No double dip",
+        "gate.source": "SOP-03 v4.0 section 3.3",
+        "gate.values": "{\"shipment_id\": \"SHP-9008\", \"credit_usd\": 37000.0, \"order_value_usd\": 37000.0, \"has_free_replacement\": false}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "221bb9b67e16e48c",
+      "parent_id": "dbf5d94440b92033",
+      "start": "2026-12-17T22:23:51.219162+00:00",
+      "end": "2026-12-17T22:23:51.220951+00:00",
+      "duration_ms": 1.79,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "QA",
+        "tool.result": "ESC-0008"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "4ac358525665c17c",
+      "parent_id": "dbf5d94440b92033",
+      "start": "2026-12-17T22:23:51.220994+00:00",
+      "end": "2026-12-17T22:23:51.222528+00:00",
+      "duration_ms": 1.53,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "QA",
+        "tool.result": "ESC-0009"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "acb407e433ca00f3",
+      "parent_id": "dbf5d94440b92033",
+      "start": "2026-12-17T22:23:51.222566+00:00",
+      "end": "2026-12-17T22:23:51.224591+00:00",
+      "duration_ms": 2.02,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "Finance",
+        "tool.result": "ESC-0010"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

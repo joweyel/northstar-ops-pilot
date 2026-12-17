@@ -1,0 +1,151 @@
+{
+  "ticket_id": "TKT-2026-1027",
+  "trace_id": "4004be2b169840c5ad775eed6869ba59",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "d264c87315f5c0c7",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:13.041831+00:00",
+      "end": "2026-12-17T22:24:14.057845+00:00",
+      "duration_ms": 1016.01,
+      "attributes": {
+        "ticket.id": "TKT-2026-1027",
+        "ticket.channel": "chat",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "policy",
+          "reshipment"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [
+          "MEMO-2026-11"
+        ],
+        "decision.unknowns": [
+          "Not answered (reshipment): Shipment not found"
+        ],
+        "decision.reply": "Hello,\n\nActive Ops Team Lead for IN this week: Deepa Menon (STF-118). STF-106 is ON_LEAVE, STF-118 covers (MEMO-2026-11). Sources: MEMO-2026-11.\n\nReference: TKT-2026-1027\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000203,
+        "northstar.latency_ms": 1016.0
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "6ddf7ba7e1bb56e0",
+      "parent_id": "d264c87315f5c0c7",
+      "start": "2026-12-17T22:24:13.041861+00:00",
+      "end": "2026-12-17T22:24:14.057348+00:00",
+      "duration_ms": 1015.49,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "policy",
+          "reshipment"
+        ],
+        "route.masked_input": "Who is covering India Ops Lead escalations this week?\nWe tried reaching <NAME> for an urgent $8,000 replacement approval in Bengaluru, and got an out-of-office bounce. Who should handle our India Ops Lead approvals this week?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1489,
+        "gen_ai.usage.output_tokens": 108,
+        "northstar.cost_usd": 0.000203,
+        "northstar.model_latency_ms": 1015.3
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "e2489268e023ab16",
+      "parent_id": "d264c87315f5c0c7",
+      "start": "2026-12-17T22:24:14.057435+00:00",
+      "end": "2026-12-17T22:24:14.057464+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": null, \"account\": \"ACC-001 ACTIVE IN\", \"parent\": null, \"lot\": null, \"product\": null, \"sensor_log\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "24a4e8368467a447",
+      "parent_id": "d264c87315f5c0c7",
+      "start": "2026-12-17T22:24:14.057529+00:00",
+      "end": "2026-12-17T22:24:14.057542+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain apollo-medgroup.in matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"apollo-medgroup.in\", \"account_names\": [\"Apollo MedGroup India\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "3166d5cf3ff563a3",
+      "parent_id": "d264c87315f5c0c7",
+      "start": "2026-12-17T22:24:14.057568+00:00",
+      "end": "2026-12-17T22:24:14.057577+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"ops@apollo-medgroup.in\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "12c4699212868550",
+      "parent_id": "d264c87315f5c0c7",
+      "start": "2026-12-17T22:24:14.057604+00:00",
+      "end": "2026-12-17T22:24:14.057662+00:00",
+      "duration_ms": 0.06,
+      "attributes": {
+        "terms": []
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "6ee15aab7869b0d3",
+      "parent_id": "d264c87315f5c0c7",
+      "start": "2026-12-17T22:24:14.057707+00:00",
+      "end": "2026-12-17T22:24:14.057747+00:00",
+      "duration_ms": 0.04,
+      "attributes": {
+        "intent.name": "policy",
+        "intent.params": "{\"intent\": \"policy\", \"shipment_id\": null, \"lot_id\": null, \"product_id\": null, \"hub\": \"IN-BLR\", \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "f7d169bf8a63d87b",
+      "parent_id": "d264c87315f5c0c7",
+      "start": "2026-12-17T22:24:14.057772+00:00",
+      "end": "2026-12-17T22:24:14.057795+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "intent.name": "reshipment",
+        "intent.params": "{\"intent\": \"reshipment\", \"shipment_id\": null, \"lot_id\": null, \"product_id\": null, \"hub\": \"IN-BLR\", \"address\": null}",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

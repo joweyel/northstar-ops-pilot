@@ -1,0 +1,184 @@
+{
+  "ticket_id": "TKT-2026-1022",
+  "trace_id": "287e0d6c86aec1e578ee46533d6c3834",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "f542772772d2fa65",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:05.465158+00:00",
+      "end": "2026-12-17T22:24:06.164490+00:00",
+      "duration_ms": 699.33,
+      "attributes": {
+        "ticket.id": "TKT-2026-1022",
+        "ticket.channel": "chat",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "status",
+          "stability"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [
+          "SOP-01 v3.2",
+          "STABILITY-HANDBOOK"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nLast known status of SHP-9011: DELIVERED, carrier DHL-Medical, shipped 2026-11-26 from EU-FRA, 6 units. We do not give an ETA. The status above is the last one recorded. Lot LOT-NB-3305: status RELEASED, expiry 2027-09-30. Product NeuroSed-C2 Cold-Chain Syringes: storage band 2.0 to 8.0 \u00b0C. Sensor SENS-9011: latest reading 5.0 \u00b0C, recorded range 3.4 to 6.2 \u00b0C, sensor status OK.\n\nFigures in the ticket were not used. We used the sensor log. Sensor log SENS-9011: 0.0 h cumulative outside the band (limit 6.0 h), recorded range 3.4 to 6.2 \u00b0C. No excursion recorded. The sensor log shows no excursion outside the storage band. Sources: STABILITY-HANDBOOK, SOP-01 v3.2.\n\nReference: TKT-2026-1022\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000199,
+        "northstar.latency_ms": 699.4
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "15683a3e98635e71",
+      "parent_id": "f542772772d2fa65",
+      "start": "2026-12-17T22:24:05.465189+00:00",
+      "end": "2026-12-17T22:24:06.163954+00:00",
+      "duration_ms": 698.77,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "status",
+          "stability"
+        ],
+        "route.masked_input": "Confirm lot status and temp compliance for SHP-9011\nCan you confirm the lot ID, expiry date, and whether SHP-9011 stayed within its 2-8C band?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1465,
+        "gen_ai.usage.output_tokens": 105,
+        "northstar.cost_usd": 0.000199,
+        "northstar.model_latency_ms": 698.6
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "3560d51c931c46b2",
+      "parent_id": "f542772772d2fa65",
+      "start": "2026-12-17T22:24:06.164034+00:00",
+      "end": "2026-12-17T22:24:06.164064+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9011 DELIVERED\", \"account\": \"ACC-019 ACTIVE EU\", \"parent\": \"ACC-006\", \"lot\": \"LOT-NB-3305 RELEASED\", \"product\": \"PRD-305 Controlled_Substance\", \"sensor_log\": \"SENS-9011\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "af420ca7ad79ecfd",
+      "parent_id": "f542772772d2fa65",
+      "start": "2026-12-17T22:24:06.164126+00:00",
+      "end": "2026-12-17T22:24:06.164140+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain rheinmain-pharma.de matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"rheinmain-pharma.de\", \"account_names\": [\"Rhein-Main Munich Depot\", \"Rhein-Main Pharma Group\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "29ca46a92398a109",
+      "parent_id": "f542772772d2fa65",
+      "start": "2026-12-17T22:24:06.164165+00:00",
+      "end": "2026-12-17T22:24:06.164176+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"depot@rheinmain-pharma.de\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "5613d435dac667c8",
+      "parent_id": "f542772772d2fa65",
+      "start": "2026-12-17T22:24:06.164201+00:00",
+      "end": "2026-12-17T22:24:06.164247+00:00",
+      "duration_ms": 0.05,
+      "attributes": {
+        "terms": []
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "f14c423f6026fa87",
+      "parent_id": "f542772772d2fa65",
+      "start": "2026-12-17T22:24:06.164286+00:00",
+      "end": "2026-12-17T22:24:06.164310+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "intent.name": "status",
+        "intent.params": "{\"intent\": \"status\", \"shipment_id\": \"SHP-9011\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "dfd45ba9939c4df7",
+      "parent_id": "f542772772d2fa65",
+      "start": "2026-12-17T22:24:06.164335+00:00",
+      "end": "2026-12-17T22:24:06.164435+00:00",
+      "duration_ms": 0.1,
+      "attributes": {
+        "intent.name": "stability",
+        "intent.params": "{\"intent\": \"stability\", \"shipment_id\": \"SHP-9011\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "9a63f5099cbcfcc6",
+      "parent_id": "dfd45ba9939c4df7",
+      "start": "2026-12-17T22:24:06.164386+00:00",
+      "end": "2026-12-17T22:24:06.164398+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G8 stability",
+        "gate.passed": true,
+        "gate.reason": "No excursion recorded",
+        "gate.source": "SOP-01 v3.2",
+        "gate.values": "{\"prior_hours\": 0.0, \"current_hours\": 0.0, \"cumulative_hours\": 0.0, \"limit_hours\": 6.0, \"min_recorded_c\": 3.4, \"peak_c\": 5.0, \"peak_ceiling_c\": null, \"sensor_status\": \"OK\", \"product_class\": \"Controlled_Substance\", \"jurisdiction\": \"EU\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "89e22b492c829e1f",
+      "parent_id": "dfd45ba9939c4df7",
+      "start": "2026-12-17T22:24:06.164420+00:00",
+      "end": "2026-12-17T22:24:06.164428+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-305\", \"product_class\": \"Controlled_Substance\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

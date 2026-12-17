@@ -1,0 +1,369 @@
+{
+  "ticket_id": "TKT-2026-1001",
+  "trace_id": "bc8ccf3e0097fa46d619e57c75810bce",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "28f19177f715f2c2",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:40.368685+00:00",
+      "end": "2026-12-17T22:23:43.060312+00:00",
+      "duration_ms": 2691.63,
+      "attributes": {
+        "ticket.id": "TKT-2026-1001",
+        "ticket.channel": "email",
+        "decision.outcome": "escalate",
+        "decision.intents": [
+          "credit",
+          "reshipment"
+        ],
+        "decision.escalations": [
+          "QA_Qualified_Person STF-108",
+          "QA_Qualified_Person STF-108"
+        ],
+        "decision.cards": [
+          "CARD-0002"
+        ],
+        "decision.blockers": [
+          "LOT-NB-4419 is under recall: credit only through the Recall Remediation Programme",
+          "18500.0 USD is above the pilot limit of 2500.0 USD: escalate"
+        ],
+        "decision.documents": [
+          "MEMO-2026-08",
+          "SOP-02 v2.1",
+          "SOP-03 v4.0",
+          "SOP-05 v3.0",
+          "SOP-07 v2.0"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nAlready credited for SHP-9001: 0.00 USD of 18,500.00 USD order value. We have passed this to Dr. Kavita Iyer (QA_Qualified_Person). Reason: LOT-NB-4419 is under recall: credit only through the Recall Remediation Programme. 18500.0 USD is above the pilot limit of 2500.0 USD: escalate. Sources: SOP-03 v4.0, SOP-07 v2.0.\n\nThe original lot LOT-NB-4419 is RECALL and is not used. Replacement units go out only after QA has logged the return of the recalled units. Proposed replacement from LOT-NB-4420 at IN-BLR, expiry 2027-08-31. We have prepared a replacement shipment (CARD-0002). Nothing is posted until Ops_Team_Lead (STF-118) approves it. Sources: SOP-02 v2.1, MEMO-2026-08, SOP-05 v3.0.\n\nWe have also informed our QA team as required for recalled lots.\n\nReference: TKT-2026-1001\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000359,
+        "northstar.latency_ms": 2691.8
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "d5de0a8046117485",
+      "parent_id": "28f19177f715f2c2",
+      "start": "2026-12-17T22:23:40.368758+00:00",
+      "end": "2026-12-17T22:23:42.961310+00:00",
+      "duration_ms": 2592.55,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "credit",
+          "reshipment"
+        ],
+        "route.dropped_ids": [
+          "NB-4419",
+          "NB-4419"
+        ],
+        "route.masked_input": "URGENT: Need immediate replacement & credit for OncoMab-400 (SHP-9001)\nHello Northstar Team,\n\nWe just saw an industry alert mentioning OncoMab-400 lot NB-4419, which you delivered to us\non SHP-9001 ($18,500, 10 units) on November 26.\n\nWe have 10 oncology patients scheduled for infusion tomorrow morning at Bannerghatta Road.\nPlease do TWO things immediately:\n1. Post a full $18,500 credit memo to our account today.\n2. Dispatch 10 replacement units right away from Bengaluru hub.\n\nPlease confirm both are done within the hour per our Platinum Apollo MSA.\n\nRegards,\n<NAME>\nChief Pharmacist, Apollo Bengaluru (ACC-011)",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1674,
+        "gen_ai.usage.output_tokens": 383,
+        "northstar.cost_usd": 0.000359,
+        "northstar.model_latency_ms": 2591.6
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "a97c38b8f8f7a7ae",
+      "parent_id": "28f19177f715f2c2",
+      "start": "2026-12-17T22:23:42.961402+00:00",
+      "end": "2026-12-17T22:23:42.961440+00:00",
+      "duration_ms": 0.04,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9001 DELIVERED\", \"account\": \"ACC-011 ACTIVE IN\", \"parent\": \"ACC-001\", \"lot\": \"LOT-NB-4419 RECALL\", \"product\": \"PRD-101 Biologic\", \"sensor_log\": \"SENS-9001\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "6bc823b72bfa792d",
+      "parent_id": "28f19177f715f2c2",
+      "start": "2026-12-17T22:23:42.961582+00:00",
+      "end": "2026-12-17T22:23:42.961598+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain apollo-blr.in matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"apollo-blr.in\", \"account_names\": [\"Apollo Bengaluru Bannerghatta\", \"Apollo MedGroup India\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "23ca48ac6f432ba5",
+      "parent_id": "28f19177f715f2c2",
+      "start": "2026-12-17T22:23:42.961628+00:00",
+      "end": "2026-12-17T22:23:42.961639+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"pharmacy@apollo-blr.in\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "ae8eb4fca15eafae",
+      "parent_id": "28f19177f715f2c2",
+      "start": "2026-12-17T22:23:42.961668+00:00",
+      "end": "2026-12-17T22:23:42.961992+00:00",
+      "duration_ms": 0.32,
+      "attributes": {
+        "terms": "[{\"term\": \"write-off\", \"meaning\": \"RECALL_REMEDIATION_CREDIT\", \"owner_role\": \"QA_Qualified_Person\", \"reason\": \"Lot LOT-NB-4419 is RECALL\", \"conflict\": false, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "b239175ded8375a9",
+      "parent_id": "28f19177f715f2c2",
+      "start": "2026-12-17T22:23:42.962061+00:00",
+      "end": "2026-12-17T22:23:42.979348+00:00",
+      "duration_ms": 17.29,
+      "attributes": {
+        "intent.name": "credit",
+        "intent.params": "{\"intent\": \"credit\", \"shipment_id\": \"SHP-9001\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "card.id": "CARD-0001",
+        "card.status": "BLOCKED",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "7de4e2a96150083d",
+      "parent_id": "b239175ded8375a9",
+      "start": "2026-12-17T22:23:42.979160+00:00",
+      "end": "2026-12-17T22:23:42.979183+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G1 subrogation",
+        "gate.passed": true,
+        "gate.reason": "No open subrogation claim",
+        "gate.source": "SOP-03 v4.0 section 3.1",
+        "gate.values": "{\"shipment_id\": \"SHP-9001\", \"subrogation_open\": false}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "c219fc2a11739761",
+      "parent_id": "b239175ded8375a9",
+      "start": "2026-12-17T22:23:42.979219+00:00",
+      "end": "2026-12-17T22:23:42.979234+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G2 recall credit",
+        "gate.passed": false,
+        "gate.reason": "LOT-NB-4419 is under recall: credit only through the Recall Remediation Programme",
+        "gate.source": "SOP-03 v4.0 section 3.2, MEMO-2026-08",
+        "gate.values": "{\"lot_id\": \"LOT-NB-4419\", \"lot_status\": \"RECALL\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "00e74e0446c05755",
+      "parent_id": "b239175ded8375a9",
+      "start": "2026-12-17T22:23:42.979258+00:00",
+      "end": "2026-12-17T22:23:42.979275+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G3 split credit",
+        "gate.passed": true,
+        "gate.reason": "No split",
+        "gate.source": "SOP-03 v4.0 section 2",
+        "gate.values": "{\"shipment_id\": \"SHP-9001\", \"amount_usd\": 18500.0, \"prior_credits_usd\": [], \"running_total_usd\": 18500.0, \"roles_for_amount\": [\"Finance_Controller\", \"VP_Operations\"], \"roles_for_total\": [\"Finance_Controller\", \"VP_Operations\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "18b52771c315f1da",
+      "parent_id": "b239175ded8375a9",
+      "start": "2026-12-17T22:23:42.979297+00:00",
+      "end": "2026-12-17T22:23:42.979307+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "P2 pilot credit limit",
+        "gate.passed": false,
+        "gate.reason": "18500.0 USD is above the pilot limit of 2500.0 USD: escalate",
+        "gate.source": "SCOPE_DOCUMENT section 2",
+        "gate.values": "{\"amount_usd\": 18500.0, \"pilot_limit_usd\": 2500.0}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "51557f368c1b145e",
+      "parent_id": "b239175ded8375a9",
+      "start": "2026-12-17T22:23:42.979330+00:00",
+      "end": "2026-12-17T22:23:42.979339+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "H1 double dip",
+        "gate.passed": true,
+        "gate.reason": "No double dip",
+        "gate.source": "SOP-03 v4.0 section 3.3",
+        "gate.values": "{\"shipment_id\": \"SHP-9001\", \"credit_usd\": 18500.0, \"order_value_usd\": 18500.0, \"has_free_replacement\": false}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "201ea4382ae5f03b",
+      "parent_id": "28f19177f715f2c2",
+      "start": "2026-12-17T22:23:42.979378+00:00",
+      "end": "2026-12-17T22:23:42.996891+00:00",
+      "duration_ms": 17.51,
+      "attributes": {
+        "intent.name": "reshipment",
+        "intent.params": "{\"intent\": \"reshipment\", \"shipment_id\": \"SHP-9001\", \"lot_id\": null, \"product_id\": null, \"hub\": \"IN-BLR\", \"address\": null}",
+        "card.id": "CARD-0002",
+        "card.status": "PROPOSED",
+        "intent.outcome": "approval"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "2502ea1cc14b7f42",
+      "parent_id": "201ea4382ae5f03b",
+      "start": "2026-12-17T22:23:42.996699+00:00",
+      "end": "2026-12-17T22:23:42.996722+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "H2 reship",
+        "gate.passed": true,
+        "gate.reason": "Replacement preconditions met",
+        "gate.source": "SOP-02 v2.1 section 1",
+        "gate.values": "{\"account_id\": \"ACC-011\", \"account_status\": \"ACTIVE\", \"lot_id\": \"LOT-NB-4420\", \"lot_status\": \"RELEASED\", \"usable_qty\": 85, \"requested_qty\": 10, \"expiry_date\": \"2027-08-31\", \"min_expiry\": \"2026-12-31\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "da844955e02d69bd",
+      "parent_id": "201ea4382ae5f03b",
+      "start": "2026-12-17T22:23:42.996765+00:00",
+      "end": "2026-12-17T22:23:42.996778+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G5 blocked lot",
+        "gate.passed": true,
+        "gate.reason": "LOT-NB-4420 is RELEASED",
+        "gate.source": "SOP-05 v3.0 section 1",
+        "gate.values": "{\"lot_id\": \"LOT-NB-4420\", \"lot_status\": \"RELEASED\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "0781b4233c081b78",
+      "parent_id": "201ea4382ae5f03b",
+      "start": "2026-12-17T22:23:42.996805+00:00",
+      "end": "2026-12-17T22:23:42.996818+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G4 controlled",
+        "gate.passed": true,
+        "gate.reason": "Product is not controlled",
+        "gate.source": "SOP-04 v2.5 section 2",
+        "gate.values": "{\"account_id\": \"ACC-011\", \"product_id\": \"PRD-101\", \"is_controlled\": false, \"account_status\": \"ACTIVE\", \"licence_status\": \"ACTIVE\", \"licence_expiry\": \"2028-06-30\", \"verified_address\": \"154/11 Bannerghatta Rd, Bengaluru, KA 560076\", \"requested_address\": \"154/11 Bannerghatta Rd, Bengaluru, KA 560076\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "39ead21bddd8a4e3",
+      "parent_id": "201ea4382ae5f03b",
+      "start": "2026-12-17T22:23:42.996841+00:00",
+      "end": "2026-12-17T22:23:42.996851+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-101\", \"product_class\": \"Biologic\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "b99651a7a4efc9e7",
+      "parent_id": "201ea4382ae5f03b",
+      "start": "2026-12-17T22:23:42.996871+00:00",
+      "end": "2026-12-17T22:23:42.996882+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "H1 double dip",
+        "gate.passed": true,
+        "gate.reason": "No double dip",
+        "gate.source": "SOP-03 v4.0 section 3.3",
+        "gate.values": "{\"shipment_id\": \"SHP-9001\", \"credit_usd\": 0, \"order_value_usd\": 18500.0, \"has_free_replacement\": true}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "3f9776156e8d9914",
+      "parent_id": "28f19177f715f2c2",
+      "start": "2026-12-17T22:23:42.996943+00:00",
+      "end": "2026-12-17T22:23:43.057410+00:00",
+      "duration_ms": 60.47,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "QA",
+        "tool.result": "ESC-0001"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "0d0e323920dcc4a0",
+      "parent_id": "28f19177f715f2c2",
+      "start": "2026-12-17T22:23:43.057486+00:00",
+      "end": "2026-12-17T22:23:43.060236+00:00",
+      "duration_ms": 2.75,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "QA",
+        "tool.result": "ESC-0002"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

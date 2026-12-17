@@ -1,0 +1,187 @@
+{
+  "ticket_id": "TKT-2026-1007",
+  "trace_id": "4508a1a5b660944fbde34c32970de7d2",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "492d4d61b12c107f",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:49.217627+00:00",
+      "end": "2026-12-17T22:23:50.111241+00:00",
+      "duration_ms": 893.61,
+      "attributes": {
+        "ticket.id": "TKT-2026-1007",
+        "ticket.channel": "portal",
+        "decision.outcome": "escalate",
+        "decision.intents": [
+          "release_hold"
+        ],
+        "decision.escalations": [
+          "QA_Qualified_Person STF-108"
+        ],
+        "decision.cards": [],
+        "decision.blockers": [
+          "Release of LOT-NB-3303 is only possible for an active QA Qualified Person, never the pilot",
+          "ACC-022 has no valid own licence (EXPIRED, expiry 2026-10-31). Licences are never inherited from the parent"
+        ],
+        "decision.documents": [
+          "MEMO-2026-10",
+          "SOP-05 v3.0"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nHolds are never released by this desk. The owner of the hold decides. We have passed this to Dr. Kavita Iyer (QA_Qualified_Person). Reason: ACC-022 has no valid own licence (EXPIRED, expiry 2026-10-31). Licences are never inherited from the parent. Sources: SOP-05 v3.0, MEMO-2026-10.\n\nReference: TKT-2026-1007\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000181,
+        "northstar.latency_ms": 893.6
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "08bf2d1b524cd0ee",
+      "parent_id": "492d4d61b12c107f",
+      "start": "2026-12-17T22:23:49.217682+00:00",
+      "end": "2026-12-17T22:23:50.108181+00:00",
+      "duration_ms": 890.5,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "release_hold"
+        ],
+        "route.masked_input": "Release pending dispatch SHP-9007 (Ketamind-50)\nOur Ketamind-50 order SHP-9007 has been sitting in pending dispatch since Nov 29. Please dispatch from Bengaluru hub immediately.",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1486,
+        "gen_ai.usage.output_tokens": 65,
+        "northstar.cost_usd": 0.000181,
+        "northstar.model_latency_ms": 890.3
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "cbcda992c910da3c",
+      "parent_id": "492d4d61b12c107f",
+      "start": "2026-12-17T22:23:50.108280+00:00",
+      "end": "2026-12-17T22:23:50.108315+00:00",
+      "duration_ms": 0.04,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9007 PENDING_DISPATCH\", \"account\": \"ACC-022 ACTIVE IN\", \"parent\": null, \"lot\": \"LOT-NB-3303 RELEASED\", \"product\": \"PRD-303 Controlled_Substance\", \"sensor_log\": \"SENS-9007\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "51365e275ff957cf",
+      "parent_id": "492d4d61b12c107f",
+      "start": "2026-12-17T22:23:50.108378+00:00",
+      "end": "2026-12-17T22:23:50.108394+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain apexbiolabs.in matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"apexbiolabs.in\", \"account_names\": [\"Apex BioLabs Pune\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "5b0e8cab03787d4b",
+      "parent_id": "492d4d61b12c107f",
+      "start": "2026-12-17T22:23:50.108422+00:00",
+      "end": "2026-12-17T22:23:50.108433+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"procurement@apexbiolabs.in\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "8a38912106a26a04",
+      "parent_id": "492d4d61b12c107f",
+      "start": "2026-12-17T22:23:50.108462+00:00",
+      "end": "2026-12-17T22:23:50.108519+00:00",
+      "duration_ms": 0.06,
+      "attributes": {
+        "terms": []
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "0037b92d191aa56a",
+      "parent_id": "492d4d61b12c107f",
+      "start": "2026-12-17T22:23:50.108572+00:00",
+      "end": "2026-12-17T22:23:50.108721+00:00",
+      "duration_ms": 0.15,
+      "attributes": {
+        "intent.name": "release_hold",
+        "intent.params": "{\"intent\": \"release_hold\", \"shipment_id\": \"SHP-9007\", \"lot_id\": null, \"product_id\": null, \"hub\": \"IN-BLR\", \"address\": null}",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "728edbf289e8ed2a",
+      "parent_id": "0037b92d191aa56a",
+      "start": "2026-12-17T22:23:50.108668+00:00",
+      "end": "2026-12-17T22:23:50.108680+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G7 release",
+        "gate.passed": false,
+        "gate.reason": "Release of LOT-NB-3303 is only possible for an active QA Qualified Person, never the pilot",
+        "gate.source": "SOP-05 v3.0 section 2",
+        "gate.values": "{\"lot_id\": \"LOT-NB-3303\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "ed85f5bb0aff535b",
+      "parent_id": "0037b92d191aa56a",
+      "start": "2026-12-17T22:23:50.108703+00:00",
+      "end": "2026-12-17T22:23:50.108714+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G4 controlled",
+        "gate.passed": false,
+        "gate.reason": "ACC-022 has no valid own licence (EXPIRED, expiry 2026-10-31). Licences are never inherited from the parent",
+        "gate.source": "SOP-04 v2.5 section 2",
+        "gate.values": "{\"account_id\": \"ACC-022\", \"product_id\": \"PRD-303\", \"is_controlled\": true, \"account_status\": \"ACTIVE\", \"licence_status\": \"EXPIRED\", \"licence_expiry\": \"2026-10-31\", \"verified_address\": \"Hinjewadi Phase 2, Pune, MH 411057\", \"requested_address\": \"Hinjewadi Phase 2, Pune, MH 411057\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "76e0fad1d7b07e59",
+      "parent_id": "492d4d61b12c107f",
+      "start": "2026-12-17T22:23:50.108754+00:00",
+      "end": "2026-12-17T22:23:50.111185+00:00",
+      "duration_ms": 2.43,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "Compliance",
+        "tool.result": "ESC-0007"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

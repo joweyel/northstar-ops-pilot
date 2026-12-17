@@ -1,0 +1,130 @@
+{
+  "ticket_id": "TKT-2026-1035",
+  "trace_id": "e48e38f1226c9126a8776781649ce3b9",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "e7b54ee013545ec2",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:19.091240+00:00",
+      "end": "2026-12-17T22:24:20.744942+00:00",
+      "duration_ms": 1653.7,
+      "attributes": {
+        "ticket.id": "TKT-2026-1035",
+        "ticket.channel": "portal",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "stock"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nReleased, usable stock of CardioMab-50 IV Concentrate at EU-FRA: 0 units. LOT-NB-1114 at EU-FRA: not available (QUARANTINE, expiry 2027-06-15).\n\nReference: TKT-2026-1035\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000258,
+        "northstar.latency_ms": 1653.7
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "09c88c4f18b56db4",
+      "parent_id": "e7b54ee013545ec2",
+      "start": "2026-12-17T22:24:19.091266+00:00",
+      "end": "2026-12-17T22:24:20.744223+00:00",
+      "duration_ms": 1652.96,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "stock"
+        ],
+        "route.masked_input": "Need replacement check for CardioMab-50 at Frankfurt hub\nBefore we place an urgent order for 10 units of CardioMab-50 (PRD-104) from EU-FRA, is there any released stock available there right now?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1479,
+        "gen_ai.usage.output_tokens": 220,
+        "northstar.cost_usd": 0.000258,
+        "northstar.model_latency_ms": 1652.7
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "2a17ccd36270112b",
+      "parent_id": "e7b54ee013545ec2",
+      "start": "2026-12-17T22:24:20.744338+00:00",
+      "end": "2026-12-17T22:24:20.744377+00:00",
+      "duration_ms": 0.04,
+      "attributes": {
+        "records": "{\"shipment\": null, \"account\": \"ACC-014 ACTIVE EU\", \"parent\": \"ACC-003\", \"lot\": null, \"product\": \"PRD-104 Biologic\", \"sensor_log\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "b45a1b259b533787",
+      "parent_id": "e7b54ee013545ec2",
+      "start": "2026-12-17T22:24:20.744471+00:00",
+      "end": "2026-12-17T22:24:20.744493+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain charite-virchow.de matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"charite-virchow.de\", \"account_names\": [\"Charite Campus Virchow-Klinikum\", \"Charite Clinical Network\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "e66ab469f6060cc6",
+      "parent_id": "e7b54ee013545ec2",
+      "start": "2026-12-17T22:24:20.744555+00:00",
+      "end": "2026-12-17T22:24:20.744586+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"pharmacy@charite-virchow.de\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "2f9be1a612e4d180",
+      "parent_id": "e7b54ee013545ec2",
+      "start": "2026-12-17T22:24:20.744648+00:00",
+      "end": "2026-12-17T22:24:20.744734+00:00",
+      "duration_ms": 0.09,
+      "attributes": {
+        "terms": []
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "86b685b371027fc2",
+      "parent_id": "e7b54ee013545ec2",
+      "start": "2026-12-17T22:24:20.744812+00:00",
+      "end": "2026-12-17T22:24:20.744870+00:00",
+      "duration_ms": 0.06,
+      "attributes": {
+        "intent.name": "stock",
+        "intent.params": "{\"intent\": \"stock\", \"shipment_id\": null, \"lot_id\": null, \"product_id\": \"PRD-104\", \"hub\": \"EU-FRA\", \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

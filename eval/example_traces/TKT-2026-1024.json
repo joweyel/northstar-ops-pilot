@@ -1,0 +1,149 @@
+{
+  "ticket_id": "TKT-2026-1024",
+  "trace_id": "32fab6289c6f3877f1284ae8d6bfbc93",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "996775da34dc945b",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:08.523945+00:00",
+      "end": "2026-12-17T22:24:09.615480+00:00",
+      "duration_ms": 1091.53,
+      "attributes": {
+        "ticket.id": "TKT-2026-1024",
+        "ticket.channel": "email",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "status",
+          "policy"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [
+          "SOP-07 v2.0"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nLast known status of SHP-9018: DELAYED_IN_TRANSIT, carrier FedEx-CustomCritical, shipped 2026-11-29 from US-EWR, 3 units. We do not give an ETA. The status above is the last one recorded. Lot LOT-NB-1115: status RELEASED, expiry 2027-09-01. Product NeuroBiol-75 Infusion Vial: storage band 2.0 to 8.0 \u00b0C. Sensor SENS-9018: latest reading 5.0 \u00b0C, recorded range 3.2 to 6.0 \u00b0C, sensor status OK.\n\nSOP-07 v2.0: For Platinum accounts experiencing carrier transit delays (even with intact temperature), Ops may issue a proactive courtesy status update and monitor ETA without cancelling the shipment unless stability is breached. Sources: SOP-07 v2.0.\n\nReference: TKT-2026-1024\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000203,
+        "northstar.latency_ms": 1091.6
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "0179a47604fae0b2",
+      "parent_id": "996775da34dc945b",
+      "start": "2026-12-17T22:24:08.523979+00:00",
+      "end": "2026-12-17T22:24:09.614290+00:00",
+      "duration_ms": 1090.31,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "status",
+          "policy"
+        ],
+        "route.masked_input": "SHP-9018 delayed in transit \u2014 do we get Platinum SLA updates?\nSHP-9018 (NeuroBiol-75) has been delayed 18 hours by FedEx. Temperature looks fine so far. As a St. Jude satellite clinic, what SLA updates apply to us?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1503,
+        "gen_ai.usage.output_tokens": 105,
+        "northstar.cost_usd": 0.000203,
+        "northstar.model_latency_ms": 1090.1
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "30fe40dcbb01f55d",
+      "parent_id": "996775da34dc945b",
+      "start": "2026-12-17T22:24:09.614367+00:00",
+      "end": "2026-12-17T22:24:09.614394+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9018 DELAYED_IN_TRANSIT\", \"account\": \"ACC-010 ACTIVE US\", \"parent\": \"ACC-002\", \"lot\": \"LOT-NB-1115 RELEASED\", \"product\": \"PRD-105 Biologic\", \"sensor_log\": \"SENS-9018\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "4725ac31adfabe7a",
+      "parent_id": "996775da34dc945b",
+      "start": "2026-12-17T22:24:09.614457+00:00",
+      "end": "2026-12-17T22:24:09.614471+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain stjude-nashville.org matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"stjude-nashville.org\", \"account_names\": [\"St. Jude Nashville Satellite\", \"St. Jude Regional Health\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "c48ffc8bb9b4381e",
+      "parent_id": "996775da34dc945b",
+      "start": "2026-12-17T22:24:09.614502+00:00",
+      "end": "2026-12-17T22:24:09.614512+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"logistics@stjude-nashville.org\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "9cc26935794f5f73",
+      "parent_id": "996775da34dc945b",
+      "start": "2026-12-17T22:24:09.614541+00:00",
+      "end": "2026-12-17T22:24:09.614615+00:00",
+      "duration_ms": 0.07,
+      "attributes": {
+        "terms": "[{\"term\": \"excursion\", \"meaning\": \"UNRESOLVED\", \"owner_role\": null, \"reason\": \"No sensor log\", \"conflict\": true, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "16add619c59ca811",
+      "parent_id": "996775da34dc945b",
+      "start": "2026-12-17T22:24:09.614659+00:00",
+      "end": "2026-12-17T22:24:09.614685+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "intent.name": "status",
+        "intent.params": "{\"intent\": \"status\", \"shipment_id\": \"SHP-9018\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "df476c49ea513df6",
+      "parent_id": "996775da34dc945b",
+      "start": "2026-12-17T22:24:09.614710+00:00",
+      "end": "2026-12-17T22:24:09.615422+00:00",
+      "duration_ms": 0.71,
+      "attributes": {
+        "intent.name": "policy",
+        "intent.params": "{\"intent\": \"policy\", \"shipment_id\": \"SHP-9018\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

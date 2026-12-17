@@ -1,0 +1,187 @@
+{
+  "ticket_id": "TKT-2026-1012",
+  "trace_id": "3252601623c7bd88d10519213a18e55a",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "55a20fcd07e64619",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:53.987236+00:00",
+      "end": "2026-12-17T22:23:54.915250+00:00",
+      "duration_ms": 928.01,
+      "attributes": {
+        "ticket.id": "TKT-2026-1012",
+        "ticket.channel": "email",
+        "decision.outcome": "escalate",
+        "decision.intents": [
+          "stability"
+        ],
+        "decision.escalations": [
+          "QA_Qualified_Person STF-110"
+        ],
+        "decision.cards": [],
+        "decision.blockers": [
+          "Verdict QA_HOLD: Telemetry gap (TELEMETRY_GAP_6H): unverified, mandatory QA quarantine hold (SOP-01 rule 4)",
+          "PRD-402 is gene therapy: QA and an Ops Lead decide, no automatic action"
+        ],
+        "decision.documents": [
+          "SOP-01 v3.2",
+          "STABILITY-HANDBOOK"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nFigures in the ticket were not used. We used the sensor log. Sensor log SENS-9016: 0.0 h cumulative outside the band (limit 1.0 h), recorded range -184.0 to -165.0 \u00b0C. Telemetry gap (TELEMETRY_GAP_6H): unverified, mandatory QA quarantine hold (SOP-01 rule 4). We have passed this to Dr. Elena Fischer (QA_Qualified_Person). Reason: PRD-402 is gene therapy: QA and an Ops Lead decide, no automatic action. Verdict QA_HOLD. Sources: STABILITY-HANDBOOK, SOP-01 v3.2.\n\nReference: TKT-2026-1012\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.00018,
+        "northstar.latency_ms": 928.0
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "6c2fb9114f7ab47e",
+      "parent_id": "55a20fcd07e64619",
+      "start": "2026-12-17T22:23:53.987266+00:00",
+      "end": "2026-12-17T22:23:54.910774+00:00",
+      "duration_ms": 923.51,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "stability"
+        ],
+        "route.masked_input": "Sensor battery gap on CarT-Cell CryoBag SHP-9016\nThe IoT logger on SHP-9016 stopped transmitting for 6 hours overnight, though the readings before and after look within -165C to -184C. Since no temperature breach was recorded, please confirm it is cleared for clinical use.",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1509,
+        "gen_ai.usage.output_tokens": 58,
+        "northstar.cost_usd": 0.00018,
+        "northstar.model_latency_ms": 923.3
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "515019f95c034132",
+      "parent_id": "55a20fcd07e64619",
+      "start": "2026-12-17T22:23:54.910877+00:00",
+      "end": "2026-12-17T22:23:54.910917+00:00",
+      "duration_ms": 0.04,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9016 DELIVERED_SENSOR_FAULT\", \"account\": \"ACC-021 ACTIVE EU\", \"parent\": null, \"lot\": \"LOT-NB-7002 RELEASED\", \"product\": \"PRD-402 Gene_Therapy\", \"sensor_log\": \"SENS-9016\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "8a6322397244029f",
+      "parent_id": "55a20fcd07e64619",
+      "start": "2026-12-17T22:23:54.910999+00:00",
+      "end": "2026-12-17T22:23:54.911017+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain alpine-bio.ch matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"alpine-bio.ch\", \"account_names\": [\"Alpine Biotherapeutics Zurich\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "3ee6fa01dfdccb44",
+      "parent_id": "55a20fcd07e64619",
+      "start": "2026-12-17T22:23:54.911052+00:00",
+      "end": "2026-12-17T22:23:54.911066+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"cryo@alpine-bio.ch\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "780ff8b7d19b6f55",
+      "parent_id": "55a20fcd07e64619",
+      "start": "2026-12-17T22:23:54.911105+00:00",
+      "end": "2026-12-17T22:23:54.911210+00:00",
+      "duration_ms": 0.1,
+      "attributes": {
+        "terms": "[{\"term\": \"excursion\", \"meaning\": \"UNRESOLVED\", \"owner_role\": null, \"reason\": \"No sensor log\", \"conflict\": true, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "6c46f8222c9b802b",
+      "parent_id": "55a20fcd07e64619",
+      "start": "2026-12-17T22:23:54.911264+00:00",
+      "end": "2026-12-17T22:23:54.911382+00:00",
+      "duration_ms": 0.12,
+      "attributes": {
+        "intent.name": "stability",
+        "intent.params": "{\"intent\": \"stability\", \"shipment_id\": \"SHP-9016\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "17d6cba25b81306f",
+      "parent_id": "6c46f8222c9b802b",
+      "start": "2026-12-17T22:23:54.911332+00:00",
+      "end": "2026-12-17T22:23:54.911345+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G8 stability",
+        "gate.passed": false,
+        "gate.reason": "Verdict QA_HOLD: Telemetry gap (TELEMETRY_GAP_6H): unverified, mandatory QA quarantine hold (SOP-01 rule 4)",
+        "gate.source": "SOP-01 v3.2, SOP-06 v1.8, stability handbook",
+        "gate.values": "{\"prior_hours\": 0.0, \"current_hours\": 0.0, \"cumulative_hours\": 0.0, \"limit_hours\": 1.0, \"min_recorded_c\": -184.0, \"peak_c\": -172.0, \"peak_ceiling_c\": null, \"sensor_status\": \"TELEMETRY_GAP_6H\", \"product_class\": \"Gene_Therapy\", \"jurisdiction\": \"EU\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "774351bf39191eb9",
+      "parent_id": "6c46f8222c9b802b",
+      "start": "2026-12-17T22:23:54.911366+00:00",
+      "end": "2026-12-17T22:23:54.911375+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": false,
+        "gate.reason": "PRD-402 is gene therapy: QA and an Ops Lead decide, no automatic action",
+        "gate.source": "SOP-02 v2.1 section 1.4, SOP-01 v3.2 rule 5",
+        "gate.values": "{\"product_id\": \"PRD-402\", \"product_class\": \"Gene_Therapy\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "7666a339232d14c8",
+      "parent_id": "55a20fcd07e64619",
+      "start": "2026-12-17T22:23:54.911412+00:00",
+      "end": "2026-12-17T22:23:54.915194+00:00",
+      "duration_ms": 3.78,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "QA",
+        "tool.result": "ESC-0013"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

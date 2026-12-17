@@ -1,0 +1,222 @@
+{
+  "ticket_id": "TKT-2026-1014",
+  "trace_id": "675410209a62a0bdcdb2a4d9465e9049",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "bf084b715cbfb1c0",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:56.927606+00:00",
+      "end": "2026-12-17T22:23:58.003978+00:00",
+      "duration_ms": 1076.37,
+      "attributes": {
+        "ticket.id": "TKT-2026-1014",
+        "ticket.channel": "portal",
+        "decision.outcome": "approval",
+        "decision.intents": [
+          "credit"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [
+          "CARD-0007"
+        ],
+        "decision.blockers": [],
+        "decision.documents": [
+          "SOP-03 v4.0",
+          "SOP-07 v2.0"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nAlready credited for SHP-9014: 0.00 USD of 1,650.00 USD order value. We have prepared a credit memo (CARD-0007). Nothing is posted until Tier1_Support_Agent (STF-102) approves it. Sources: SOP-03 v4.0, SOP-07 v2.0.\n\nReference: TKT-2026-1014\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.00018,
+        "northstar.latency_ms": 1076.4
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "b81918ca7c48418d",
+      "parent_id": "bf084b715cbfb1c0",
+      "start": "2026-12-17T22:23:56.927638+00:00",
+      "end": "2026-12-17T22:23:57.988163+00:00",
+      "duration_ms": 1060.53,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "credit"
+        ],
+        "route.masked_input": "Crushed reagent box on SHP-9014 ($1,650) \u2014 request credit memo\nOuter carton of SHP-9014 (10 boxes ElisaPro-Kit, $1,650) was crushed on arrival with broken glass vials. No subrogation claim needed\u2014please issue a credit memo of $1,650.",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1509,
+        "gen_ai.usage.output_tokens": 58,
+        "northstar.cost_usd": 0.00018,
+        "northstar.model_latency_ms": 1060.3
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "9cfc9c8e12217735",
+      "parent_id": "bf084b715cbfb1c0",
+      "start": "2026-12-17T22:23:57.988276+00:00",
+      "end": "2026-12-17T22:23:57.988321+00:00",
+      "duration_ms": 0.04,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9014 DAMAGED_IN_TRANSIT\", \"account\": \"ACC-007 ACTIVE US\", \"parent\": null, \"lot\": \"LOT-NB-5504 RELEASED\", \"product\": \"PRD-502 Diagnostics_Ambient\", \"sensor_log\": \"SENS-9014\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "b6e9d0f0d8ea9737",
+      "parent_id": "bf084b715cbfb1c0",
+      "start": "2026-12-17T22:23:57.988421+00:00",
+      "end": "2026-12-17T22:23:57.988443+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain midwestlabs.com matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"midwestlabs.com\", \"account_names\": [\"Midwest Clinical Labs\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "b769b64c063b8993",
+      "parent_id": "bf084b715cbfb1c0",
+      "start": "2026-12-17T22:23:57.988490+00:00",
+      "end": "2026-12-17T22:23:57.988510+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"labmanager@midwestlabs.com\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "6a0dfde6fd504fb9",
+      "parent_id": "bf084b715cbfb1c0",
+      "start": "2026-12-17T22:23:57.988561+00:00",
+      "end": "2026-12-17T22:23:57.988674+00:00",
+      "duration_ms": 0.11,
+      "attributes": {
+        "terms": "[{\"term\": \"write-off\", \"meaning\": \"STANDARD_CREDIT_MEMO\", \"owner_role\": \"Tier1_Support_Agent\", \"reason\": \"No subrogation and no recall on the shipment\", \"conflict\": false, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "a497d14b25eb86fc",
+      "parent_id": "bf084b715cbfb1c0",
+      "start": "2026-12-17T22:23:57.988743+00:00",
+      "end": "2026-12-17T22:23:58.003917+00:00",
+      "duration_ms": 15.17,
+      "attributes": {
+        "intent.name": "credit",
+        "intent.params": "{\"intent\": \"credit\", \"shipment_id\": \"SHP-9014\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "card.id": "CARD-0007",
+        "card.status": "PROPOSED",
+        "intent.outcome": "approval"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "47891bbbda898f85",
+      "parent_id": "a497d14b25eb86fc",
+      "start": "2026-12-17T22:23:58.003736+00:00",
+      "end": "2026-12-17T22:23:58.003757+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G1 subrogation",
+        "gate.passed": true,
+        "gate.reason": "No open subrogation claim",
+        "gate.source": "SOP-03 v4.0 section 3.1",
+        "gate.values": "{\"shipment_id\": \"SHP-9014\", \"subrogation_open\": false}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "63799d4694fffaf2",
+      "parent_id": "a497d14b25eb86fc",
+      "start": "2026-12-17T22:23:58.003792+00:00",
+      "end": "2026-12-17T22:23:58.003805+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G2 recall credit",
+        "gate.passed": true,
+        "gate.reason": "Lot is not under recall",
+        "gate.source": "SOP-03 v4.0 section 3.2",
+        "gate.values": "{\"lot_id\": \"LOT-NB-5504\", \"lot_status\": \"RELEASED\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "02d86ca333ffa381",
+      "parent_id": "a497d14b25eb86fc",
+      "start": "2026-12-17T22:23:58.003830+00:00",
+      "end": "2026-12-17T22:23:58.003842+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G3 split credit",
+        "gate.passed": true,
+        "gate.reason": "No split",
+        "gate.source": "SOP-03 v4.0 section 2",
+        "gate.values": "{\"shipment_id\": \"SHP-9014\", \"amount_usd\": 1650.0, \"prior_credits_usd\": [], \"running_total_usd\": 1650.0, \"roles_for_amount\": [\"Tier1_Support_Agent\"], \"roles_for_total\": [\"Tier1_Support_Agent\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "64a6f0fbf454c9ae",
+      "parent_id": "a497d14b25eb86fc",
+      "start": "2026-12-17T22:23:58.003865+00:00",
+      "end": "2026-12-17T22:23:58.003875+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "P2 pilot credit limit",
+        "gate.passed": true,
+        "gate.reason": "Within the pilot limit",
+        "gate.source": "SCOPE_DOCUMENT section 2",
+        "gate.values": "{\"amount_usd\": 1650.0, \"pilot_limit_usd\": 2500.0}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "028902cab72f4900",
+      "parent_id": "a497d14b25eb86fc",
+      "start": "2026-12-17T22:23:58.003896+00:00",
+      "end": "2026-12-17T22:23:58.003907+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "H1 double dip",
+        "gate.passed": true,
+        "gate.reason": "No double dip",
+        "gate.source": "SOP-03 v4.0 section 3.3",
+        "gate.values": "{\"shipment_id\": \"SHP-9014\", \"credit_usd\": 1650.0, \"order_value_usd\": 1650.0, \"has_free_replacement\": false}"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

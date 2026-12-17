@@ -1,0 +1,130 @@
+{
+  "ticket_id": "TKT-2026-1030",
+  "trace_id": "01a8b285a260671d18404e681fd2bc30",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "59acbfdf2d57d57c",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:15.841345+00:00",
+      "end": "2026-12-17T22:24:16.494172+00:00",
+      "duration_ms": 652.83,
+      "attributes": {
+        "ticket.id": "TKT-2026-1030",
+        "ticket.channel": "portal",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "stock"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nReleased, usable stock of OncoMab-400 (Monoclonal Antibody) at EU-FRA: 64 units. LOT-NB-4422 at EU-FRA: 64 released units, expiry 2027-09-30.\n\nReference: TKT-2026-1030\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000177,
+        "northstar.latency_ms": 652.8
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "4b8237f2f142dadb",
+      "parent_id": "59acbfdf2d57d57c",
+      "start": "2026-12-17T22:24:15.841373+00:00",
+      "end": "2026-12-17T22:24:16.493747+00:00",
+      "duration_ms": 652.37,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "stock"
+        ],
+        "route.masked_input": "Stock check for OncoMab-400 at Frankfurt hub\nHow many released, usable units of OncoMab-400 (PRD-101) are currently available at EU-FRA?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1463,
+        "gen_ai.usage.output_tokens": 62,
+        "northstar.cost_usd": 0.000177,
+        "northstar.model_latency_ms": 652.2
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "1dc52944105fd229",
+      "parent_id": "59acbfdf2d57d57c",
+      "start": "2026-12-17T22:24:16.493829+00:00",
+      "end": "2026-12-17T22:24:16.493857+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": null, \"account\": \"ACC-006 ACTIVE EU\", \"parent\": null, \"lot\": null, \"product\": \"PRD-101 Biologic\", \"sensor_log\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "6f599fea7e8a7797",
+      "parent_id": "59acbfdf2d57d57c",
+      "start": "2026-12-17T22:24:16.493914+00:00",
+      "end": "2026-12-17T22:24:16.493928+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain rheinmain-pharma.de matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"rheinmain-pharma.de\", \"account_names\": [\"Rhein-Main Pharma Group\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "20b709a618387919",
+      "parent_id": "59acbfdf2d57d57c",
+      "start": "2026-12-17T22:24:16.493953+00:00",
+      "end": "2026-12-17T22:24:16.493964+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"inventory@rheinmain-pharma.de\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "0b2c7ea1eb2f1e63",
+      "parent_id": "59acbfdf2d57d57c",
+      "start": "2026-12-17T22:24:16.493991+00:00",
+      "end": "2026-12-17T22:24:16.494039+00:00",
+      "duration_ms": 0.05,
+      "attributes": {
+        "terms": []
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "2caadb1e81603462",
+      "parent_id": "59acbfdf2d57d57c",
+      "start": "2026-12-17T22:24:16.494079+00:00",
+      "end": "2026-12-17T22:24:16.494126+00:00",
+      "duration_ms": 0.05,
+      "attributes": {
+        "intent.name": "stock",
+        "intent.params": "{\"intent\": \"stock\", \"shipment_id\": null, \"lot_id\": null, \"product_id\": \"PRD-101\", \"hub\": \"EU-FRA\", \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

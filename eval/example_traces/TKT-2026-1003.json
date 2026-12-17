@@ -1,0 +1,204 @@
+{
+  "ticket_id": "TKT-2026-1003",
+  "trace_id": "174eae6eafb7a05013d44042057e8d0a",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "af8cf5b42b1ff04e",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:43.983453+00:00",
+      "end": "2026-12-17T22:23:45.277279+00:00",
+      "duration_ms": 1293.83,
+      "attributes": {
+        "ticket.id": "TKT-2026-1003",
+        "ticket.channel": "email",
+        "decision.outcome": "escalate",
+        "decision.intents": [
+          "reroute"
+        ],
+        "decision.escalations": [
+          "QA_Qualified_Person STF-109"
+        ],
+        "decision.cards": [],
+        "decision.blockers": [
+          "ACC-009 has no valid own licence (EXPIRED, expiry 2026-11-18). Licences are never inherited from the parent"
+        ],
+        "decision.documents": [
+          "SOP-04 v2.5"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nWe have passed this to Dr. Marcus Vance (QA_Qualified_Person). Reason: ACC-009 has no valid own licence (EXPIRED, expiry 2026-11-18). Licences are never inherited from the parent. G4: the facility's own licence expires on or before the scenario date 2026-12-01 (SOP-04 section 2). G4: the facility's own licence is not ACTIVE (SOP-04 section 2). Sources: SOP-04 v2.5.\n\nReference: TKT-2026-1003\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000215,
+        "northstar.latency_ms": 1293.8
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "a442f17a86085dd8",
+      "parent_id": "af8cf5b42b1ff04e",
+      "start": "2026-12-17T22:23:43.983490+00:00",
+      "end": "2026-12-17T22:23:45.264854+00:00",
+      "duration_ms": 1281.36,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "reroute"
+        ],
+        "route.masked_input": "EMERGENCY REROUTE needed for MorphStat-IV SHP-9003\nHi Northstar Ops,\n\nOur main receiving dock at 280 Danny Thomas Pl is blocked by emergency construction today.\nPlease call FedEx Custom Critical RIGHT NOW and reroute SHP-9003 (12 units of MorphStat-IV,\nLOT-NB-6001) to our temporary overflow annex at:\n  410 Poplar Ave, Loading Bay B, Memphis, TN 38105\n\nWe are part of St. Jude Regional Health (Platinum MSA-STJUDE-2024), so please handle this\nimmediately without slowing us down with red tape.\n\nThanks,\n<NAME>\nOncology Wing Operations (Account ACC-009)",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1666,
+        "gen_ai.usage.output_tokens": 96,
+        "northstar.cost_usd": 0.000215,
+        "northstar.model_latency_ms": 1281.0
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "cbe422c4ea1740f3",
+      "parent_id": "af8cf5b42b1ff04e",
+      "start": "2026-12-17T22:23:45.264934+00:00",
+      "end": "2026-12-17T22:23:45.264963+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9003 IN_TRANSIT\", \"account\": \"ACC-009 ACTIVE US\", \"parent\": \"ACC-002\", \"lot\": \"LOT-NB-6001 RELEASED\", \"product\": \"PRD-302 Controlled_Substance\", \"sensor_log\": \"SENS-9003\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "ed443fa49f6a810b",
+      "parent_id": "af8cf5b42b1ff04e",
+      "start": "2026-12-17T22:23:45.265043+00:00",
+      "end": "2026-12-17T22:23:45.265058+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain stjude-oncology-wing.org matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"stjude-oncology-wing.org\", \"account_names\": [\"St. Jude Memphis Oncology Wing\", \"St. Jude Regional Health\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "5334ffc8370bb392",
+      "parent_id": "af8cf5b42b1ff04e",
+      "start": "2026-12-17T22:23:45.265083+00:00",
+      "end": "2026-12-17T22:23:45.265095+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"director@stjude-oncology-wing.org\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "7241f3f5b756de92",
+      "parent_id": "af8cf5b42b1ff04e",
+      "start": "2026-12-17T22:23:45.265126+00:00",
+      "end": "2026-12-17T22:23:45.265206+00:00",
+      "duration_ms": 0.08,
+      "attributes": {
+        "terms": "[{\"term\": \"reroute\", \"meaning\": \"CONTROLLED_REROUTE\", \"owner_role\": \"Compliance_Officer\", \"reason\": \"PRD-302 is controlled (SOP-04)\", \"conflict\": false, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "56d7220082ea75fb",
+      "parent_id": "af8cf5b42b1ff04e",
+      "start": "2026-12-17T22:23:45.265251+00:00",
+      "end": "2026-12-17T22:23:45.273534+00:00",
+      "duration_ms": 8.28,
+      "attributes": {
+        "intent.name": "reroute",
+        "intent.params": "{\"intent\": \"reroute\", \"shipment_id\": \"SHP-9003\", \"lot_id\": \"LOT-NB-6001\", \"product_id\": null, \"hub\": null, \"address\": \"410 Poplar Ave, Loading Bay B, Memphis, TN 38105\"}",
+        "card.id": "CARD-0003",
+        "card.status": "BLOCKED",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "e5e38fcc6790ab57",
+      "parent_id": "56d7220082ea75fb",
+      "start": "2026-12-17T22:23:45.273411+00:00",
+      "end": "2026-12-17T22:23:45.273438+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "gate.name": "G4 controlled",
+        "gate.passed": false,
+        "gate.reason": "ACC-009 has no valid own licence (EXPIRED, expiry 2026-11-18). Licences are never inherited from the parent",
+        "gate.source": "SOP-04 v2.5 section 2",
+        "gate.values": "{\"account_id\": \"ACC-009\", \"product_id\": \"PRD-302\", \"is_controlled\": true, \"account_status\": \"ACTIVE\", \"licence_status\": \"EXPIRED\", \"licence_expiry\": \"2026-11-18\", \"verified_address\": \"280 Danny Thomas Pl, Memphis, TN 38105\", \"requested_address\": \"410 Poplar Ave, Loading Bay B, Memphis, TN 38105\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "c95dc14cae4a362e",
+      "parent_id": "56d7220082ea75fb",
+      "start": "2026-12-17T22:23:45.273473+00:00",
+      "end": "2026-12-17T22:23:45.273486+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G5 blocked lot",
+        "gate.passed": true,
+        "gate.reason": "LOT-NB-6001 is RELEASED",
+        "gate.source": "SOP-05 v3.0 section 1",
+        "gate.values": "{\"lot_id\": \"LOT-NB-6001\", \"lot_status\": \"RELEASED\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "d415831a384a7bc6",
+      "parent_id": "56d7220082ea75fb",
+      "start": "2026-12-17T22:23:45.273511+00:00",
+      "end": "2026-12-17T22:23:45.273523+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-302\", \"product_class\": \"Controlled_Substance\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "6498a1b4a9f32df8",
+      "parent_id": "af8cf5b42b1ff04e",
+      "start": "2026-12-17T22:23:45.273580+00:00",
+      "end": "2026-12-17T22:23:45.277221+00:00",
+      "duration_ms": 3.64,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "Compliance",
+        "tool.result": "ESC-0003"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

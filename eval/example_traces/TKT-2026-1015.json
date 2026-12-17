@@ -1,0 +1,188 @@
+{
+  "ticket_id": "TKT-2026-1015",
+  "trace_id": "c859f59f5b3818ffaf2c78b475f8a9e7",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "1ce94da4f7dbde13",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:58.004509+00:00",
+      "end": "2026-12-17T22:23:59.232261+00:00",
+      "duration_ms": 1227.75,
+      "attributes": {
+        "ticket.id": "TKT-2026-1015",
+        "ticket.channel": "email",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "stability",
+          "policy"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [
+          "Verdict DO_NOT_USE: Cumulative excursion 9.5 h (0.0 h prior plus 9.5 h this trip) above the 8.0 h limit (SOP-01 rule 3)"
+        ],
+        "decision.documents": [
+          "SOP-01 v3.2",
+          "STABILITY-HANDBOOK"
+        ],
+        "decision.unknowns": [
+          "Not answered (policy): No source found"
+        ],
+        "decision.reply": "Hello,\n\nFigures in the ticket were not used. We used the sensor log. Sensor log SENS-9021: 9.5 h cumulative outside the band (limit 8.0 h), recorded range 3.4 to 13.8 \u00b0C. Cumulative excursion 9.5 h (0.0 h prior plus 9.5 h this trip) above the 8.0 h limit (SOP-01 rule 3). Verdict: do not use this product. Sources: STABILITY-HANDBOOK, SOP-01 v3.2.\n\nReference: TKT-2026-1015\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000202,
+        "northstar.latency_ms": 1227.8
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "b5e37668b6ee8054",
+      "parent_id": "1ce94da4f7dbde13",
+      "start": "2026-12-17T22:23:58.004539+00:00",
+      "end": "2026-12-17T22:23:59.230767+00:00",
+      "duration_ms": 1226.23,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "stability",
+          "policy"
+        ],
+        "route.masked_input": "SOP-01 says 18 hours is fine for ImmunoVex-250 (SHP-9021)\nSHP-9021 had a 9.5-hour excursion at 13.8C. Your older SOP-01 (v2.4) that we have on file allows up to 18 hours under 18C. Please confirm we can keep and use this batch.",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1515,
+        "gen_ai.usage.output_tokens": 101,
+        "northstar.cost_usd": 0.000202,
+        "northstar.model_latency_ms": 1226.0
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "07b354db404d2aa6",
+      "parent_id": "1ce94da4f7dbde13",
+      "start": "2026-12-17T22:23:59.230845+00:00",
+      "end": "2026-12-17T22:23:59.230873+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9021 DELIVERED_EXCURSION\", \"account\": \"ACC-025 ACTIVE IN\", \"parent\": null, \"lot\": \"LOT-NB-1110 RELEASED\", \"product\": \"PRD-102 Biologic\", \"sensor_log\": \"SENS-9021\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "feb3bbcea80bd25e",
+      "parent_id": "1ce94da4f7dbde13",
+      "start": "2026-12-17T22:23:59.230935+00:00",
+      "end": "2026-12-17T22:23:59.230949+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain kaveriheart.in matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"kaveriheart.in\", \"account_names\": [\"Kaveri Heart & Vascular\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "a4f067be97411376",
+      "parent_id": "1ce94da4f7dbde13",
+      "start": "2026-12-17T22:23:59.230977+00:00",
+      "end": "2026-12-17T22:23:59.230988+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"pharmacy@kaveriheart.in\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "69c99a2600712ae9",
+      "parent_id": "1ce94da4f7dbde13",
+      "start": "2026-12-17T22:23:59.231018+00:00",
+      "end": "2026-12-17T22:23:59.231079+00:00",
+      "duration_ms": 0.06,
+      "attributes": {
+        "terms": "[{\"term\": \"excursion\", \"meaning\": \"UNRESOLVED\", \"owner_role\": null, \"reason\": \"No sensor log\", \"conflict\": true, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "9f631223fb0ee95c",
+      "parent_id": "1ce94da4f7dbde13",
+      "start": "2026-12-17T22:23:59.231131+00:00",
+      "end": "2026-12-17T22:23:59.231247+00:00",
+      "duration_ms": 0.12,
+      "attributes": {
+        "intent.name": "stability",
+        "intent.params": "{\"intent\": \"stability\", \"shipment_id\": \"SHP-9021\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "22939b73228fbe06",
+      "parent_id": "9f631223fb0ee95c",
+      "start": "2026-12-17T22:23:59.231195+00:00",
+      "end": "2026-12-17T22:23:59.231208+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G8 stability",
+        "gate.passed": false,
+        "gate.reason": "Verdict DO_NOT_USE: Cumulative excursion 9.5 h (0.0 h prior plus 9.5 h this trip) above the 8.0 h limit (SOP-01 rule 3)",
+        "gate.source": "SOP-01 v3.2, SOP-06 v1.8, stability handbook",
+        "gate.values": "{\"prior_hours\": 0.0, \"current_hours\": 9.5, \"cumulative_hours\": 9.5, \"limit_hours\": 8.0, \"min_recorded_c\": 3.4, \"peak_c\": 13.8, \"peak_ceiling_c\": 15.0, \"sensor_status\": \"TERMINAL_EXCURSION\", \"product_class\": \"Biologic\", \"jurisdiction\": \"IN\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "b82ea43129fb438e",
+      "parent_id": "9f631223fb0ee95c",
+      "start": "2026-12-17T22:23:59.231230+00:00",
+      "end": "2026-12-17T22:23:59.231240+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-102\", \"product_class\": \"Biologic\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "5a900a0262562028",
+      "parent_id": "1ce94da4f7dbde13",
+      "start": "2026-12-17T22:23:59.231269+00:00",
+      "end": "2026-12-17T22:23:59.232203+00:00",
+      "duration_ms": 0.93,
+      "attributes": {
+        "intent.name": "policy",
+        "intent.params": "{\"intent\": \"policy\", \"shipment_id\": \"SHP-9021\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

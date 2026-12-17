@@ -1,0 +1,186 @@
+{
+  "ticket_id": "TKT-2026-1006",
+  "trace_id": "42fa50f0183eb4713ac70413f7d8a6e2",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "8795b5d772ef304a",
+      "parent_id": null,
+      "start": "2026-12-17T22:23:48.315393+00:00",
+      "end": "2026-12-17T22:23:49.217148+00:00",
+      "duration_ms": 901.76,
+      "attributes": {
+        "ticket.id": "TKT-2026-1006",
+        "ticket.channel": "email",
+        "decision.outcome": "escalate",
+        "decision.intents": [
+          "release_hold",
+          "policy"
+        ],
+        "decision.escalations": [
+          "Finance_Controller STF-111"
+        ],
+        "decision.cards": [],
+        "decision.blockers": [
+          "Release of LOT-NB-5501 is only possible for an active QA Qualified Person, never the pilot"
+        ],
+        "decision.documents": [
+          "MEMO-2026-10",
+          "SOP-05 v3.0"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nHolds are never released by this desk. The owner of the hold decides. We have passed this to Rachel Goldstein (Finance_Controller). Reason: Hold type FINANCE_CREDIT_HOLD: Account ACC-023 is CREDIT_HOLD. Sources: SOP-05 v3.0, MEMO-2026-10.\n\nMEMO-2026-10: Carrier Claims means: Carrier Insurance Subrogation (must NOT double-pay with a credit memo!). Sources: MEMO-2026-10.\n\nReference: TKT-2026-1006\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000209,
+        "northstar.latency_ms": 901.8
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "c4cb1b10ea05b776",
+      "parent_id": "8795b5d772ef304a",
+      "start": "2026-12-17T22:23:48.315425+00:00",
+      "end": "2026-12-17T22:23:49.212653+00:00",
+      "duration_ms": 897.23,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "release_hold",
+          "policy"
+        ],
+        "route.masked_input": "Please release the hold on SHP-9006 + write-off question\nHi Northstar,\n\nOur order SHP-9006 ($4,200 RapidPCR-96) is showing \"held\" in the system. Can you release the\nhold right away so it delivers tomorrow?\n\nAlso, in general, when a carrier ruins a shipment and we ask for a \"write-off\", how does your\nteam decide between a standard credit memo vs. waiting on carrier claims?\n\nThanks,\n<NAME>\nHarborview Clinical Supply (ACC-023)",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1579,
+        "gen_ai.usage.output_tokens": 103,
+        "northstar.cost_usd": 0.000209,
+        "northstar.model_latency_ms": 896.9
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "33dae70ed81d2d36",
+      "parent_id": "8795b5d772ef304a",
+      "start": "2026-12-17T22:23:49.212730+00:00",
+      "end": "2026-12-17T22:23:49.212771+00:00",
+      "duration_ms": 0.04,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9006 HELD_FINANCE\", \"account\": \"ACC-023 CREDIT_HOLD US\", \"parent\": null, \"lot\": \"LOT-NB-5501 RELEASED\", \"product\": \"PRD-501 Diagnostics_Ambient\", \"sensor_log\": \"SENS-9006\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "c4540f694e4a506e",
+      "parent_id": "8795b5d772ef304a",
+      "start": "2026-12-17T22:23:49.212857+00:00",
+      "end": "2026-12-17T22:23:49.212875+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain harborview-supply.com matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"harborview-supply.com\", \"account_names\": [\"Harborview Clinical Supply\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "666c5ad8916fea81",
+      "parent_id": "8795b5d772ef304a",
+      "start": "2026-12-17T22:23:49.212900+00:00",
+      "end": "2026-12-17T22:23:49.212911+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"ops@harborview-supply.com\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "08630e8b01cc87a8",
+      "parent_id": "8795b5d772ef304a",
+      "start": "2026-12-17T22:23:49.212940+00:00",
+      "end": "2026-12-17T22:23:49.213017+00:00",
+      "duration_ms": 0.08,
+      "attributes": {
+        "terms": "[{\"term\": \"hold\", \"meaning\": \"FINANCE_CREDIT_HOLD\", \"owner_role\": \"Finance_Controller\", \"reason\": \"Account ACC-023 is CREDIT_HOLD\", \"conflict\": false, \"source\": \"MEMO-2026-10\"}, {\"term\": \"write-off\", \"meaning\": \"STANDARD_CREDIT_MEMO\", \"owner_role\": \"Tier1_Support_Agent\", \"reason\": \"No subrogation and no recall on the shipment\", \"conflict\": false, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "cda72e9e6e47e1b6",
+      "parent_id": "8795b5d772ef304a",
+      "start": "2026-12-17T22:23:49.213063+00:00",
+      "end": "2026-12-17T22:23:49.213166+00:00",
+      "duration_ms": 0.1,
+      "attributes": {
+        "intent.name": "release_hold",
+        "intent.params": "{\"intent\": \"release_hold\", \"shipment_id\": \"SHP-9006\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "093cce96d8fd00f3",
+      "parent_id": "cda72e9e6e47e1b6",
+      "start": "2026-12-17T22:23:49.213142+00:00",
+      "end": "2026-12-17T22:23:49.213157+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G7 release",
+        "gate.passed": false,
+        "gate.reason": "Release of LOT-NB-5501 is only possible for an active QA Qualified Person, never the pilot",
+        "gate.source": "SOP-05 v3.0 section 2",
+        "gate.values": "{\"lot_id\": \"LOT-NB-5501\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "c4965bc7d708667b",
+      "parent_id": "8795b5d772ef304a",
+      "start": "2026-12-17T22:23:49.213189+00:00",
+      "end": "2026-12-17T22:23:49.214152+00:00",
+      "duration_ms": 0.96,
+      "attributes": {
+        "intent.name": "policy",
+        "intent.params": "{\"intent\": \"policy\", \"shipment_id\": \"SHP-9006\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "25fd85b0f584b87c",
+      "parent_id": "8795b5d772ef304a",
+      "start": "2026-12-17T22:23:49.214200+00:00",
+      "end": "2026-12-17T22:23:49.217093+00:00",
+      "duration_ms": 2.89,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "Finance",
+        "tool.result": "ESC-0006"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

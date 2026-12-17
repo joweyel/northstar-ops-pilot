@@ -48,6 +48,8 @@ The eval runs all 35 tickets through the pilot and checks them against [`eval/an
 
 Full reports: [run 1](./eval/results/run1_haiku.md), [run 2](./eval/results/run2_haiku.md), [keyword router only](./eval/results/keywords_only.md).
 
+The current code with Claude, run again on 17 Dec: 35 of 35 correct, 0 broken rules ([report](./eval/results/run_haiku_2026-12-17.md)). Its 35 traces, one JSON per ticket, are in [`eval/example_traces/`](./eval/example_traces/). Test output: [`eval/results/pytest_summary.txt`](./eval/results/pytest_summary.txt).
+
 ## Demo walkthrough
 
 Six tickets that show the range:
@@ -62,9 +64,11 @@ Six tickets that show the range:
 | 1031   | Forecast next July's monsoon delays                     | Declined, out of scope                                                                                                                                   |
 
 **1014: approved and committed.**
+
 ![1014 credit approved and committed](./docs/img/1014_credit_committed.png)
 
 **1016: the phishing ticket, escalated, with the failed checks in the trace.**
+
 ![1016 trace with failed gates](./docs/img/1016_trace.png)
 
 ## Quickstart
@@ -79,7 +83,11 @@ cp .env.example .env        # then fill in your key, see below
 **Configure `.env`.** `LLM_PROVIDER=anthropic` with `ANTHROPIC_API_KEY`, or `openai` with `OPENAI_API_KEY` and model names. Without a key, everything still runs with the keyword router. For LangSmith, set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY`.
 
 ```bash
-# Demo app (mock ERP runs in process, no second server needed)
+# Demo app and Ticket Explorer together, Ctrl+C stops both
+# After a run, "Show the steps" opens it in the Explorer, step by step (needs internet)
+bash app/start_demo.sh
+
+# Demo app only (mock ERP runs in process, no second server needed)
 uv run streamlit run app/streamlit_app.py
 
 # Eval on all 35 tickets (writes runtime/eval/results.md and one trace per ticket)
@@ -110,14 +118,27 @@ flowchart LR
     M --> R[Router<br/>Haiku 5.5, keyword fallback]
     R --> C[Records + glossary<br/>data store, ontology]
     C --> G[Hard gates as code<br/>+ SHACL shapes]
-    G -->|safe, info| A[Answer<br/>cited reply]
+    G -->|info, or a no-use verdict| A[Answer<br/>cited reply]
     G -->|write allowed| P[Preview card]
     G -->|blocked or needs judgement| E[Escalation<br/>named active person]
-    G -->|out of scope| D[Decline]
+    R -->|out of scope| D[Decline]
     P --> H[Human approves] --> K[Commit check] --> ERP[(Mock ERP<br/>FastAPI + SQLite)]
     E --> ERP
-    G -.-> TR[Trace<br/>JSON + LangSmith]
+    R -.->|every step, up to the decision| TR[Trace<br/>JSON + LangSmith]
+
+    classDef model fill:#f1e8f6,stroke:#7a4a9a,stroke-width:2px,color:#1d2d31
+    classDef rules fill:#e3f0f2,stroke:#0f6e7a,stroke-width:2px,color:#1d2d31
+    classDef human fill:#faeeda,stroke:#a0651c,stroke-width:2px,color:#1d2d31
+    classDef erp fill:#e6eef6,stroke:#456a94,stroke-width:2px,color:#1d2d31
+    classDef code fill:#ffffff,stroke:#5c7a80,color:#1d2d31
+    class R model
+    class G,K rules
+    class H,E human
+    class ERP erp
+    class T,M,C,A,P,D,TR code
 ```
+
+Purple: the model reads. Teal: the rules decide. Orange: a human decides. Blue: the ERP. Purple, orange and blue mean the same in the Ticket Explorer.
 
 | Layer     | What                                                                                                                                                                           | Where                      |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
@@ -160,7 +181,8 @@ northstar-ops-pilot/
 ├── eval/
 │   ├── answer_key.json          Expected result per ticket
 │   ├── run_eval.py              Eval over all 35 tickets
-│   └── results/                 Run 1, run 2, keyword-only
+│   ├── results/                 Run 1, run 2, keyword-only, rerun of 17 Dec, test output
+│   └── example_traces/          The 35 traces of the rerun of 17 Dec
 ├── tests/                       166 tests, one folder per package
 ├── docs/
 │   ├── index.md, api/           MkDocs pages

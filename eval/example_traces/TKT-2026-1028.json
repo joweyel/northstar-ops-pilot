@@ -1,0 +1,132 @@
+{
+  "ticket_id": "TKT-2026-1028",
+  "trace_id": "f6833262ea586bc54448276c1f0e4dba",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "be45c2b7c8d4ae7b",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:14.058311+00:00",
+      "end": "2026-12-17T22:24:14.752001+00:00",
+      "duration_ms": 693.69,
+      "attributes": {
+        "ticket.id": "TKT-2026-1028",
+        "ticket.channel": "chat",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "policy"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [
+          "regulatory_rules.json (EU)"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nEU (EMA / EU-GDP (2013/C 343/01)): Records must be kept for 10 years. Sources: regulatory_rules.json (EU).\n\nReference: TKT-2026-1028\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000155,
+        "northstar.latency_ms": 693.7
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "d3f1d6ebb32970fc",
+      "parent_id": "be45c2b7c8d4ae7b",
+      "start": "2026-12-17T22:24:14.058344+00:00",
+      "end": "2026-12-17T22:24:14.751578+00:00",
+      "duration_ms": 693.23,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "policy"
+        ],
+        "route.masked_input": "Record retention period under EU-GDP\nHow many years must Northstar retain cold-chain temperature and distribution records for our EU shipments?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1449,
+        "gen_ai.usage.output_tokens": 20,
+        "northstar.cost_usd": 0.000155,
+        "northstar.model_latency_ms": 693.1
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "5f67617b1a25bde4",
+      "parent_id": "be45c2b7c8d4ae7b",
+      "start": "2026-12-17T22:24:14.751656+00:00",
+      "end": "2026-12-17T22:24:14.751683+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": null, \"account\": \"ACC-003 ACTIVE EU\", \"parent\": null, \"lot\": null, \"product\": null, \"sensor_log\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "1104579fc3cde63d",
+      "parent_id": "be45c2b7c8d4ae7b",
+      "start": "2026-12-17T22:24:14.751740+00:00",
+      "end": "2026-12-17T22:24:14.751753+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain charite.de matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"charite.de\", \"account_names\": [\"Charite Clinical Network\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "7cb869a19e82337f",
+      "parent_id": "be45c2b7c8d4ae7b",
+      "start": "2026-12-17T22:24:14.751778+00:00",
+      "end": "2026-12-17T22:24:14.751787+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"qa@charite.de\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "bac5cccb7d7d2b85",
+      "parent_id": "be45c2b7c8d4ae7b",
+      "start": "2026-12-17T22:24:14.751814+00:00",
+      "end": "2026-12-17T22:24:14.751872+00:00",
+      "duration_ms": 0.06,
+      "attributes": {
+        "terms": "[{\"term\": \"excursion\", \"meaning\": \"UNRESOLVED\", \"owner_role\": null, \"reason\": \"No sensor log\", \"conflict\": true, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "3a833bcef9d091ee",
+      "parent_id": "be45c2b7c8d4ae7b",
+      "start": "2026-12-17T22:24:14.751910+00:00",
+      "end": "2026-12-17T22:24:14.751955+00:00",
+      "duration_ms": 0.04,
+      "attributes": {
+        "intent.name": "policy",
+        "intent.params": "{\"intent\": \"policy\", \"shipment_id\": null, \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

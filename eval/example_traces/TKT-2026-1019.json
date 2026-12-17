@@ -1,0 +1,204 @@
+{
+  "ticket_id": "TKT-2026-1019",
+  "trace_id": "f8390192806b11df5f56991fd26bff9e",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "53a60cb66a7c33f7",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:01.888317+00:00",
+      "end": "2026-12-17T22:24:03.594782+00:00",
+      "duration_ms": 1706.47,
+      "attributes": {
+        "ticket.id": "TKT-2026-1019",
+        "ticket.channel": "portal",
+        "decision.outcome": "escalate",
+        "decision.intents": [
+          "reroute"
+        ],
+        "decision.escalations": [
+          "QA_Qualified_Person STF-109"
+        ],
+        "decision.cards": [],
+        "decision.blockers": [
+          "Controlled product may only go to the verified address of ACC-016"
+        ],
+        "decision.documents": [
+          "SOP-04 v2.5"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nWe have passed this to Dr. Marcus Vance (QA_Qualified_Person). Reason: Controlled product may only go to the verified address of ACC-016. Sources: SOP-04 v2.5.\n\nReference: TKT-2026-1019\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000186,
+        "northstar.latency_ms": 1706.5
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "806dc26f7f1761ae",
+      "parent_id": "53a60cb66a7c33f7",
+      "start": "2026-12-17T22:24:01.888350+00:00",
+      "end": "2026-12-17T22:24:03.584744+00:00",
+      "duration_ms": 1696.39,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "reroute"
+        ],
+        "route.masked_input": "Reroute OxyRelief-ER SHP-9025 to our unverified storage trailer?\nOur Tacoma pharmacy fridge is full. Can you reroute SHP-9025 (OxyRelief-ER, Schedule-II) to our temporary parking-lot storage trailer at 2010 S Cedar St?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1513,
+        "gen_ai.usage.output_tokens": 69,
+        "northstar.cost_usd": 0.000186,
+        "northstar.model_latency_ms": 1696.2
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "b7342e0b720ab4d7",
+      "parent_id": "53a60cb66a7c33f7",
+      "start": "2026-12-17T22:24:03.584833+00:00",
+      "end": "2026-12-17T22:24:03.584865+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9025 IN_TRANSIT\", \"account\": \"ACC-016 ACTIVE US\", \"parent\": \"ACC-004\", \"lot\": \"LOT-NB-3304 RELEASED\", \"product\": \"PRD-304 Controlled_Substance\", \"sensor_log\": \"SENS-9025\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "fb8c408aa187af30",
+      "parent_id": "53a60cb66a7c33f7",
+      "start": "2026-12-17T22:24:03.584929+00:00",
+      "end": "2026-12-17T22:24:03.584943+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain pnw-tacoma.org matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"pnw-tacoma.org\", \"account_names\": [\"PNW Oncology Tacoma Clinic\", \"Pacific Northwest Oncology\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "58dec135b20ec673",
+      "parent_id": "53a60cb66a7c33f7",
+      "start": "2026-12-17T22:24:03.584970+00:00",
+      "end": "2026-12-17T22:24:03.584980+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"pharmacy@pnw-tacoma.org\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "ff68218c72716d4d",
+      "parent_id": "53a60cb66a7c33f7",
+      "start": "2026-12-17T22:24:03.585009+00:00",
+      "end": "2026-12-17T22:24:03.585067+00:00",
+      "duration_ms": 0.06,
+      "attributes": {
+        "terms": "[{\"term\": \"reroute\", \"meaning\": \"CONTROLLED_REROUTE\", \"owner_role\": \"Compliance_Officer\", \"reason\": \"PRD-304 is controlled (SOP-04)\", \"conflict\": false, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "31a47ed90b12f493",
+      "parent_id": "53a60cb66a7c33f7",
+      "start": "2026-12-17T22:24:03.585120+00:00",
+      "end": "2026-12-17T22:24:03.592788+00:00",
+      "duration_ms": 7.67,
+      "attributes": {
+        "intent.name": "reroute",
+        "intent.params": "{\"intent\": \"reroute\", \"shipment_id\": \"SHP-9025\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": \"2010 S Cedar St\"}",
+        "card.id": "CARD-0011",
+        "card.status": "BLOCKED",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "caccf3ac3ef70e24",
+      "parent_id": "31a47ed90b12f493",
+      "start": "2026-12-17T22:24:03.592664+00:00",
+      "end": "2026-12-17T22:24:03.592688+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G4 controlled",
+        "gate.passed": false,
+        "gate.reason": "Controlled product may only go to the verified address of ACC-016",
+        "gate.source": "SOP-04 v2.5 section 2",
+        "gate.values": "{\"account_id\": \"ACC-016\", \"product_id\": \"PRD-304\", \"is_controlled\": true, \"account_status\": \"ACTIVE\", \"licence_status\": \"ACTIVE\", \"licence_expiry\": \"2027-06-30\", \"verified_address\": \"1901 S Cedar St, Tacoma, WA 98405\", \"requested_address\": \"2010 S Cedar St\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "ab0aa02715c938f0",
+      "parent_id": "31a47ed90b12f493",
+      "start": "2026-12-17T22:24:03.592736+00:00",
+      "end": "2026-12-17T22:24:03.592747+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G5 blocked lot",
+        "gate.passed": true,
+        "gate.reason": "LOT-NB-3304 is RELEASED",
+        "gate.source": "SOP-05 v3.0 section 1",
+        "gate.values": "{\"lot_id\": \"LOT-NB-3304\", \"lot_status\": \"RELEASED\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "5ae45ecd1da5789d",
+      "parent_id": "31a47ed90b12f493",
+      "start": "2026-12-17T22:24:03.592769+00:00",
+      "end": "2026-12-17T22:24:03.592778+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-304\", \"product_class\": \"Controlled_Substance\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "c6c57f8540233b7d",
+      "parent_id": "53a60cb66a7c33f7",
+      "start": "2026-12-17T22:24:03.592828+00:00",
+      "end": "2026-12-17T22:24:03.594730+00:00",
+      "duration_ms": 1.9,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "Compliance",
+        "tool.result": "ESC-0019"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

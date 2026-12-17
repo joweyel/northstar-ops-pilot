@@ -1,0 +1,184 @@
+{
+  "ticket_id": "TKT-2026-1021",
+  "trace_id": "a400300b24a1c8c70d6f49d3dfbc0576",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "b1e10e3242e8877d",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:04.830273+00:00",
+      "end": "2026-12-17T22:24:05.464678+00:00",
+      "duration_ms": 634.41,
+      "attributes": {
+        "ticket.id": "TKT-2026-1021",
+        "ticket.channel": "chat",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "status",
+          "stability"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [
+          "SOP-01 v3.2",
+          "STABILITY-HANDBOOK"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nLast known status of SHP-9012: IN_TRANSIT, carrier UPS-Premier, shipped 2026-11-29 from US-EWR, 4 units. We do not give an ETA. The status above is the last one recorded. Lot LOT-NB-4421: status RELEASED, expiry 2027-09-30. Product OncoMab-400 (Monoclonal Antibody): storage band 2.0 to 8.0 \u00b0C. Sensor SENS-9012: latest reading 5.0 \u00b0C, recorded range 3.0 to 5.8 \u00b0C, sensor status OK.\n\nFigures in the ticket were not used. We used the sensor log. Sensor log SENS-9012: 0.0 h cumulative outside the band (limit 12.0 h), recorded range 3.0 to 5.8 \u00b0C. No excursion recorded. The sensor log shows no excursion outside the storage band. Sources: STABILITY-HANDBOOK, SOP-01 v3.2.\n\nReference: TKT-2026-1021\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000197,
+        "northstar.latency_ms": 634.4
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "e454664636fcd965",
+      "parent_id": "b1e10e3242e8877d",
+      "start": "2026-12-17T22:24:04.830303+00:00",
+      "end": "2026-12-17T22:24:05.464063+00:00",
+      "duration_ms": 633.76,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "status",
+          "stability"
+        ],
+        "route.masked_input": "Tracking & temperature check on SHP-9012\nQuick check\u2014what is the current status and latest temperature reading for SHP-9012?",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1448,
+        "gen_ai.usage.output_tokens": 105,
+        "northstar.cost_usd": 0.000197,
+        "northstar.model_latency_ms": 633.6
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "a5af2d940ee9bc5b",
+      "parent_id": "b1e10e3242e8877d",
+      "start": "2026-12-17T22:24:05.464160+00:00",
+      "end": "2026-12-17T22:24:05.464192+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9012 IN_TRANSIT\", \"account\": \"ACC-026 ACTIVE US\", \"parent\": null, \"lot\": \"LOT-NB-4421 RELEASED\", \"product\": \"PRD-101 Biologic\", \"sensor_log\": \"SENS-9012\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "992b4b5bf3b4e4d6",
+      "parent_id": "b1e10e3242e8877d",
+      "start": "2026-12-17T22:24:05.464257+00:00",
+      "end": "2026-12-17T22:24:05.464272+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain lonestar-infusion.com matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"lonestar-infusion.com\", \"account_names\": [\"Lone Star Infusion Center\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "9fb5670772d32305",
+      "parent_id": "b1e10e3242e8877d",
+      "start": "2026-12-17T22:24:05.464301+00:00",
+      "end": "2026-12-17T22:24:05.464312+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"receiving@lonestar-infusion.com\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "59f19308d72175c8",
+      "parent_id": "b1e10e3242e8877d",
+      "start": "2026-12-17T22:24:05.464341+00:00",
+      "end": "2026-12-17T22:24:05.464408+00:00",
+      "duration_ms": 0.07,
+      "attributes": {
+        "terms": "[{\"term\": \"excursion\", \"meaning\": \"UNRESOLVED\", \"owner_role\": null, \"reason\": \"No sensor log\", \"conflict\": true, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "e703331ba5420559",
+      "parent_id": "b1e10e3242e8877d",
+      "start": "2026-12-17T22:24:05.464456+00:00",
+      "end": "2026-12-17T22:24:05.464489+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "intent.name": "status",
+        "intent.params": "{\"intent\": \"status\", \"shipment_id\": \"SHP-9012\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "b2ceafab3202a923",
+      "parent_id": "b1e10e3242e8877d",
+      "start": "2026-12-17T22:24:05.464515+00:00",
+      "end": "2026-12-17T22:24:05.464621+00:00",
+      "duration_ms": 0.11,
+      "attributes": {
+        "intent.name": "stability",
+        "intent.params": "{\"intent\": \"stability\", \"shipment_id\": \"SHP-9012\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "90f4eff187eee9bf",
+      "parent_id": "b2ceafab3202a923",
+      "start": "2026-12-17T22:24:05.464570+00:00",
+      "end": "2026-12-17T22:24:05.464583+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G8 stability",
+        "gate.passed": true,
+        "gate.reason": "No excursion recorded",
+        "gate.source": "SOP-01 v3.2",
+        "gate.values": "{\"prior_hours\": 0.0, \"current_hours\": 0.0, \"cumulative_hours\": 0.0, \"limit_hours\": 12.0, \"min_recorded_c\": 3.0, \"peak_c\": 4.7, \"peak_ceiling_c\": 15.0, \"sensor_status\": \"OK\", \"product_class\": \"Biologic\", \"jurisdiction\": \"US\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "76a626d6846e87da",
+      "parent_id": "b2ceafab3202a923",
+      "start": "2026-12-17T22:24:05.464604+00:00",
+      "end": "2026-12-17T22:24:05.464614+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-101\", \"product_class\": \"Biologic\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

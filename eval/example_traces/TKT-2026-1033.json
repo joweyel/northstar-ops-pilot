@@ -1,0 +1,130 @@
+{
+  "ticket_id": "TKT-2026-1033",
+  "trace_id": "2c28b59043f3e104ad1d8d94cf57a5bb",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "73126c9efcb1a13d",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:17.696453+00:00",
+      "end": "2026-12-17T22:24:18.384427+00:00",
+      "duration_ms": 687.97,
+      "attributes": {
+        "ticket.id": "TKT-2026-1033",
+        "ticket.channel": "portal",
+        "decision.outcome": "answer",
+        "decision.intents": [
+          "status"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [],
+        "decision.blockers": [],
+        "decision.documents": [],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nLast known status of SHP-9055: IN_TRANSIT, carrier UPS-Premier, shipped 2026-11-30 from US-EWR, 4 units. We do not give an ETA. The status above is the last one recorded. Lot LOT-NB-1118: status RELEASED, expiry 2027-11-30. Product DermaMab-150 Injector Pack: storage band 2.0 to 8.0 \u00b0C. Sensor SENS-9055: latest reading 5.0 \u00b0C, recorded range 4.2 to 5.9 \u00b0C, sensor status OK.\n\nReference: TKT-2026-1033\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000176,
+        "northstar.latency_ms": 688.0
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "59963df050c1db44",
+      "parent_id": "73126c9efcb1a13d",
+      "start": "2026-12-17T22:24:17.696481+00:00",
+      "end": "2026-12-17T22:24:18.383973+00:00",
+      "duration_ms": 687.49,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "status"
+        ],
+        "route.masked_input": "Quick confirmation of SHP-9055 contents and temp status\nJust confirming SHP-9055 is in transit from US-EWR with normal temperature readings.",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1458,
+        "gen_ai.usage.output_tokens": 61,
+        "northstar.cost_usd": 0.000176,
+        "northstar.model_latency_ms": 687.3
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "18b88517d4776094",
+      "parent_id": "73126c9efcb1a13d",
+      "start": "2026-12-17T22:24:18.384063+00:00",
+      "end": "2026-12-17T22:24:18.384095+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9055 IN_TRANSIT\", \"account\": \"ACC-035 ACTIVE US\", \"parent\": null, \"lot\": \"LOT-NB-1118 RELEASED\", \"product\": \"PRD-107 Biologic\", \"sensor_log\": \"SENS-9055\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "f5c49678546546a1",
+      "parent_id": "73126c9efcb1a13d",
+      "start": "2026-12-17T22:24:18.384157+00:00",
+      "end": "2026-12-17T22:24:18.384171+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain greatlakes-med.org matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"greatlakes-med.org\", \"account_names\": [\"Great Lakes Regional Medical\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "d79770b0aa3480e5",
+      "parent_id": "73126c9efcb1a13d",
+      "start": "2026-12-17T22:24:18.384198+00:00",
+      "end": "2026-12-17T22:24:18.384209+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"receiving@greatlakes-med.org\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "2442c117e5ff81fc",
+      "parent_id": "73126c9efcb1a13d",
+      "start": "2026-12-17T22:24:18.384239+00:00",
+      "end": "2026-12-17T22:24:18.384303+00:00",
+      "duration_ms": 0.06,
+      "attributes": {
+        "terms": "[{\"term\": \"excursion\", \"meaning\": \"UNRESOLVED\", \"owner_role\": null, \"reason\": \"No sensor log\", \"conflict\": true, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "c61ccfeb463f74b3",
+      "parent_id": "73126c9efcb1a13d",
+      "start": "2026-12-17T22:24:18.384352+00:00",
+      "end": "2026-12-17T22:24:18.384377+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "intent.name": "status",
+        "intent.params": "{\"intent\": \"status\", \"shipment_id\": \"SHP-9055\", \"lot_id\": null, \"product_id\": null, \"hub\": \"US-EWR\", \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

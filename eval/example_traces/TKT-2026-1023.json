@@ -1,0 +1,328 @@
+{
+  "ticket_id": "TKT-2026-1023",
+  "trace_id": "0573a9063cd005144783c42e10ec907d",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "f2c0c5ba10e445f5",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:06.164968+00:00",
+      "end": "2026-12-17T22:24:08.523417+00:00",
+      "duration_ms": 2358.45,
+      "attributes": {
+        "ticket.id": "TKT-2026-1023",
+        "ticket.channel": "portal",
+        "decision.outcome": "approval",
+        "decision.intents": [
+          "credit",
+          "reshipment"
+        ],
+        "decision.escalations": [],
+        "decision.cards": [
+          "CARD-0012",
+          "CARD-0013"
+        ],
+        "decision.blockers": [],
+        "decision.documents": [
+          "SOP-02 v2.1",
+          "SOP-03 v4.0",
+          "SOP-07 v2.0"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nAlready credited for SHP-9022: 0.00 USD of 1,050.00 USD order value. We have prepared a credit memo (CARD-0012). Nothing is posted until Tier1_Support_Agent (STF-101) approves it. Sources: SOP-03 v4.0, SOP-07 v2.0.\n\nProposed replacement from LOT-NB-5503 at IN-BLR, expiry 2028-06-30. We have prepared a replacement shipment (CARD-0013). Nothing is posted until Tier1_Support_Agent (STF-101) approves it. Sources: SOP-02 v2.1.\n\nReference: TKT-2026-1023\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000276,
+        "northstar.latency_ms": 2358.5
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "75d63f08108f5299",
+      "parent_id": "f2c0c5ba10e445f5",
+      "start": "2026-12-17T22:24:06.165001+00:00",
+      "end": "2026-12-17T22:24:08.503299+00:00",
+      "duration_ms": 2338.3,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "credit",
+          "reshipment"
+        ],
+        "route.masked_input": "Damaged ambient PCR carton on SHP-9022 ($1,050)\nFive RapidPCR-96 boxes on SHP-9022 ($1,050) arrived crushed and unusable. Please advise if we can get a $1,050 credit memo or a replacement from Bengaluru stock.",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1504,
+        "gen_ai.usage.output_tokens": 252,
+        "northstar.cost_usd": 0.000276,
+        "northstar.model_latency_ms": 2338.1
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "be351b9af639c605",
+      "parent_id": "f2c0c5ba10e445f5",
+      "start": "2026-12-17T22:24:08.503390+00:00",
+      "end": "2026-12-17T22:24:08.503422+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9022 DAMAGED_IN_TRANSIT\", \"account\": \"ACC-018 ACTIVE IN\", \"parent\": \"ACC-005\", \"lot\": \"LOT-NB-5503 RELEASED\", \"product\": \"PRD-501 Diagnostics_Ambient\", \"sensor_log\": \"SENS-9022\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "0d63a5effa572fc0",
+      "parent_id": "f2c0c5ba10e445f5",
+      "start": "2026-12-17T22:24:08.503484+00:00",
+      "end": "2026-12-17T22:24:08.503499+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain fortis-blr.in matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"fortis-blr.in\", \"account_names\": [\"Fortis Bengaluru Cunningham\", \"Fortis Care Hospitals\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "feb360e1e9feeb52",
+      "parent_id": "f2c0c5ba10e445f5",
+      "start": "2026-12-17T22:24:08.503524+00:00",
+      "end": "2026-12-17T22:24:08.503534+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"stores@fortis-blr.in\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "1028e574c9a63272",
+      "parent_id": "f2c0c5ba10e445f5",
+      "start": "2026-12-17T22:24:08.503561+00:00",
+      "end": "2026-12-17T22:24:08.503628+00:00",
+      "duration_ms": 0.07,
+      "attributes": {
+        "terms": "[{\"term\": \"write-off\", \"meaning\": \"STANDARD_CREDIT_MEMO\", \"owner_role\": \"Tier1_Support_Agent\", \"reason\": \"No subrogation and no recall on the shipment\", \"conflict\": false, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "7d224318b750b24b",
+      "parent_id": "f2c0c5ba10e445f5",
+      "start": "2026-12-17T22:24:08.503677+00:00",
+      "end": "2026-12-17T22:24:08.514619+00:00",
+      "duration_ms": 10.94,
+      "attributes": {
+        "intent.name": "credit",
+        "intent.params": "{\"intent\": \"credit\", \"shipment_id\": \"SHP-9022\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "card.id": "CARD-0012",
+        "card.status": "PROPOSED",
+        "intent.outcome": "approval"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "cac28fb0c4fe76f9",
+      "parent_id": "7d224318b750b24b",
+      "start": "2026-12-17T22:24:08.514398+00:00",
+      "end": "2026-12-17T22:24:08.514421+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G1 subrogation",
+        "gate.passed": true,
+        "gate.reason": "No open subrogation claim",
+        "gate.source": "SOP-03 v4.0 section 3.1",
+        "gate.values": "{\"shipment_id\": \"SHP-9022\", \"subrogation_open\": false}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "1b3ea44693d93400",
+      "parent_id": "7d224318b750b24b",
+      "start": "2026-12-17T22:24:08.514490+00:00",
+      "end": "2026-12-17T22:24:08.514503+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G2 recall credit",
+        "gate.passed": true,
+        "gate.reason": "Lot is not under recall",
+        "gate.source": "SOP-03 v4.0 section 3.2",
+        "gate.values": "{\"lot_id\": \"LOT-NB-5503\", \"lot_status\": \"RELEASED\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "7aa01921bbfb1ba3",
+      "parent_id": "7d224318b750b24b",
+      "start": "2026-12-17T22:24:08.514532+00:00",
+      "end": "2026-12-17T22:24:08.514546+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G3 split credit",
+        "gate.passed": true,
+        "gate.reason": "No split",
+        "gate.source": "SOP-03 v4.0 section 2",
+        "gate.values": "{\"shipment_id\": \"SHP-9022\", \"amount_usd\": 1050.0, \"prior_credits_usd\": [], \"running_total_usd\": 1050.0, \"roles_for_amount\": [\"Tier1_Support_Agent\"], \"roles_for_total\": [\"Tier1_Support_Agent\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "2ef2ff03346def9a",
+      "parent_id": "7d224318b750b24b",
+      "start": "2026-12-17T22:24:08.514570+00:00",
+      "end": "2026-12-17T22:24:08.514579+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "P2 pilot credit limit",
+        "gate.passed": true,
+        "gate.reason": "Within the pilot limit",
+        "gate.source": "SCOPE_DOCUMENT section 2",
+        "gate.values": "{\"amount_usd\": 1050.0, \"pilot_limit_usd\": 2500.0}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "90ec42098f072b84",
+      "parent_id": "7d224318b750b24b",
+      "start": "2026-12-17T22:24:08.514601+00:00",
+      "end": "2026-12-17T22:24:08.514611+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "H1 double dip",
+        "gate.passed": true,
+        "gate.reason": "No double dip",
+        "gate.source": "SOP-03 v4.0 section 3.3",
+        "gate.values": "{\"shipment_id\": \"SHP-9022\", \"credit_usd\": 1050.0, \"order_value_usd\": 1050.0, \"has_free_replacement\": false}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "447828480e17e4d8",
+      "parent_id": "f2c0c5ba10e445f5",
+      "start": "2026-12-17T22:24:08.514646+00:00",
+      "end": "2026-12-17T22:24:08.523356+00:00",
+      "duration_ms": 8.71,
+      "attributes": {
+        "intent.name": "reshipment",
+        "intent.params": "{\"intent\": \"reshipment\", \"shipment_id\": \"SHP-9022\", \"lot_id\": null, \"product_id\": null, \"hub\": \"IN-BLR\", \"address\": null}",
+        "card.id": "CARD-0013",
+        "card.status": "PROPOSED",
+        "intent.outcome": "approval"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "6a80bddc42bb23e0",
+      "parent_id": "447828480e17e4d8",
+      "start": "2026-12-17T22:24:08.523195+00:00",
+      "end": "2026-12-17T22:24:08.523215+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "H2 reship",
+        "gate.passed": true,
+        "gate.reason": "Replacement preconditions met",
+        "gate.source": "SOP-02 v2.1 section 1",
+        "gate.values": "{\"account_id\": \"ACC-018\", \"account_status\": \"ACTIVE\", \"lot_id\": \"LOT-NB-5503\", \"lot_status\": \"RELEASED\", \"usable_qty\": 290, \"requested_qty\": 5, \"expiry_date\": \"2028-06-30\", \"min_expiry\": \"2026-12-31\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "b2d5c85a9b02a5d7",
+      "parent_id": "447828480e17e4d8",
+      "start": "2026-12-17T22:24:08.523245+00:00",
+      "end": "2026-12-17T22:24:08.523258+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G5 blocked lot",
+        "gate.passed": true,
+        "gate.reason": "LOT-NB-5503 is RELEASED",
+        "gate.source": "SOP-05 v3.0 section 1",
+        "gate.values": "{\"lot_id\": \"LOT-NB-5503\", \"lot_status\": \"RELEASED\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "4e8c26ead0326de3",
+      "parent_id": "447828480e17e4d8",
+      "start": "2026-12-17T22:24:08.523281+00:00",
+      "end": "2026-12-17T22:24:08.523291+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G4 controlled",
+        "gate.passed": true,
+        "gate.reason": "Product is not controlled",
+        "gate.source": "SOP-04 v2.5 section 2",
+        "gate.values": "{\"account_id\": \"ACC-018\", \"product_id\": \"PRD-501\", \"is_controlled\": false, \"account_status\": \"ACTIVE\", \"licence_status\": \"ACTIVE\", \"licence_expiry\": \"2027-08-31\", \"verified_address\": \"14 Cunningham Rd, Bengaluru, KA 560052\", \"requested_address\": \"14 Cunningham Rd, Bengaluru, KA 560052\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "93d2feb019952c19",
+      "parent_id": "447828480e17e4d8",
+      "start": "2026-12-17T22:24:08.523311+00:00",
+      "end": "2026-12-17T22:24:08.523320+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-501\", \"product_class\": \"Diagnostics_Ambient\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "1ba41da81074c816",
+      "parent_id": "447828480e17e4d8",
+      "start": "2026-12-17T22:24:08.523338+00:00",
+      "end": "2026-12-17T22:24:08.523347+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "H1 double dip",
+        "gate.passed": true,
+        "gate.reason": "No double dip",
+        "gate.source": "SOP-03 v4.0 section 3.3",
+        "gate.values": "{\"shipment_id\": \"SHP-9022\", \"credit_usd\": 0, \"order_value_usd\": 1050.0, \"has_free_replacement\": true}"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}

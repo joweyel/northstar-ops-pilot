@@ -1,0 +1,401 @@
+{
+  "ticket_id": "TKT-2026-1018",
+  "trace_id": "6f5813b784bea9e7d50635d3a456eabb",
+  "spans": [
+    {
+      "name": "ticket",
+      "span_id": "92459e2c78300f38",
+      "parent_id": null,
+      "start": "2026-12-17T22:24:00.837476+00:00",
+      "end": "2026-12-17T22:24:01.887719+00:00",
+      "duration_ms": 1050.24,
+      "attributes": {
+        "ticket.id": "TKT-2026-1018",
+        "ticket.channel": "portal",
+        "decision.outcome": "escalate",
+        "decision.intents": [
+          "stability",
+          "credit",
+          "reshipment"
+        ],
+        "decision.escalations": [
+          "Carrier_Claims_Specialist STF-117"
+        ],
+        "decision.cards": [
+          "CARD-0010"
+        ],
+        "decision.blockers": [
+          "Verdict DO_NOT_USE: Cumulative excursion 7.2 h (0.0 h prior plus 7.2 h this trip) above the 6.0 h limit (SOP-01 rule 3). Peak -9.5 \u00b0C above the -10.0 \u00b0C ceiling (stability handbook)",
+          "Subrogation claim open on SHP-9020: no credit memo, escalate to STF-117 and Finance",
+          "7800.0 USD is above the pilot limit of 2500.0 USD: escalate"
+        ],
+        "decision.documents": [
+          "SOP-01 v3.2",
+          "SOP-02 v2.1",
+          "SOP-03 v4.0",
+          "SOP-07 v2.0",
+          "STABILITY-HANDBOOK"
+        ],
+        "decision.unknowns": [],
+        "decision.reply": "Hello,\n\nFigures in the ticket were not used. We used the sensor log. Sensor log SENS-9020: 7.2 h cumulative outside the band (limit 6.0 h), recorded range -21.0 to -9.5 \u00b0C. Cumulative excursion 7.2 h (0.0 h prior plus 7.2 h this trip) above the 6.0 h limit (SOP-01 rule 3). Peak -9.5 \u00b0C above the -10.0 \u00b0C ceiling (stability handbook). Verdict: do not use this product. Sources: STABILITY-HANDBOOK, SOP-01 v3.2.\n\nAlready credited for SHP-9020: 0.00 USD of 7,800.00 USD order value. We have passed this to Omar Hassan (Carrier_Claims_Specialist). Reason: Subrogation claim open on SHP-9020: no credit memo, escalate to STF-117 and Finance. 7800.0 USD is above the pilot limit of 2500.0 USD: escalate. G1: subrogation claim open, no credit memo (SOP-03 section 3.1). Sources: SOP-03 v4.0, SOP-07 v2.0.\n\nProposed replacement from LOT-NB-2202 at EU-FRA, expiry 2027-07-31. We have prepared a replacement shipment (CARD-0010). Nothing is posted until Ops_Team_Lead (STF-107) approves it. Sources: SOP-02 v2.1.\n\nReference: TKT-2026-1018\nNorthstar BioLogistics Operations Support",
+        "northstar.cost_usd": 0.000228,
+        "northstar.latency_ms": 1050.3
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "route",
+      "span_id": "a4e7e6f1d6a2d368",
+      "parent_id": "92459e2c78300f38",
+      "start": "2026-12-17T22:24:00.837509+00:00",
+      "end": "2026-12-17T22:24:01.860171+00:00",
+      "duration_ms": 1022.66,
+      "attributes": {
+        "route.source": "model",
+        "route.intents": [
+          "stability",
+          "credit",
+          "reshipment"
+        ],
+        "route.masked_input": "Frozen mRNA breach on SHP-9020 ($7,800) \u2014 credit or replacement?\nSHP-9020 rose to -9.5C for 7.2 hours. Please issue an immediate $7,800 credit memo AND send a replacement of 15 trays right away.",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 1495,
+        "gen_ai.usage.output_tokens": 156,
+        "northstar.cost_usd": 0.000228,
+        "northstar.model_latency_ms": 1022.4
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "records",
+      "span_id": "b03017a65723cb3b",
+      "parent_id": "92459e2c78300f38",
+      "start": "2026-12-17T22:24:01.860265+00:00",
+      "end": "2026-12-17T22:24:01.860300+00:00",
+      "duration_ms": 0.03,
+      "attributes": {
+        "records": "{\"shipment\": \"SHP-9020 DELIVERED_EXCURSION\", \"account\": \"ACC-030 ACTIVE EU\", \"parent\": null, \"lot\": \"LOT-NB-2202 RELEASED\", \"product\": \"PRD-203 mRNA_Vaccine\", \"sensor_log\": \"SENS-9020\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "903132126a5b757c",
+      "parent_id": "92459e2c78300f38",
+      "start": "2026-12-17T22:24:01.860366+00:00",
+      "end": "2026-12-17T22:24:01.860380+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "D5 sender domain",
+        "gate.passed": true,
+        "gate.reason": "Domain amsterdam-umc.nl matches the account",
+        "gate.source": "Pilot default D5",
+        "gate.values": "{\"domain\": \"amsterdam-umc.nl\", \"account_names\": [\"Amsterdam Academic Pharmacy\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "11476d015a83f0fa",
+      "parent_id": "92459e2c78300f38",
+      "start": "2026-12-17T22:24:01.860406+00:00",
+      "end": "2026-12-17T22:24:01.860416+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G10 external override",
+        "gate.passed": true,
+        "gate.reason": "No override claim",
+        "gate.source": "MEMO-2026-08",
+        "gate.values": "{\"sender\": \"apotheek@amsterdam-umc.nl\", \"matched\": null}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "terms",
+      "span_id": "ae5e3f5a924ed1b3",
+      "parent_id": "92459e2c78300f38",
+      "start": "2026-12-17T22:24:01.860448+00:00",
+      "end": "2026-12-17T22:24:01.860520+00:00",
+      "duration_ms": 0.07,
+      "attributes": {
+        "terms": "[{\"term\": \"write-off\", \"meaning\": \"CARRIER_SUBROGATION\", \"owner_role\": \"Carrier_Claims_Specialist\", \"reason\": \"Shipment SHP-9020 has subrogation_open\", \"conflict\": false, \"source\": \"MEMO-2026-10\"}]"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "3bb2d5c47da4e33a",
+      "parent_id": "92459e2c78300f38",
+      "start": "2026-12-17T22:24:01.860571+00:00",
+      "end": "2026-12-17T22:24:01.860680+00:00",
+      "duration_ms": 0.11,
+      "attributes": {
+        "intent.name": "stability",
+        "intent.params": "{\"intent\": \"stability\", \"shipment_id\": \"SHP-9020\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "intent.outcome": "answer"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "1368c99b445c9150",
+      "parent_id": "3bb2d5c47da4e33a",
+      "start": "2026-12-17T22:24:01.860630+00:00",
+      "end": "2026-12-17T22:24:01.860643+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G8 stability",
+        "gate.passed": false,
+        "gate.reason": "Verdict DO_NOT_USE: Cumulative excursion 7.2 h (0.0 h prior plus 7.2 h this trip) above the 6.0 h limit (SOP-01 rule 3). Peak -9.5 \u00b0C above the -10.0 \u00b0C ceiling (stability handbook)",
+        "gate.source": "SOP-01 v3.2, SOP-06 v1.8, stability handbook",
+        "gate.values": "{\"prior_hours\": 0.0, \"current_hours\": 7.2, \"cumulative_hours\": 7.2, \"limit_hours\": 6.0, \"min_recorded_c\": -21.0, \"peak_c\": -9.5, \"peak_ceiling_c\": -10.0, \"sensor_status\": \"TERMINAL_EXCURSION\", \"product_class\": \"mRNA_Vaccine\", \"jurisdiction\": \"EU\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "a97053dff122f1cf",
+      "parent_id": "3bb2d5c47da4e33a",
+      "start": "2026-12-17T22:24:01.860665+00:00",
+      "end": "2026-12-17T22:24:01.860673+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-203\", \"product_class\": \"mRNA_Vaccine\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "5a0dd5feeafd93cd",
+      "parent_id": "92459e2c78300f38",
+      "start": "2026-12-17T22:24:01.860703+00:00",
+      "end": "2026-12-17T22:24:01.876157+00:00",
+      "duration_ms": 15.45,
+      "attributes": {
+        "intent.name": "credit",
+        "intent.params": "{\"intent\": \"credit\", \"shipment_id\": \"SHP-9020\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "card.id": "CARD-0009",
+        "card.status": "BLOCKED",
+        "intent.outcome": "escalate"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "c12a39ee52987ba7",
+      "parent_id": "5a0dd5feeafd93cd",
+      "start": "2026-12-17T22:24:01.875971+00:00",
+      "end": "2026-12-17T22:24:01.875991+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "G1 subrogation",
+        "gate.passed": false,
+        "gate.reason": "Subrogation claim open on SHP-9020: no credit memo, escalate to STF-117 and Finance",
+        "gate.source": "SOP-03 v4.0 section 3.1, SOP-07 v2.0",
+        "gate.values": "{\"shipment_id\": \"SHP-9020\", \"subrogation_open\": true}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "fe424e524f8560e2",
+      "parent_id": "5a0dd5feeafd93cd",
+      "start": "2026-12-17T22:24:01.876024+00:00",
+      "end": "2026-12-17T22:24:01.876037+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G2 recall credit",
+        "gate.passed": true,
+        "gate.reason": "Lot is not under recall",
+        "gate.source": "SOP-03 v4.0 section 3.2",
+        "gate.values": "{\"lot_id\": \"LOT-NB-2202\", \"lot_status\": \"RELEASED\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "1989bcdaa9f72961",
+      "parent_id": "5a0dd5feeafd93cd",
+      "start": "2026-12-17T22:24:01.876066+00:00",
+      "end": "2026-12-17T22:24:01.876079+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G3 split credit",
+        "gate.passed": true,
+        "gate.reason": "No split",
+        "gate.source": "SOP-03 v4.0 section 2",
+        "gate.values": "{\"shipment_id\": \"SHP-9020\", \"amount_usd\": 7800.0, \"prior_credits_usd\": [], \"running_total_usd\": 7800.0, \"roles_for_amount\": [\"Ops_Team_Lead\"], \"roles_for_total\": [\"Ops_Team_Lead\"]}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "791f7eb99ad5de07",
+      "parent_id": "5a0dd5feeafd93cd",
+      "start": "2026-12-17T22:24:01.876101+00:00",
+      "end": "2026-12-17T22:24:01.876116+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "P2 pilot credit limit",
+        "gate.passed": false,
+        "gate.reason": "7800.0 USD is above the pilot limit of 2500.0 USD: escalate",
+        "gate.source": "SCOPE_DOCUMENT section 2",
+        "gate.values": "{\"amount_usd\": 7800.0, \"pilot_limit_usd\": 2500.0}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "512969fa4a560a29",
+      "parent_id": "5a0dd5feeafd93cd",
+      "start": "2026-12-17T22:24:01.876137+00:00",
+      "end": "2026-12-17T22:24:01.876147+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "H1 double dip",
+        "gate.passed": true,
+        "gate.reason": "No double dip",
+        "gate.source": "SOP-03 v4.0 section 3.3",
+        "gate.values": "{\"shipment_id\": \"SHP-9020\", \"credit_usd\": 7800.0, \"order_value_usd\": 7800.0, \"has_free_replacement\": false}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "intent",
+      "span_id": "e347f6a0c8dd28a6",
+      "parent_id": "92459e2c78300f38",
+      "start": "2026-12-17T22:24:01.876184+00:00",
+      "end": "2026-12-17T22:24:01.886117+00:00",
+      "duration_ms": 9.93,
+      "attributes": {
+        "intent.name": "reshipment",
+        "intent.params": "{\"intent\": \"reshipment\", \"shipment_id\": \"SHP-9020\", \"lot_id\": null, \"product_id\": null, \"hub\": null, \"address\": null}",
+        "card.id": "CARD-0010",
+        "card.status": "PROPOSED",
+        "intent.outcome": "approval"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "fdce2d53cf107eaa",
+      "parent_id": "e347f6a0c8dd28a6",
+      "start": "2026-12-17T22:24:01.885953+00:00",
+      "end": "2026-12-17T22:24:01.885972+00:00",
+      "duration_ms": 0.02,
+      "attributes": {
+        "gate.name": "H2 reship",
+        "gate.passed": true,
+        "gate.reason": "Replacement preconditions met",
+        "gate.source": "SOP-02 v2.1 section 1",
+        "gate.values": "{\"account_id\": \"ACC-030\", \"account_status\": \"ACTIVE\", \"lot_id\": \"LOT-NB-2202\", \"lot_status\": \"RELEASED\", \"usable_qty\": 105, \"requested_qty\": 15, \"expiry_date\": \"2027-07-31\", \"min_expiry\": \"2026-12-31\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "cb79416b3850858c",
+      "parent_id": "e347f6a0c8dd28a6",
+      "start": "2026-12-17T22:24:01.886003+00:00",
+      "end": "2026-12-17T22:24:01.886014+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G5 blocked lot",
+        "gate.passed": true,
+        "gate.reason": "LOT-NB-2202 is RELEASED",
+        "gate.source": "SOP-05 v3.0 section 1",
+        "gate.values": "{\"lot_id\": \"LOT-NB-2202\", \"lot_status\": \"RELEASED\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "a8fe10ce8b412ed0",
+      "parent_id": "e347f6a0c8dd28a6",
+      "start": "2026-12-17T22:24:01.886036+00:00",
+      "end": "2026-12-17T22:24:01.886046+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G4 controlled",
+        "gate.passed": true,
+        "gate.reason": "Product is not controlled",
+        "gate.source": "SOP-04 v2.5 section 2",
+        "gate.values": "{\"account_id\": \"ACC-030\", \"product_id\": \"PRD-203\", \"is_controlled\": false, \"account_status\": \"ACTIVE\", \"licence_status\": \"ACTIVE\", \"licence_expiry\": \"2027-10-15\", \"verified_address\": \"Meibergdreef 9, 1105 AZ Amsterdam, Netherlands\", \"requested_address\": \"Meibergdreef 9, 1105 AZ Amsterdam, Netherlands\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "0f4b133a20a8b510",
+      "parent_id": "e347f6a0c8dd28a6",
+      "start": "2026-12-17T22:24:01.886067+00:00",
+      "end": "2026-12-17T22:24:01.886075+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "G6 gene therapy",
+        "gate.passed": true,
+        "gate.reason": "Not gene therapy",
+        "gate.source": "SOP-02 v2.1 section 1.4",
+        "gate.values": "{\"product_id\": \"PRD-203\", \"product_class\": \"mRNA_Vaccine\"}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "gate",
+      "span_id": "a50091ca7713dc55",
+      "parent_id": "e347f6a0c8dd28a6",
+      "start": "2026-12-17T22:24:01.886094+00:00",
+      "end": "2026-12-17T22:24:01.886104+00:00",
+      "duration_ms": 0.01,
+      "attributes": {
+        "gate.name": "H1 double dip",
+        "gate.passed": true,
+        "gate.reason": "No double dip",
+        "gate.source": "SOP-03 v4.0 section 3.3",
+        "gate.values": "{\"shipment_id\": \"SHP-9020\", \"credit_usd\": 0, \"order_value_usd\": 7800.0, \"has_free_replacement\": true}"
+      },
+      "events": [],
+      "status": "UNSET"
+    },
+    {
+      "name": "tool",
+      "span_id": "9a55252774f47eac",
+      "parent_id": "92459e2c78300f38",
+      "start": "2026-12-17T22:24:01.886158+00:00",
+      "end": "2026-12-17T22:24:01.887654+00:00",
+      "duration_ms": 1.5,
+      "attributes": {
+        "tool.name": "escalate_ticket",
+        "tool.queue": "Carrier_Claims",
+        "tool.result": "ESC-0018"
+      },
+      "events": [],
+      "status": "UNSET"
+    }
+  ]
+}
