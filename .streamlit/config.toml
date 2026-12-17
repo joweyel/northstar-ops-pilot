@@ -8,6 +8,8 @@ font = "sans serif"
 baseRadius = "medium"
 
 [server]
+# Only reachable from this computer. Without this, Streamlit also prints the public IP.
+address = "127.0.0.1"
 headless = true
 runOnSave = false
 

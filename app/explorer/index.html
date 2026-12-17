@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ticket Explorer</title>
+<link rel="stylesheet" href="https://esm.sh/@xyflow/react@13.1.0/dist/style.css">
+<script type="importmap">
+{ "imports": {
+  "react": "https://esm.sh/react@19.3.1",
+  "react/": "https://esm.sh/react@19.3.1/",
+  "react-dom": "https://esm.sh/react-dom@19.3.1?external=react",
+  "react-dom/": "https://esm.sh/react-dom@19.3.1&external=react/",
+  "@xyflow/react": "https://esm.sh/@xyflow/react@13.1.0?external=react,react-dom",
+  "htm": "https://esm.sh/htm@3.1.1",
+  "highlight.js/": "https://esm.sh/highlight.js@11.11.1/"
+} }
+</script>
+<style>
+  :root {
+    --ink: #1d2d31; --soft: #5c6f73; --line: #d5dedf; --bg: #f7f9f9; --card: #fff; --accent: #0f6e7a;
+    --pass: #3f7d58; --pass-bg: #e6f1ea; --fail: #a8443a; --fail-bg: #f7e6e3;
+    --human: #a0651c; --human-bg: #faeeda; --info: #5c7a80; --info-bg: #fff;
+    --model: #7a4a9a; --model-bg: #f1e8f6; --erp: #456a94; --erp-bg: #e6eef6;
+  }
+  * { box-sizing: border-box; }
+  html, body, #root { height: 100%; margin: 0; }
+  body { font: 15px/1.45 Ubuntu, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  .app { display: grid; grid-template-columns: var(--left, 310px) 6px 1fr 6px var(--right, 430px); height: 100%; }
+  .grip { cursor: col-resize; background: var(--line); opacity: .35; touch-action: none; }
+  .grip:hover, .grip.on { opacity: 1; background: var(--accent); }
+  .app.dragging { user-select: none; cursor: col-resize; }
+  aside { overflow: auto; padding: 18px; background: var(--card); }
+  aside.left { border-right: 1px solid var(--line); }
+  aside.right { border-left: 1px solid var(--line); }
+  main { position: relative; min-width: 0; }
+  h1 { font-size: 20px; margin: 0 0 14px; }
+  h2 { font-size: 20px; margin: 6px 0; overflow-wrap: anywhere; }
+  h3 { font-size: 13px; color: var(--soft); margin: 18px 0 6px; }
+  label { display: block; font-size: 13px; color: var(--soft); margin: 10px 0 3px; }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%; font: inherit; color: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: #fff;
+  }
+  input:read-only:not([type=checkbox]), textarea:read-only { background: var(--bg); }
+  textarea { resize: vertical; min-height: 130px; }
+  button { font: inherit; padding: 7px 12px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); cursor: pointer; }
+  .react-flow__controls button { padding: 4px; border-radius: 0; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.main { background: var(--accent); border-color: var(--accent); color: #fff; width: 100%; padding: 10px; margin-top: 14px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .check { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 14px; color: var(--ink); }
+  .hint { font-size: 13px; color: var(--soft); }
+  .error { background: var(--fail-bg); color: var(--fail); padding: 9px 11px; border-radius: 7px; margin-top: 10px; overflow-wrap: anywhere; }
+  .ends { font: 12.5px/1.7 "Ubuntu Mono", monospace; }
+  .ends div { display: flex; justify-content: space-between; gap: 8px; color: #9aa8ab; }
+  .ends .used { color: var(--erp); font-weight: 700; }
+  .ends .locked { color: var(--fail); }
+  .chips span { display: inline-block; font-size: 12px; color: #8b9a9d; background: #eff2f2; border-radius: 5px; padding: 2px 7px; margin: 0 5px 5px 0; }
+
+  .bar { position: absolute; z-index: 5; left: 50%; bottom: 18px; transform: translateX(-50%); background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; gap: 8px; align-items: center; white-space: nowrap; box-shadow: 0 2px 10px #0001; }
+  .legend { position: absolute; z-index: 5; left: 14px; top: 12px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; background: #f7f9f9; padding: 5px 9px; border-radius: 7px; }
+  .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; border: 2px solid; margin-right: 6px; vertical-align: -2px; }
+  .empty { height: 100%; display: grid; place-items: center; color: var(--soft); }
+
+  .box { width: 250px; min-height: 62px; padding: 9px 13px; border: 2px solid var(--info); border-radius: 10px; background: var(--info-bg); transition: opacity .25s, box-shadow .25s; }
+  .box b { display: block; line-height: 1.25; overflow-wrap: anywhere; }
+  .box small { font-size: 13px; color: var(--soft); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .s-pass { border-color: var(--pass); background: var(--pass-bg); } .s-pass small { color: var(--pass); }
+  .s-fail { border-color: var(--fail); background: var(--fail-bg); } .s-fail small { color: var(--fail); }
+  .s-human { border-color: var(--human); background: var(--human-bg); } .s-human small { color: var(--human); }
+  .k-model.s-info { border-color: var(--model); background: var(--model-bg); }
+  .k-erp.s-info { border-color: var(--erp); background: var(--erp-bg); }
+  .box.now { box-shadow: 0 0 0 5px #0f6e7a40; }
+  .box.later { opacity: .22; }
+  .box .ms { float: right; margin-left: 8px; font-size: 12px; color: var(--soft); }
+  .replay { background: var(--erp-bg); border: 1px solid var(--erp); border-radius: 8px; padding: 9px 11px; margin-top: 14px; font-size: 14px; }
+  .react-flow__handle { opacity: 0; }
+  .react-flow__node { cursor: pointer; }
+
+  .tag { display: inline-block; font-size: 13px; padding: 2px 9px; border-radius: 6px; border: 1px solid; }
+  .data { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 14px; }
+  .data > div { display: grid; grid-template-columns: minmax(90px, 38%) 1fr; gap: 8px; padding: 5px 10px; border-top: 1px solid #edf1f1; }
+  .data > div:first-child { border-top: 0; }
+  .data .wide { display: block; }
+  .data span { color: var(--soft); overflow-wrap: anywhere; }
+  .data em { font-style: normal; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .data .data { margin-top: 5px; }
+  .head { display: flex; justify-content: space-between; align-items: end; margin: 18px 0 6px; }
+  .head h3 { margin: 0; }
+  .tabs button { font-size: 12.5px; padding: 2px 10px; border-radius: 0; color: var(--soft); }
+  .tabs button:first-child { border-radius: 6px 0 0 6px; }
+  .tabs button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+  .tabs button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .reason { border-left: 4px solid; padding: 7px 12px; border-radius: 0 7px 7px 0; }
+  pre { margin: 6px 0 0; padding: 11px; font: 12.5px/1.45 "Ubuntu Mono", monospace; background: #f1f4f4; border-radius: 8px; overflow: auto; max-height: 420px; }
+  .hljs-keyword, .hljs-literal { color: #7a4a9a; }
+  .hljs-string { color: #3f7d58; }
+  .hljs-number { color: #a0651c; }
+  .hljs-comment { color: #7d8c8f; font-style: italic; }
+  .hljs-title, .hljs-built_in { color: #456a94; }
+  .hljs-attr { color: #456a94; }
+  .hljs-meta { color: #a8443a; }
+  .hljs-subst { color: var(--ink); }
+  summary { cursor: pointer; color: var(--accent); margin-top: 18px; }
+  .act { border: 1px solid var(--human); border-radius: 9px; padding: 12px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div id="root"><div class="empty">Loading React Flow from the internet...</div></div>
+
+<script type="module">
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { Background, Controls, Handle, MarkerType, Position, ReactFlow, ReactFlowProvider, useReactFlow } from "@xyflow/react";
+import htm from "htm";
+import hljs from "highlight.js/lib/core";
+import json from "highlight.js/lib/languages/json";
+import python from "highlight.js/lib/languages/python";
+hljs.registerLanguage("json", json);
+hljs.registerLanguage("python", python);
+const html = htm.bind(React.createElement);
+
+const WIDTH = 250, GAP_X = 60, ROW = 118, TOP = 0;
+// Opened through the link in the Streamlit app: only this one run, nothing can be changed.
+const WANTED = new URLSearchParams(location.search).get("replay");
+const time = (ms) => ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : ms >= 10 ? `${Math.round(ms)} ms` : `${ms} ms`;
+const MARK = { pass: "✓ ", fail: "✗ " };
+
+async function call(path, body) {
+  const response = await fetch(path, body === undefined ? {} : {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  const data = await response.json().catch(() => ({ detail: "The server returned an error. Look at the terminal." }));
+  if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail));
+  return data;
+}
+
+// Bands to boxes and arrows. The order of the boxes is the order of the steps.
+function layout(bands) {
+  const nodes = [], edges = [];
+  let y = TOP, ends = [];
+  bands.forEach((band, b) => {
+    const width = band.length * WIDTH + (band.length - 1) * GAP_X;
+    const newEnds = [];
+    band.forEach((column, c) => {
+      const x = c * (WIDTH + GAP_X) - width / 2;
+      let before = ends;
+      column.forEach((step, r) => {
+        const id = `${b}-${c}-${r}`;
+        nodes.push({ id, type: "step", position: { x, y: y + r * ROW }, data: { step } });
+        before.forEach((from) => edges.push({
+          id: `${from.id}>${id}`, source: from.id, target: id, type: "smoothstep", label: from.step.passes || undefined,
+        }));
+        before = [{ id, step }];
+      });
+      newEnds.push(...before);
+    });
+    y += Math.max(...band.map((c) => c.length)) * ROW;
+    ends = newEnds;
+  });
+  return { nodes, edges };
+}
+
+function StepBox({ data }) {
+  const { step, now, later } = data;
+  return html`<div className=${`box s-${step.status} k-${step.kind} ${now ? "now" : ""} ${later ? "later" : ""}`}>
+    <${Handle} type="target" position=${Position.Top} />
+    ${step.ms != null && html`<span className="ms">${time(step.ms)}</span>`}
+    <b>${step.title}</b>
+    ${step.sub && html`<small title=${step.sub}>${step.kind === "rule" ? MARK[step.status] || "" : ""}${step.sub}</small>`}
+    <${Handle} type="source" position=${Position.Bottom} />
+  </div>`;
+}
+const nodeTypes = { step: StepBox };
+
+function Data({ value }) {
+  if (value === null || value === undefined || value === "") return html`<span className="hint">Nothing</span>`;
+  if (typeof value !== "object") return html`<div className="data"><div className="wide"><em>${String(value)}</em></div></div>`;
+  const rows = Object.entries(value);
+  if (!rows.length) return html`<span className="hint">Nothing</span>`;
+  // Same values as the JSON view, only laid out as rows: every key or list index
+  // gets a row, and empty values are written as in JSON.
+  const leaf = (v) => v === null ? "null" : Array.isArray(v) ? "[]" : typeof v === "object" ? "{}" : v === "" ? '""' : String(v);
+  return html`<div className="data">${rows.map(([key, v]) => {
+    const deep = v !== null && typeof v === "object" && Object.keys(v).length > 0;
+    return html`<div key=${key} className=${deep ? "wide" : ""}>
+      <span>${key}</span>
+      ${deep ? html`<${Data} value=${v} />` : html`<em>${leaf(v)}</em>`}
+    </div>`;
+  })}</div>`;
+}
+
+// One block of data. Only data with fields has the two views, plain text is shown as text.
+const JSON_NOTE = "Built from the trace for display. It is not the exact return value of the code.";
+function DataBlock({ title, value, asJson, setAsJson, note = JSON_NOTE, children }) {
+  const hasFields = value !== null && typeof value === "object" && Object.keys(value).length > 0;
+  return html`<${React.Fragment}>
+    <div className="head"><h3>${title}</h3>${hasFields && html`<div className="tabs">
+      <button aria-pressed=${!asJson} onClick=${() => setAsJson(false)}>Table</button>
+      <button aria-pressed=${asJson} onClick=${() => setAsJson(true)}>JSON</button>
+    </div>`}</div>
+    ${hasFields && asJson && html`<p className="hint">${note}</p>`}
+    ${hasFields && asJson ? html`<pre dangerouslySetInnerHTML=${{ __html: hljs.highlight(JSON.stringify(value, null, 2), { language: "json" }).value }} />`
+      : children || html`<${Data} value=${value} />`}
+  <//>`;
+}
+
+function CardActions({ card, staff, onAct, busy }) {
+  const [who, setWho] = useState(card.suggested || staff[0]?.staff_id);
+  const [amount, setAmount] = useState(card.amount_usd);
+  useEffect(() => { setWho(card.suggested || staff[0]?.staff_id); setAmount(card.amount_usd); }, [card.card_id]);
+  const act = (action, more = {}) => onAct({ card_id: card.card_id, action, ...more });
+  if (card.status === "COMMITTED") return html`<div className="act">Done. The write is in the mock ERP.</div>`;
+  if (card.status === "REFUSED") return html`<div className="act">The commit was refused. Run the ticket again for a new card.</div>`;
+  return html`<div className="act">
+    <b>Play the human</b>
+    <label>Person</label>
+    <select value=${who} onChange=${(e) => setWho(e.target.value)}>
+      ${staff.map((s) => html`<option key=${s.staff_id} value=${s.staff_id}>${s.staff_id}, ${s.full_name}, ${s.role}${s.staff_id === card.suggested ? " (suggested)" : ""}</option>`)}
+    </select>
+    ${card.amount_usd != null && html`<${React.Fragment}>
+      <label>Amount (USD)</label>
+      <div className="row">
+        <input type="number" style=${{ width: 130 }} value=${amount} onChange=${(e) => setAmount(e.target.value)} />
+        <button disabled=${busy || amount === "" || Number(amount) === card.amount_usd} onClick=${() => act("edit", { amount_usd: Number(amount) })}>Save amount</button>
+      </div>
+    <//>`}
+    <div className="row" style=${{ marginTop: 12 }}>
+      <button disabled=${busy} onClick=${() => act("approve", { staff_id: who })}>Approve</button>
+      <button disabled=${busy || card.status !== "APPROVED"} onClick=${() => act("commit")}>Commit to ERP</button>
+      <span className="hint">Status: ${card.status}</span>
+    </div>
+  </div>`;
+}
+
+function Detail({ step, number, total, next, staff, onAct, busy, asJson, setAsJson }) {
+  const color = `var(--${step.status === "info" ? (step.kind === "model" ? "model" : step.kind === "erp" ? "erp" : "info") : step.status})`;
+  const words = { pass: "Passed", fail: "Blocked", human: "A human decides", info: { model: "Model", erp: "ERP call", data: "Data", ticket: "Input" }[step.kind] || "Code" };
+  return html`<div>
+    <div className="row"><span className="tag" style=${{ color }}>${words[step.status]}</span><span className="hint">Step ${number} of ${total}</span></div>
+    ${step.ms != null && html`<div className="hint">Took ${time(step.ms)} ${step.ms_note || ""}</div>`}
+    <h2>${step.title}</h2>
+    <div>${step.what}</div>
+    ${step.http && html`<pre>${step.http}</pre>`}
+    ${step.kind === "rule" && step.out?.reason && html`<${React.Fragment}>
+      <h3>Why</h3>
+      <div className="reason" style=${{ borderColor: color, background: `var(--${step.status}-bg)` }}>${step.out.reason}</div>
+    <//>`}
+    ${step.card && html`<${CardActions} card=${step.card} staff=${staff} onAct=${onAct} busy=${busy} />`}
+    <${DataBlock} title=${step.kind === "rule" ? "Values it looked at" : "In"} value=${step.in} asJson=${asJson.in} setAsJson=${(v) => setAsJson({ ...asJson, in: v })} />
+    <${DataBlock} title="Out" value=${step.out} asJson=${asJson.out} setAsJson=${(v) => setAsJson({ ...asJson, out: v })} note=${step.json_note} />
+    ${step.source && html`<${React.Fragment}><h3>Rule source</h3><div>${step.source}</div><//>`}
+    ${step.usage && html`<${React.Fragment}><h3>Model call</h3><${Data} value=${step.usage} /><//>`}
+    ${step.note && html`<${React.Fragment}><h3>Note</h3><div>${step.note}</div><//>`}
+    <h3>Next</h3><div>${next.length ? next.join(", ") : "End"}</div>
+    ${step.code && html`<details><summary>${step.code.file}:${step.code.line}</summary><pre dangerouslySetInnerHTML=${{ __html: hljs.highlight(step.code.source, { language: "python" }).value }} /></details>`}
+  </div>`;
+}
+
+function Graph({ view, current, setCurrent, reveal, size }) {
+  const flow = useReactFlow();
+  const { nodes, edges } = useMemo(() => layout(view.bands), [view]);
+  const shownNodes = useMemo(() => nodes.map((n, i) => ({
+    ...n, data: { ...n.data, now: i === current, later: reveal && i > current },
+  })), [nodes, current, reveal]);
+  const order = useMemo(() => new Map(nodes.map((n, i) => [n.id, i])), [nodes]);
+  const shownEdges = useMemo(() => edges.map((e) => {
+    const active = order.get(e.target) === current;
+    const color = active ? "#0f6e7a" : "#a9b8bb";
+    return {
+      ...e, animated: active, style: { stroke: color, strokeWidth: active ? 3 : 1.5, opacity: reveal && order.get(e.target) > current ? .2 : 1 },
+      markerEnd: { type: MarkerType.ArrowClosed, color }, labelStyle: { fontSize: 12, fill: "#5c6f73" }, labelBgStyle: { fill: "#f7f9f9" },
+    };
+  }), [edges, order, current, reveal]);
+  useEffect(() => {
+    const node = nodes[current];
+    if (node) flow.setCenter(node.position.x + WIDTH / 2, node.position.y + 60, { zoom: Math.max(flow.getZoom(), .85), duration: 350 });
+  }, [current, nodes, size]);
+  return html`<${ReactFlow} nodes=${shownNodes} edges=${shownEdges} nodeTypes=${nodeTypes} minZoom=${.15} maxZoom=${1.6}
+      nodesDraggable=${false} nodesConnectable=${false} disableKeyboardA11y=${true}
+      defaultViewport=${{ x: 300, y: 60, zoom: .85 }}
+      onNodeClick=${(_, node) => setCurrent(order.get(node.id))}>
+    <${Background} color="#dfe6e7" /><${Controls} showInteractive=${false} position="top-right" />
+  <//>`;
+}
+
+function App() {
+  const [setup, setSetup] = useState(null);
+  const [ticket, setTicket] = useState(null);
+  const [useModel, setUseModel] = useState(false);
+  const [view, setView] = useState(null);
+  const [current, setCurrent] = useState(0);
+  const [reveal, setReveal] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [asJson, setAsJson] = useState({ in: false, out: false });
+  const file = useRef();
+
+  const steps = useMemo(() => view ? view.bands.flat(2) : [], [view]);
+  const graph = useMemo(() => view ? layout(view.bands) : null, [view]);
+  const original = setup?.tickets.find((t) => t.ticket_id === ticket?.ticket_id);
+  const changed = original && JSON.stringify(original) !== JSON.stringify(ticket);
+
+  const guarded = async (work) => {
+    setBusy(true); setError("");
+    try { await work(); } catch (e) { setError(e.message); } finally { setBusy(false); }
+  };
+  useEffect(() => {
+    guarded(async () => {
+      const data = await call("/api/setup");
+      setTicket(data.tickets.find((t) => t.ticket_id === WANTED) || data.tickets.find((t) => t.ticket_id.endsWith("1002")) || data.tickets[0]);
+      setSetup(data);
+      if (WANTED) setView(await call(`/api/replay/${encodeURIComponent(WANTED)}`));
+    });
+  }, []);
+  const choose = (t) => { setTicket(t); setView(null); setPlaying(false); setReveal(false); };
+  const run = () => guarded(async () => {
+    const data = await call("/api/run", { ticket, use_model: useModel });
+    setPlaying(false); setReveal(false); setCurrent(0); setView(data);
+  });
+  const openSaved = () => guarded(async () => {
+    const id = encodeURIComponent(ticket.ticket_id);
+    await call(`/api/replay/${id}`);
+    location.search = `?replay=${id}`;
+  });
+  const act = (body) => guarded(async () => {
+    const before = steps.length;
+    const data = await call("/api/card", body);
+    // With several cards, the new boxes are at the end of the column of this card.
+    const all = data.bands.flat(2);
+    const column = data.bands.at(-1).find((c) => c[0].card?.card_id === body.card_id);
+    const added = all.length - before;
+    setReveal(false); setPlaying(false); setView(data);
+    setCurrent(all.indexOf(column[column.length - (body.action === "commit" ? 1 : added)]));
+  });
+  const upload = (e) => {
+    const picked = e.target.files[0];
+    e.target.value = "";
+    if (picked) guarded(async () => choose(await call("/api/parse", { name: picked.name, text: await picked.text() })));
+  };
+  const reset = () => guarded(async () => { await call("/api/reset", {}); setView(null); });
+
+  const go = useCallback((delta) => setCurrent((c) => Math.min(Math.max(c + delta, 0), steps.length - 1)), [steps.length]);
+  useEffect(() => {
+    const onKey = (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName) || !view) return;
+      if (["ArrowRight", "ArrowDown"].includes(e.key)) { e.preventDefault(); setPlaying(false); go(1); }
+      if (["ArrowLeft", "ArrowUp"].includes(e.key)) { e.preventDefault(); setPlaying(false); go(-1); }
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [go, view]);
+  useEffect(() => {
+    if (!playing) return;
+    if (current >= steps.length - 1) { setPlaying(false); return; }
+    const timer = setTimeout(() => go(1), 1300);
+    return () => clearTimeout(timer);
+  }, [playing, current, steps.length, go]);
+  const play = () => {
+    if (playing) return setPlaying(false);
+    if (current >= steps.length - 1) setCurrent(0);
+    setReveal(true); setPlaying(true);
+  };
+
+  // Side panel widths: drag the grips, double-click one to reset. Kept in the browser.
+  const PANELS = { left: 310, right: 430 };
+  const [widths, setWidths] = useState(() => {
+    try { return { ...PANELS, ...JSON.parse(localStorage.getItem("explorer-widths") || "{}") }; } catch { return PANELS; }
+  });
+  const [dragging, setDragging] = useState(null);
+  useEffect(() => { localStorage.setItem("explorer-widths", JSON.stringify(widths)); }, [widths]);
+  const drag = (side) => (e) => {
+    e.preventDefault();
+    setDragging(side);
+    const onMove = (m) => {
+      const px = side === "left" ? m.clientX : innerWidth - m.clientX;
+      const other = side === "left" ? widths.right : widths.left;
+      setWidths((w) => ({ ...w, [side]: Math.round(Math.min(Math.max(px, 200), innerWidth - other - 492)) }));
+    };
+    const onUp = () => { setDragging(null); removeEventListener("pointermove", onMove); removeEventListener("pointerup", onUp); };
+    addEventListener("pointermove", onMove);
+    addEventListener("pointerup", onUp);
+  };
+  const grip = (side) => html`<div className=${"grip" + (dragging === side ? " on" : "")} title="Drag to resize, double-click to reset"
+    onPointerDown=${drag(side)} onDoubleClick=${() => setWidths((w) => ({ ...w, [side]: PANELS[side] }))} />`;
+
+  if (!setup || !ticket) return html`<div className="empty">${error || "Loading the pilot..."}</div>`;
+  const edit = (key) => (e) => { setTicket({ ...ticket, [key]: e.target.value || null }); setView(null); };
+  const next = graph && graph.nodes[current]
+    ? graph.edges.filter((e) => e.source === graph.nodes[current].id).map((e) => graph.nodes.find((n) => n.id === e.target).data.step.title) : [];
+  const listed = original ? setup.tickets : [ticket, ...setup.tickets];
+
+  return html`<div className=${"app" + (dragging ? " dragging" : "")} style=${{ "--left": `${widths.left}px`, "--right": `${widths.right}px` }}>
+    <aside className="left">
+      <h1>Ticket Explorer</h1>
+      ${WANTED ? view && html`<div className="replay"><b>Replay of ${view.replay.ticket_id}</b><br />Run from ${new Date(view.replay.start).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" })}. Nothing is executed here.</div>` : html`<${React.Fragment}>
+      <label htmlFor="pick">Ticket</label>
+      <select id="pick" value=${ticket.ticket_id} onChange=${(e) => choose(listed.find((t) => t.ticket_id === e.target.value))}>
+        ${listed.map((t) => html`<option key=${t.ticket_id} value=${t.ticket_id}>${t.ticket_id.slice(-4)} ${t.subject}</option>`)}
+      </select>
+      <div className="row" style=${{ marginTop: 8 }}>
+        <button onClick=${() => file.current.click()}>Upload a ticket</button>
+        <input ref=${file} type="file" accept=".json,.jsonl,.eml" hidden onChange=${upload} />
+        ${changed && html`<button onClick=${() => choose(original)}>Undo changes</button>`}
+      </div>
+      <//>`}
+      ${(!WANTED || view) && html`<${React.Fragment}>
+      <label htmlFor="sender">Sender</label><input id="sender" type="text" readOnly=${!!WANTED} value=${ticket.sender || ""} onChange=${edit("sender")} />
+      <label htmlFor="ship">Shipment ID</label><input id="ship" type="text" readOnly=${!!WANTED} value=${ticket.shipment_id || ""} onChange=${edit("shipment_id")} />
+      <label htmlFor="subj">Subject</label><input id="subj" type="text" readOnly=${!!WANTED} value=${ticket.subject || ""} onChange=${edit("subject")} />
+      <label htmlFor="body">${WANTED ? "Text" : "Text (you can change it)"}</label>
+      <textarea id="body" rows="8" readOnly=${!!WANTED} value=${ticket.body || ""} onChange=${(e) => { setTicket({ ...ticket, body: e.target.value }); setView(null); }} />
+      <//>`}
+      ${!WANTED && html`<${React.Fragment}>
+      <label className="check"><input type="checkbox" checked=${useModel} disabled=${!setup.has_model} onChange=${(e) => { setUseModel(e.target.checked); setView(null); }} />
+        Use Claude Haiku (far below 1 cent)</label>
+      <button className="main" disabled=${busy} onClick=${run}>${busy ? "Working..." : "Run ticket"}</button>
+      ${original && html`<button style=${{ width: "100%", marginTop: 8 }} disabled=${busy} onClick=${openSaved}>Open the last saved run</button>`}
+      <//>`}
+      ${error && html`<div className="error">${error}</div>`}
+      ${view && html`<${React.Fragment}>
+        <h3>ERP endpoints, calls for this ticket</h3>
+        <div className="ends">${view.endpoints.map((e) => html`<div key=${e.method + e.path} className=${e.locked ? "locked" : e.count ? "used" : ""} title=${e.name}>
+          <span>${e.method} ${e.path}</span><span>${e.locked ? "Locked" : e.count || ""}</span></div>`)}</div>
+        <p className="hint">Locked: the pilot has no tool for it.${view.replay ? " A saved run has no ERP reads, so only escalations are counted." : ""}</p>
+        <h3>Rules not needed here</h3>
+        <div className="chips">${view.unused_rules.map((r) => html`<span key=${r}>${r}</span>`)}</div>
+      <//>`}
+      ${!WANTED && html`<${React.Fragment}>
+      <h3>Mock ERP</h3>
+      <button disabled=${busy} onClick=${reset}>Reset the ERP</button>
+      <p className="hint">Credits stay in the ERP between runs, until you reset it.</p>
+      <//>`}
+    </aside>
+    ${grip("left")}
+
+    <main>
+      ${view ? html`<${React.Fragment}>
+        <div className="legend">
+          ${[["pass", "Passed"], ["fail", "Blocked"], ["human", "A human decides"], ["model", "Model"], ["erp", "ERP call"]].map(([k, t]) =>
+            html`<span key=${k}><i style=${{ borderColor: `var(--${k})`, background: `var(--${k}-bg)` }} />${t}</span>`)}
+        </div>
+        <${ReactFlowProvider}><${Graph} view=${view} current=${current} setCurrent=${(i) => { setPlaying(false); setCurrent(i); }} reveal=${reveal} size=${dragging ? null : widths.left + widths.right} /><//>
+        <div className="bar">
+          <button disabled=${current === 0} onClick=${() => { setPlaying(false); go(-1); }}>Back</button>
+          <span>${current + 1} / ${steps.length}</span>
+          <button disabled=${current === steps.length - 1} onClick=${() => { setPlaying(false); go(1); }}>Next</button>
+          <button onClick=${play}>${playing ? "Pause" : "Play"}</button>
+          <label className="check" style=${{ margin: 0 }}><input type="checkbox" checked=${reveal} onChange=${(e) => setReveal(e.target.checked)} />Hide later steps</label>
+        </div>
+      <//>` : html`<div className="empty">${WANTED ? (error ? "This run cannot be shown." : "Loading the run...") : 'Choose a ticket and click "Run ticket".'}</div>`}
+    </main>
+    ${grip("right")}
+
+    <aside className="right">
+      ${view && steps[current] ? html`<${Detail} key=${current} step=${steps[current]} number=${current + 1} total=${steps.length} next=${next} staff=${setup.staff} onAct=${act} busy=${busy} asJson=${asJson} setAsJson=${setAsJson} />`
+        : html`<p className="hint">Here you see what goes in, what is checked and what comes out at each step.</p>`}
+    </aside>
+  </div>`;
+}
+
+createRoot(document.getElementById("root")).render(html`<${App} />`);
+</script>
+</body>
+</html>

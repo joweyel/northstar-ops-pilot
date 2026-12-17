@@ -37,7 +37,8 @@ def _run_ticket(at: AppTest, number: str) -> AppTest:
     -------
     AppTest
     """
-    at.radio[0].set_value(f"TKT-2026-{number}").run()
+    at.button(key=f"open_TKT-2026-{number}").click().run()
+    assert any(c.value.startswith(f"TKT-2026-{number},") for c in at.caption)
     next(b for b in at.button if b.label == "Run pilot on this ticket").click().run()
     assert not at.exception
     return at
@@ -45,7 +46,7 @@ def _run_ticket(at: AppTest, number: str) -> AppTest:
 
 def test_app_starts(app):
     """A7: the app loads with the inbox of 35 tickets."""
-    assert len(app.radio[0].options) == 35
+    assert len([b for b in app.button if b.key and b.key.startswith("open_")]) == 35
 
 
 def test_clean_credit_approve_and_commit(app):

@@ -20,6 +20,9 @@ demo needs no second server.
 from __future__ import annotations
 
 import json
+import socket
+from datetime import datetime
+from html import escape
 from pathlib import Path
 
 import streamlit as st
@@ -42,6 +45,9 @@ from northstar.ai.llm import make_llm
 from northstar.data.models import Ticket
 
 st.set_page_config(page_title="Northstar Ops Pilot", page_icon="🧊", layout="wide")
+
+# Where app/explorer/server.py listens.
+EXPLORER = ("127.0.0.1", 8765)
 
 OUTCOME_LOOK = {
     "answer": ("Answered", "green"),
@@ -250,6 +256,123 @@ def _show_trace(ticket_id: str) -> None:
             st.json(attrs, expanded=True)
 
 
+def _show_explorer_link(ticket_id: str) -> None:
+    """Button that opens this run in the Ticket Explorer, in a new browser tab.
+
+    Parameters
+    ----------
+    ticket_id : str
+    """
+    try:
+        socket.create_connection(EXPLORER, timeout=0.2).close()
+    except OSError:
+        st.caption(
+            "To follow this run step by step, start the Ticket Explorer: `app/explorer/start.sh`"
+        )
+        return
+    host, port = EXPLORER
+    st.link_button("Show the steps", f"http://{host}:{port}/?replay={ticket_id}")
+
+
+BADGE_COLORS = {
+    "green": "#1E7B4F",
+    "blue": "#1C62B9",
+    "violet": "#7A4BB8",
+    "orange": "#B5600B",
+    "red": "#B42318",
+    "gray": "#5C6F73",
+}
+MAIL_CSS = """
+<style>
+.st-key-inbox [data-testid="stVerticalBlock"] { gap: 0.45rem; }
+[class*="st-key-card_"] { position: relative; padding: 0.55rem 0.8rem 0.75rem !important; background: #fff; }
+[class*="st-key-card_"] [data-testid="stMarkdownContainer"] { margin-bottom: 0 !important; }
+[class*="st-key-card_"]:hover { background: #EEF5F6; }
+[class*="st-key-open_"] { position: absolute; inset: 0; z-index: 1; width: 100% !important; height: 100% !important; }
+[class*="st-key-open_"] .stButton, [class*="st-key-open_"] button { width: 100% !important; height: 100% !important; }
+[class*="st-key-open_"] button { opacity: 0; cursor: pointer; }
+.mail { font-size: 0.92rem; line-height: 1.45; }
+.mail .line { display: flex; justify-content: space-between; gap: 0.6rem; }
+.mail .from { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mail .when { color: #5C6F73; white-space: nowrap; }
+.mail .subject { color: #0F6E7A; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mail .tag { font-size: 0.78rem; white-space: nowrap; }
+</style>
+"""
+
+
+def _received(timestamp: str | None) -> str:
+    """Short receive time for the mail list, for example ``1 Dec, 11:15``.
+
+    Parameters
+    ----------
+    timestamp : str or None
+        ISO time as in the ticket export.
+
+    Returns
+    -------
+    str
+    """
+    if not timestamp:
+        return ""
+    try:
+        when = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    except ValueError:
+        return timestamp
+    return f"{when.day} {when:%b}, {when:%H:%M}"
+
+
+def _open_ticket(ticket_id: str) -> None:
+    """Remember the ticket the user clicked in the mail list.
+
+    Parameters
+    ----------
+    ticket_id : str
+    """
+    st.session_state["ticket"] = ticket_id
+
+
+def _mail_list(tickets: list[Ticket], current: str) -> None:
+    """The inbox as a mail list: sender and time on top, subject below.
+
+    Each card is covered by an invisible button, so a click anywhere opens the ticket.
+
+    Parameters
+    ----------
+    tickets : list of Ticket
+    current : str
+        Ticket ID that is open on the right.
+    """
+    cases = st.session_state.get("cases", {})
+    st.markdown(
+        MAIL_CSS + f"<style>.st-key-card_{current} {{ border-color: #0F6E7A !important;"
+        " background: #E3F0F2 !important; }</style>",
+        unsafe_allow_html=True,
+    )
+    with st.container(height=720, border=False, key="inbox"):
+        for ticket in tickets:
+            case = cases.get(ticket.ticket_id)
+            tag = ""
+            if case is not None:
+                text, color = _case_look(case)
+                tag = f'<span class="tag" style="color: {BADGE_COLORS[color]}">{escape(text)}</span>'
+            with st.container(border=True, key=f"card_{ticket.ticket_id}"):
+                st.markdown(
+                    '<div class="mail">'
+                    f'<div class="line"><span class="from">{escape(ticket.sender or ticket.channel or "")}</span>'
+                    f'<span class="when">{ticket.ticket_id[-4:]} &nbsp; {_received(ticket.timestamp)}</span></div>'
+                    f'<div class="line"><span class="subject">{escape(ticket.subject or "(no subject)")}</span>{tag}</div>'
+                    "</div>",
+                    unsafe_allow_html=True,
+                )
+                st.button(
+                    f"Open {ticket.ticket_id}",
+                    key=f"open_{ticket.ticket_id}",
+                    on_click=_open_ticket,
+                    args=(ticket.ticket_id,),
+                )
+
+
 def inbox_tab(use_model: bool) -> None:
     """Ticket list, decision, reply, cards and trace.
 
@@ -259,16 +382,13 @@ def inbox_tab(use_model: bool) -> None:
     """
     tickets, _ = _tickets()
     by_id = {t.ticket_id: t for t in tickets}
-    left, right = st.columns([1, 2.4], gap="large")
-    with left:
-        st.subheader("Inbox")
-        choice = st.radio(
-            "Ticket",
-            list(by_id),
-            format_func=lambda tid: f"{tid[-4:]}  {by_id[tid].subject[:44]}",
-            label_visibility="collapsed",
-        )
+    choice = st.session_state.get("ticket")
+    if choice not in by_id:
+        choice = tickets[0].ticket_id
+    left, right = st.columns([1.25, 2.2], gap="large")
     ticket = by_id[choice]
+    # The right side runs first, so the list on the left already shows the
+    # result of a run, an approval or a commit made in this same click.
     with right:
         with st.container(border=True):
             st.markdown(f"#### {ticket.subject}")
@@ -283,8 +403,33 @@ def inbox_tab(use_model: bool) -> None:
         case = st.session_state.get("cases", {}).get(choice)
         if case is None:
             st.info("Run the pilot to see the decision, the draft reply and the trace.")
-            return
-        _show_case(case, _pipeline(use_model))
+        else:
+            _show_case(case, _pipeline(use_model))
+    with left:
+        st.subheader(f"Inbox ({len(tickets)})", anchor=False)
+        _mail_list(tickets, choice)
+
+
+def _case_look(case: CaseFile) -> tuple[str, str]:
+    """Label and colour of a case, following its cards after a human acted.
+
+    Parameters
+    ----------
+    case : CaseFile
+
+    Returns
+    -------
+    tuple of (str, str)
+    """
+    if case.outcome == APPROVAL:
+        states = {card.status for card in case.cards}
+        if COMMITTED in states:
+            return "Done, written to the ERP", "green"
+        if "APPROVED" in states:
+            return "Approved, not committed yet", "violet"
+        if states == {REFUSED}:
+            return "Commit refused", "red"
+    return OUTCOME_LOOK[case.outcome]
 
 
 def _show_case(case: CaseFile, pipeline: Pipeline) -> None:
@@ -295,8 +440,8 @@ def _show_case(case: CaseFile, pipeline: Pipeline) -> None:
     case : CaseFile
     pipeline : Pipeline
     """
-    text, color = OUTCOME_LOOK[case.outcome]
-    kpi = st.columns(4)
+    text, color = _case_look(case)
+    kpi = st.columns([1.6, 0.9, 1.5, 1.2])
     with kpi[0]:
         _badge(text, color)
     kpi[1].metric("Requests", len(case.results))
@@ -307,11 +452,14 @@ def _show_case(case: CaseFile, pipeline: Pipeline) -> None:
     st.caption(
         f"Router: {case.route['source']}, intents: {', '.join(case.route['intents'])}"
     )
+    _show_explorer_link(case.ticket_id)
 
     decision, checks, trace = st.tabs(["Decision", "Checks and case file", "Trace"])
     with decision:
         st.markdown("**Draft reply**")
         st.code(case.reply, language=None, wrap_lines=True)
+        if any(card.approvals for card in case.cards):
+            st.caption("This draft was written before the approval.")
         for esc in case.escalations:
             with st.container(border=True):
                 st.markdown(
