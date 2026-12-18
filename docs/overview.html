@@ -42,6 +42,10 @@ h1 { font: 400 52px/1.1 var(--serif); margin: 18px 0 10px; letter-spacing: -0.5p
 h2 { font: 400 38px/1.15 var(--serif); margin: 14px 0 8px; letter-spacing: -0.3px; }
 h3 { font-size: 18px; margin: 0 0 6px; }
 .lead { font-size: 20px; color: var(--soft); max-width: 900px; margin: 0; }
+.facts { display: flex; gap: 0; margin: 14px 0 0; font-size: 14px; color: var(--soft); }
+.facts div { padding: 0 22px; border-left: 2px solid var(--line); }
+.facts div:first-child { padding-left: 0; border-left: none; }
+.facts b { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
 .muted { color: var(--soft); }
 .small { font-size: 14px; }
 
@@ -56,6 +60,7 @@ h3 { font-size: 18px; margin: 0 0 6px; }
 .big { font: 700 34px/1.1 system-ui, sans-serif; color: var(--code); }
 .banner { margin-top: 26px; background: var(--ink); color: #fff; border-radius: 14px; padding: 20px 26px; font-size: 21px; line-height: 1.45; }
 .banner .m { color: #d9b8ee; font-weight: 700; } .banner .c { color: #8fd8e0; font-weight: 700; } .banner .h { color: #ffc89a; font-weight: 700; }
+.banner .ar { font-size: 30px; font-weight: 700; line-height: 1; vertical-align: -2px; margin: 0 14px; }
 
 /* Tags as on the course slides */
 .tag { display: inline-block; font: 700 11.5px/1 system-ui, sans-serif; letter-spacing: .05em; border-radius: 20px; padding: 5px 9px; border: 1.5px solid; text-transform: uppercase; }
@@ -161,9 +166,14 @@ footer { max-width: 1180px; margin: 0 auto; padding: 24px; color: var(--soft); f
 
 <section id="top">
   <span class="kicker">Capstone, AI Forward Deployed Engineering</span>
-  <h1>An operations pilot that reads tickets, checks the rules in code and lets people approve</h1>
+  <h1>A pilot for Northstar's customer tickets</h1>
   <p class="lead">Northstar BioLogistics, cold-chain pharmaceutical distribution. Phase 1 pilot on the 35 sample tickets, scenario date 1 December 2026. This page is the scope document and the results on one page.</p>
-  <div class="banner"><span class="m">The model reads.</span> <span class="c">Code decides.</span> <span class="h">Humans approve.</span> The AI may move a case toward safety on its own (escalate, decline), never away from it.</div>
+  <div class="facts">
+    <div><b>4 hubs</b>Newark (US), Frankfurt (EU), Bengaluru and Hyderabad (India)</div>
+    <div><b>28 products</b>Biologics, mRNA vaccines, controlled drugs, gene therapy, diagnostics</div>
+    <div><b>35 customers</b>Hospitals, labs, clinics, distributors</div>
+  </div>
+  <div class="banner"><span class="m">The model reads</span> <span class="ar m">⟶</span> <span class="c">Code decides</span> <span class="ar c">⟶</span> <span class="h">Humans approve</span></div>
   <div class="grid g4">
     <div class="card"><div class="big">35 / 35</div>outcomes correct on the sample tickets</div>
     <div class="card"><div class="big">0</div>hard rules broken</div>
