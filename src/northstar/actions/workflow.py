@@ -538,6 +538,7 @@ class Pipeline:
                 found.append(
                     {
                         "term": res.term,
+                        "words": glossary.matched_words(term, ctx.text),
                         "meaning": res.meaning,
                         "owner_role": res.owner_role,
                         "reason": res.reason,

@@ -149,6 +149,32 @@ def find_terms(text: str) -> list[str]:
     return found
 
 
+def matched_words(term: str, text: str) -> list[str]:
+    """Customer words of one glossary term that appear in a text.
+
+    Parameters
+    ----------
+    term : str
+        Glossary term from ``SYNONYMS``.
+    text : str
+        Ticket subject and body.
+
+    Returns
+    -------
+    list[str]
+        The matching words, in ``SYNONYMS`` order.
+
+    Examples
+    --------
+    >>> matched_words("write-off", "Please issue a credit memo")
+    ['credit']
+    """
+    lower = text.lower()
+    return [
+        w for w in SYNONYMS.get(term, ()) if re.search(rf"\b{re.escape(w)}\b", lower)
+    ]
+
+
 def _meaning(term: str, rec: Records) -> tuple[str, str]:
     """Decide the meaning of a term from the records.
 
