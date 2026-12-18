@@ -1,6 +1,7 @@
 # Northstar BioLogistics: Operations Support Pilot
 
-> **Walkthrough video:** will be added here after submission. Until then, the [demo walkthrough](#demo-walkthrough) below shows the same flow with screenshots.
+> **Walkthrough video:** [watch on Google Drive](https://drive.google.com/file/d/1q3bs8Hm9M0gButkek7Rxu7SXpYOC__c3/view?usp=sharing) (about 22 minutes).
+> *Correction at about 19:50*: In run 2 no rule was loosened. Only the handling of an extra request that finds nothing changed.
 
 > **Overview on one page:** [problem, scope, decisions, never-events and results](https://joweyel.github.io/northstar-ops-pilot/overview.html) (source: [`docs/overview.html`](./docs/overview.html)).
 
