@@ -846,11 +846,6 @@ class Explorer:
                 data_out=case.terms or "No ambiguous words in this ticket",
                 code=workflow.Pipeline._terms,
                 ms=ms["terms"],
-                note=(
-                    "Known display mistake: excursion always shows UNRESOLVED here. The real check is G8."
-                    if any(t["meaning"] == "UNRESOLVED" for t in case.terms)
-                    else None
-                ),
             ),
         ]
         for duty in case.duties:

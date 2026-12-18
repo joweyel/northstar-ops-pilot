@@ -22,6 +22,7 @@ import re
 import time
 from dataclasses import dataclass, field
 from datetime import timedelta
+from functools import cached_property
 
 import httpx
 from rdflib import Graph
@@ -63,7 +64,13 @@ from northstar.rules.authority import (
 )
 from northstar.rules.gates import Duty, GateResult
 from northstar.rules.sender import sender_trusted
-from northstar.rules.stability import DO_NOT_USE, NO_EXCURSION, QA_HOLD, assess
+from northstar.rules.stability import (
+    DO_NOT_USE,
+    NO_EXCURSION,
+    QA_HOLD,
+    StabilityVerdict,
+    assess,
+)
 
 ANSWER = "answer"
 APPROVAL = "approval"
@@ -204,6 +211,21 @@ class Context:
         str | None
         """
         return self.account.jurisdiction if self.account else None
+
+    @cached_property
+    def stability(self) -> StabilityVerdict | None:
+        """Stability verdict from the sensor log, computed once per ticket.
+
+        Used by the glossary step and by G8, so both see the same result.
+
+        Returns
+        -------
+        StabilityVerdict | None
+            None when the sensor log or the product is missing.
+        """
+        if self.log is None or self.product is None:
+            return None
+        return assess(self.log, self.product, self.region or "US")
 
 
 @dataclass
@@ -529,7 +551,12 @@ class Pipeline:
         list[dict]
         """
         rec = glossary.Records(
-            ctx.account, ctx.shipment, ctx.lot, ctx.product, None, ctx.text
+            account=ctx.account,
+            shipment=ctx.shipment,
+            lot=ctx.lot,
+            product=ctx.product,
+            stability=ctx.stability,
+            text=ctx.text,
         )
         found = []
         with tracing.span("terms") as s:
@@ -1041,7 +1068,7 @@ class Pipeline:
                 escalation=esc,
                 unknowns=["Sensor log missing"],
             )
-        verdict = assess(ctx.log, ctx.product, ctx.region or "US")
+        verdict = ctx.stability
         checks = [gates.g8_stability(verdict), gates.g6_gene_therapy(ctx.product)]
         values = verdict.values
         facts = [
