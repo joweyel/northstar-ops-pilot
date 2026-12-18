@@ -30,13 +30,13 @@ class StabilityVerdict:
     ----------
     verdict : str
         ``DO_NOT_USE``, ``QA_HOLD``, ``QP_REVIEW`` or ``NO_EXCURSION``.
-    reasons : list of str
+    reasons : list[str]
         One line per rule that fired, with its source.
     values : dict
         The numbers the verdict used, for the trace.
     requires_qp : bool
         True when a Qualified Person must decide or confirm.
-    qp_staff : str or None
+    qp_staff : str | None
         A named QP when a rule names one (EU rule: STF-110).
     """
 

@@ -43,13 +43,13 @@ class IntentItem(BaseModel):
 
     Attributes
     ----------
-    intent : str
+    intent : Intent
         One of ``INTENTS``.
-    shipment_id, lot_id, product_id : str or None
+    shipment_id, lot_id, product_id : str | None
         IDs exactly as written in the ticket.
-    hub : str or None
+    hub : str | None
         Hub code such as ``EU-FRA``.
-    address : str or None
+    address : str | None
         New delivery address for a reroute.
     """
 
@@ -76,7 +76,7 @@ class RouterOutput(BaseModel):
 
     Attributes
     ----------
-    intents : list of IntentItem
+    intents : list[IntentItem]
     """
 
     intents: list[IntentItem]
@@ -136,15 +136,15 @@ class Route:
 
     Attributes
     ----------
-    items : list of IntentItem
+    items : list[IntentItem]
     source : str
         ``model``, ``keywords`` (no model set) or ``keywords_after_error``.
     masked_text : str
         The text that was (or would have been) sent to the model.
-    usage : Usage or None
-    error : str or None
+    usage : Usage | None
+    error : str | None
         Why the model output was not used.
-    dropped_ids : list of str
+    dropped_ids : list[str]
         IDs the model returned that do not exist in the data.
     """
 
@@ -161,7 +161,7 @@ class Route:
 
         Returns
         -------
-        list of str
+        list[str]
         """
         return [item.intent for item in self.items]
 
@@ -189,7 +189,7 @@ def find_hub(text: str) -> str | None:
 
     Returns
     -------
-    str or None
+    str | None
     """
     low = text.lower()
     return next(
@@ -206,7 +206,7 @@ def find_address(text: str) -> str | None:
 
     Returns
     -------
-    str or None
+    str | None
 
     Examples
     --------
@@ -226,7 +226,7 @@ def keyword_route(ticket: Ticket) -> list[IntentItem]:
 
     Returns
     -------
-    list of IntentItem
+    list[IntentItem]
         At least one item: ``status`` when a shipment is named, else ``policy``.
     """
     text = ticket_text(ticket)
@@ -270,13 +270,13 @@ def _check_ids(
 
     Parameters
     ----------
-    items : list of IntentItem
+    items : list[IntentItem]
     store : DataStore
     ticket : Ticket
 
     Returns
     -------
-    tuple of (list of IntentItem, list of str)
+    tuple[list[IntentItem], list[str]]
         Cleaned items and the dropped IDs.
     """
     dropped: list[str] = []
@@ -317,9 +317,9 @@ def route(
     ticket : Ticket
     store : DataStore
         For the ID checks and the staff names to mask.
-    llm : LLM, optional
+    llm : LLM | None, optional
         No model means the keyword router.
-    names : tuple of str
+    names : tuple[str, ...]
         Further names to mask, for example the email display name.
 
     Returns

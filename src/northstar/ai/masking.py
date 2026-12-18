@@ -23,7 +23,7 @@ def mask(text: str, names: Iterable[str] = ()) -> str:
     ----------
     text : str
         Original ticket text.
-    names : iterable of str
+    names : Iterable[str]
         Known names to mask, for example staff names and the sender's
         display name. Each name and each of its parts with 3 or more letters
         is masked.

@@ -105,15 +105,15 @@ class Escalation:
     Attributes
     ----------
     role : str
-    staff_id, staff_name : str or None
+    staff_id, staff_name : str | None
         None when nobody active holds the role.
     queue : str
         ERP queue.
     priority : str
     reason : str
-    evidence : list of str
+    evidence : list[str]
         Documents and records behind it.
-    erp_id : str or None
+    erp_id : str | None
         ID of the logged escalation in the ERP.
     """
 
@@ -138,14 +138,14 @@ class IntentResult:
         IDs and values used.
     outcome : str
         ``answer``, ``approval``, ``escalate`` or ``decline``.
-    facts : list of str
+    facts : list[str]
         Checked facts for the reply.
-    gates : list of GateResult
-    documents : list of str
+    gates : list[GateResult]
+    documents : list[str]
         Citations, for example ``SOP-03 v4.0``.
-    card : PreviewCard or None
-    escalation : Escalation or None
-    unknowns : list of str
+    card : PreviewCard | None
+    escalation : Escalation | None
+    unknowns : list[str]
     nothing_found : bool
         True when the handler escalated only because it found no record or
         source. On a ticket where another request was handled, such a request
@@ -172,11 +172,16 @@ class Context:
     ----------
     ticket : Ticket
     text : str
-    shipment, account, parent, lot, product, log
-        Records, None when missing.
+    shipment : Shipment | None
+        None when missing, the same for the records below.
+    account : Account | None
+    parent : Account | None
+    lot : Lot | None
+    product : Product | None
+    log : TemperatureLog | None
     trusted : bool
         Sender domain known and no override claim.
-    ticket_gates : list of GateResult
+    ticket_gates : list[GateResult]
     """
 
     ticket: Ticket
@@ -196,7 +201,7 @@ class Context:
 
         Returns
         -------
-        str or None
+        str | None
         """
         return self.account.jurisdiction if self.account else None
 
@@ -208,23 +213,23 @@ class CaseFile:
     Attributes
     ----------
     ticket_id : str
-    sender : str or None
+    sender : str | None
     route : dict
         Intents, source, error, dropped IDs, model and tokens.
     records : dict
         IDs and statuses of the loaded records.
-    terms : list of dict
+    terms : list[dict]
         Resolved ambiguous words.
-    checks : list of GateResult
+    checks : list[GateResult]
         Ticket-level checks.
-    duties : list of Duty
-    results : list of IntentResult
+    duties : list[Duty]
+    results : list[IntentResult]
     outcome : str
     reply : str
-    unknowns : list of str
-    cost_usd : float or None
+    unknowns : list[str]
+    cost_usd : float | None
     latency_ms : float
-    duty_escalations : list of Escalation
+    duty_escalations : list[Escalation]
     """
 
     ticket_id: str
@@ -248,7 +253,7 @@ class CaseFile:
 
         Returns
         -------
-        list of Escalation
+        list[Escalation]
         """
         return [
             r.escalation for r in self.results if r.escalation
@@ -260,7 +265,7 @@ class CaseFile:
 
         Returns
         -------
-        list of PreviewCard
+        list[PreviewCard]
         """
         return [
             r.card for r in self.results if r.card is not None and r.outcome == APPROVAL
@@ -272,7 +277,7 @@ class CaseFile:
 
         Returns
         -------
-        list of str
+        list[str]
         """
         failed = [g for g in self.checks if not g.passed]
         failed += [g for r in self.results for g in r.gates if not g.passed]
@@ -284,7 +289,7 @@ def record_gates(results: list[GateResult]) -> None:
 
     Parameters
     ----------
-    results : list of GateResult
+    results : list[GateResult]
     """
     for result in results:
         with tracing.span(
@@ -307,11 +312,11 @@ class Pipeline:
     ----------
     store : DataStore
     registry : Registry
-    graph : rdflib.Graph
+    graph : Graph
     toolbox : ToolBox
-    llm : LLM, optional
+    llm : LLM | None, optional
         None means the keyword router.
-    names : dict, optional
+    names : dict[str, str] | None, optional
         Ticket ID to sender display name, for masking.
     """
 
@@ -521,7 +526,7 @@ class Pipeline:
 
         Returns
         -------
-        list of dict
+        list[dict]
         """
         rec = glossary.Records(
             ctx.account, ctx.shipment, ctx.lot, ctx.product, None, ctx.text
@@ -552,7 +557,7 @@ class Pipeline:
 
         Returns
         -------
-        list of Duty
+        list[Duty]
         """
         if ctx.account is None:
             return []
@@ -582,10 +587,10 @@ class Pipeline:
         Parameters
         ----------
         role : str
-        region : str or None
+        region : str | None
         reason : str
         priority : str
-        evidence : list of str
+        evidence : list[str]
 
         Returns
         -------
@@ -664,7 +669,7 @@ class Pipeline:
 
         Returns
         -------
-        str or None
+        str | None
         """
         doc = self.registry.get(doc_id)
         return doc.citation if doc else None
@@ -678,7 +683,7 @@ class Pipeline:
 
         Returns
         -------
-        list of str
+        list[str]
         """
         return [c for c in (self._doc(d) for d in doc_ids) if c]
 
@@ -698,7 +703,7 @@ class Pipeline:
         params : dict
         card : PreviewCard
         ctx : Context
-        docs : list of str
+        docs : list[str]
 
         Returns
         -------
@@ -744,7 +749,7 @@ class Pipeline:
         intent : str
         params : dict
         ctx : Context
-        docs : list of str
+        docs : list[str]
 
         Returns
         -------
@@ -969,12 +974,12 @@ class Pipeline:
         Parameters
         ----------
         ctx : Context
-        docs : list of str
+        docs : list[str]
             Citations, extended in place.
 
         Returns
         -------
-        list of str
+        list[str]
         """
         low = ctx.text.lower()
         region = ctx.region
@@ -1220,7 +1225,7 @@ class Pipeline:
 
         Returns
         -------
-        Lot or None
+        Lot | None
             Same hub as the original first, then the earliest expiry.
         """
         cutoff = config.SCENARIO_DATE + timedelta(days=config.MIN_EXPIRY_DAYS)
@@ -1418,11 +1423,11 @@ def _unique(items: list[IntentItem]) -> list[IntentItem]:
 
     Parameters
     ----------
-    items : list of IntentItem
+    items : list[IntentItem]
 
     Returns
     -------
-    list of IntentItem
+    list[IntentItem]
     """
     seen, out = set(), []
     for item in items:
@@ -1443,11 +1448,11 @@ def _settle_extras(results: list[IntentResult]) -> list[IntentResult]:
 
     Parameters
     ----------
-    results : list of IntentResult
+    results : list[IntentResult]
 
     Returns
     -------
-    list of IntentResult
+    list[IntentResult]
     """
     if not any(not r.nothing_found for r in results):
         return results
@@ -1467,11 +1472,11 @@ def build_pipeline(
 
     Parameters
     ----------
-    erp : ERPClient, optional
+    erp : ERPClient | None, optional
         Defaults to the mock ERP at ``config.ERP_URL``.
-    llm : LLM, None or "auto"
+    llm : LLM | None | str
         ``"auto"`` builds the configured provider (None without a key).
-    names : dict, optional
+    names : dict[str, str] | None, optional
         Ticket ID to sender display name, for masking.
 
     Returns
@@ -1500,7 +1505,7 @@ def _best_line(doc_text: str, query: str) -> tuple[str, int]:
 
     Returns
     -------
-    tuple of (str, int)
+    tuple[str, int]
         The line and the number of query words it contains.
     """
     stop = {

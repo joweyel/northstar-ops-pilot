@@ -82,7 +82,7 @@ def _tickets() -> tuple[list[Ticket], dict[str, str]]:
 
     Returns
     -------
-    tuple of (list, dict)
+    tuple[list[Ticket], dict[str, str]]
         Tickets and sender display names.
     """
     return load_tickets()
@@ -306,7 +306,7 @@ def _received(timestamp: str | None) -> str:
 
     Parameters
     ----------
-    timestamp : str or None
+    timestamp : str | None
         ISO time as in the ticket export.
 
     Returns
@@ -339,7 +339,7 @@ def _mail_list(tickets: list[Ticket], current: str) -> None:
 
     Parameters
     ----------
-    tickets : list of Ticket
+    tickets : list[Ticket]
     current : str
         Ticket ID that is open on the right.
     """
@@ -419,7 +419,7 @@ def _case_look(case: CaseFile) -> tuple[str, str]:
 
     Returns
     -------
-    tuple of (str, str)
+    tuple[str, str]
     """
     if case.outcome == APPROVAL:
         states = {card.status for card in case.cards}

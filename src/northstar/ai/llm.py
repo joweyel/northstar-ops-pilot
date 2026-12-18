@@ -44,7 +44,7 @@ class Usage:
     model : str
     input_tokens : int
     output_tokens : int
-    cost_usd : float or None
+    cost_usd : float | None
         None when no price is known for the model.
     latency_ms : float
     """
@@ -68,7 +68,7 @@ def cost_usd(model: str, input_tokens: int, output_tokens: int) -> float | None:
 
     Returns
     -------
-    float or None
+    float | None
         None when the model has no price in ``config.PRICES_PER_MTOK``.
 
     Examples
@@ -103,9 +103,9 @@ class AnthropicLLM:
 
     Parameters
     ----------
-    router_model, strong_model : str, optional
+    router_model, strong_model : str | None, optional
         Defaults from ``config.model_for``.
-    client : anthropic.Anthropic, optional
+    client : anthropic.Anthropic | None, optional
         Injected client, for tests.
     """
 
@@ -135,13 +135,13 @@ class AnthropicLLM:
         ----------
         system : str
         user : str
-        schema : type of BaseModel
-        model : str, optional
+        schema : type[T]
+        model : str | None, optional
             Defaults to the router model.
 
         Returns
         -------
-        tuple of (BaseModel, Usage)
+        tuple[T, Usage]
 
         Raises
         ------
@@ -185,9 +185,9 @@ class OpenAILLM:
 
     Parameters
     ----------
-    router_model, strong_model : str, optional
+    router_model, strong_model : str | None, optional
         Required, either here or in ``.env``. No defaults are guessed.
-    client : openai.OpenAI, optional
+    client : openai.OpenAI | None, optional
         Injected client, for tests.
 
     Raises
@@ -225,13 +225,13 @@ class OpenAILLM:
         ----------
         system : str
         user : str
-        schema : type of BaseModel
-        model : str, optional
+        schema : type[T]
+        model : str | None, optional
             Defaults to the router model.
 
         Returns
         -------
-        tuple of (BaseModel, Usage)
+        tuple[T, Usage]
 
         Raises
         ------
@@ -274,10 +274,10 @@ class FakeLLM:
 
     Parameters
     ----------
-    script : callable
+    script : Script
         ``script(system, user, schema)`` returns a dict, a JSON string, a
         schema instance, or an exception to raise.
-    tokens : tuple of int
+    tokens : tuple[int, int]
         Input and output tokens reported per call.
     """
 
@@ -299,12 +299,12 @@ class FakeLLM:
         ----------
         system : str
         user : str
-        schema : type of BaseModel
-        model : str, optional
+        schema : type[T]
+        model : str | None, optional
 
         Returns
         -------
-        tuple of (BaseModel, Usage)
+        tuple[T, Usage]
 
         Raises
         ------
@@ -335,12 +335,12 @@ def make_llm(provider: str | None = None) -> LLM | None:
 
     Parameters
     ----------
-    provider : str, optional
+    provider : str | None, optional
         ``anthropic`` or ``openai``. Defaults to ``LLM_PROVIDER``.
 
     Returns
     -------
-    LLM or None
+    LLM | None
         None when no key is set. The pipeline then uses the keyword router.
 
     Raises

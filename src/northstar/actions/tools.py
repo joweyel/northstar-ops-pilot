@@ -73,11 +73,11 @@ class PreviewCard:
         ERP write: ``issue_credit_memo``, ``create_reshipment`` or ``reroute_shipment``.
     params : dict
         The ERP call parameters, editable by the human.
-    gates : list of GateResult
+    gates : list[GateResult]
         Result of every gate that was run.
-    shacl : list of str
+    shacl : list[str]
         SHACL violations, empty when the shapes conform.
-    required_roles : list of str
+    required_roles : list[str]
         Roles that must approve, in order.
     suggested : dict
         Suggested active approver per role.
@@ -89,9 +89,9 @@ class PreviewCard:
         ``PROPOSED``, ``BLOCKED``, ``APPROVED``, ``COMMITTED`` or ``REFUSED``.
     edited : bool
         True after a human changed the parameters.
-    result : dict or None
+    result : dict | None
         ERP response after the commit.
-    refusal : list of str
+    refusal : list[str]
         Reasons when the commit check refused the card.
     """
 
@@ -115,7 +115,7 @@ class PreviewCard:
 
         Returns
         -------
-        list of str
+        list[str]
             Failed gates and SHACL violations.
         """
         return [g.reason for g in self.gates if not g.passed] + list(self.shacl)
@@ -137,9 +137,9 @@ class Checks:
 
     Attributes
     ----------
-    gates : list of GateResult
-    shacl : list of str
-    required_roles : list of str
+    gates : list[GateResult]
+    shacl : list[str]
+    required_roles : list[str]
     region : str
     """
 
@@ -156,7 +156,7 @@ class ToolBox:
     ----------
     store : DataStore
         Business data for the gates.
-    graph : rdflib.Graph
+    graph : Graph
         Knowledge graph for the SHACL shapes and the inherited tier.
     erp : ERPClient
         Client for the ERP (the mock in the pilot).
@@ -203,11 +203,11 @@ class ToolBox:
         Parameters
         ----------
         lot_id_or_product_id : str
-        hub : str, optional
+        hub : str | None, optional
 
         Returns
         -------
-        list of dict
+        list[dict]
         """
         return self.erp.lookup_inventory_lot(lot_id_or_product_id, hub)
 
@@ -232,7 +232,7 @@ class ToolBox:
             ``LOW``, ``MEDIUM``, ``HIGH`` or ``CRITICAL``.
         summary : str
             Short case summary.
-        evidence_refs : list of str
+        evidence_refs : list[str]
             Documents and records behind the escalation.
 
         Returns
@@ -255,13 +255,13 @@ class ToolBox:
 
         Parameters
         ----------
-        record : object or None
+        record : ERPRecord | None
         kind : str
         key : str
 
         Returns
         -------
-        object
+        ERPRecord
 
         Raises
         ------
@@ -578,7 +578,7 @@ class ToolBox:
         Parameters
         ----------
         card : PreviewCard
-        **changes
+        **changes : Any
             New parameter values, for example ``amount_usd=16500``.
 
         Returns

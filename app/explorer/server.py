@@ -179,7 +179,7 @@ def code_of(func: Callable) -> dict:
 
     Parameters
     ----------
-    func : callable
+    func : Callable
 
     Returns
     -------
@@ -228,14 +228,14 @@ def step(
     data_in, data_out : object
     passes : str
         Short text on the arrow to the next box.
-    code : callable, optional
+    code : Callable | None, optional
         The function behind this step.
-    **extra
+    **extra : object
         Further fields for the detail panel.
 
     Returns
     -------
-    dict
+    Step
     """
     return {
         "kind": kind,
@@ -256,11 +256,11 @@ def rule_step(result: gates.GateResult) -> Step:
 
     Parameters
     ----------
-    result : GateResult
+    result : gates.GateResult
 
     Returns
     -------
-    dict
+    Step
     """
     func, question = RULES.get(result.gate, (None, "A rule of the pilot."))
     return step(
@@ -288,7 +288,7 @@ def span_ms(span: Any) -> float:  # noqa: ANN401
 
     Parameters
     ----------
-    span : ReadableSpan or SimpleNamespace
+    span : Any
 
     Returns
     -------
@@ -328,7 +328,7 @@ def saved_gate(span: SimpleNamespace) -> gates.GateResult:
 
     Returns
     -------
-    GateResult
+    gates.GateResult
     """
     attrs = span.attributes
     return gates.GateResult(
@@ -345,11 +345,11 @@ def erp_steps(calls: list[dict]) -> list[Step]:
 
     Parameters
     ----------
-    calls : list of dict
+    calls : list[dict]
 
     Returns
     -------
-    list of dict
+    list[Step]
     """
     grouped: dict[str, dict] = {}
     for call in calls:
@@ -440,7 +440,7 @@ class Explorer:
 
         Returns
         -------
-        Pipeline
+        workflow.Pipeline
         """
         if use_model not in self.pipelines:
             self.pipelines[use_model] = workflow.build_pipeline(
@@ -453,12 +453,12 @@ class Explorer:
 
         Parameters
         ----------
-        used_calls : list of str
+        used_calls : list[str]
             Method and path of each call.
 
         Returns
         -------
-        list of dict
+        list[dict]
         """
         rows = []
         for path, methods in self.erp_app.openapi()["paths"].items():
@@ -630,14 +630,14 @@ class Explorer:
         Parameters
         ----------
         span : SimpleNamespace
-        spans : list of SimpleNamespace
-        checks : list of GateResult
+        spans : list[SimpleNamespace]
+        checks : list[gates.GateResult]
             The ticket checks. A request can repeat them, then the same object is used.
-        unknowns : list of str
+        unknowns : list[str]
 
         Returns
         -------
-        IntentResult
+        workflow.IntentResult
         """
         shared = {c.gate: c for c in checks}
         own = [
@@ -667,14 +667,14 @@ class Explorer:
 
         Parameters
         ----------
-        escalations : list of str
+        escalations : list[str]
             Role and staff ID, for example ``Ops_Team_Lead STF-118``.
-        tools : list of SimpleNamespace
+        tools : list[SimpleNamespace]
             The spans of the ERP writes, in the same order.
 
         Returns
         -------
-        list of list of dict
+        Band
         """
         store = self.pipeline(False).store
         columns = []
@@ -708,11 +708,11 @@ class Explorer:
 
         Parameters
         ----------
-        case : CaseFile
+        case : workflow.CaseFile
 
         Returns
         -------
-        list of dict
+        list[Step]
         """
         text, status, _ = OUTCOMES[case.outcome]
         return [
@@ -753,13 +753,13 @@ class Explorer:
         Parameters
         ----------
         ticket : Ticket
-        case : CaseFile
-        spans : list of ReadableSpan
-        pipe : Pipeline
+        case : workflow.CaseFile
+        spans : list
+        pipe : workflow.Pipeline
 
         Returns
         -------
-        list of dict
+        list[Step]
         """
         routed = next(s for s in spans if s.name == "route").attributes
         ms = {s.name: span_ms(s) for s in spans}
@@ -878,7 +878,7 @@ class Explorer:
         Parameters
         ----------
         info : dict
-        pipe : Pipeline
+        pipe : workflow.Pipeline
 
         Returns
         -------
@@ -912,13 +912,13 @@ class Explorer:
 
         Parameters
         ----------
-        case : CaseFile
-        spans : list of ReadableSpan
-        pipe : Pipeline
+        case : workflow.CaseFile
+        spans : list
+        pipe : workflow.Pipeline
 
         Returns
         -------
-        list of list of dict
+        Band
         """
         lanes = []
         intent_spans = [s for s in spans if s.name == "intent"]
@@ -961,7 +961,7 @@ class Explorer:
 
         Returns
         -------
-        list of dict
+        list[Step]
         """
         credit = card.tool == "issue_credit_memo"
         return [
@@ -1000,11 +1000,11 @@ class Explorer:
 
         Parameters
         ----------
-        result : IntentResult
+        result : workflow.IntentResult
 
         Returns
         -------
-        dict
+        Step
         """
         title, status, what = OUTCOMES[result.outcome]
         if result.nothing_found and result.outcome == workflow.ANSWER:
@@ -1044,11 +1044,11 @@ class Explorer:
 
         Parameters
         ----------
-        case : CaseFile
+        case : workflow.CaseFile
 
         Returns
         -------
-        dict
+        Step
         """
         extras = [r.intent for r in case.results if r.nothing_found]
         return step(
@@ -1066,12 +1066,12 @@ class Explorer:
 
         Parameters
         ----------
-        case : CaseFile
-        spans : list of ReadableSpan
+        case : workflow.CaseFile
+        spans : list
 
         Returns
         -------
-        list of list of dict
+        Band
         """
         columns = []
         tools = [s for s in spans if s.name == "tool"]
@@ -1105,11 +1105,11 @@ class Explorer:
         Parameters
         ----------
         card : PreviewCard
-        pipe : Pipeline
+        pipe : workflow.Pipeline
 
         Returns
         -------
-        list of dict
+        list[Step]
         """
         if card.blocked:
             return []
@@ -1179,7 +1179,7 @@ class Explorer:
 
         Returns
         -------
-        dict
+        Step
         """
         try:
             self.tools.approve(card, staff_id)
@@ -1206,7 +1206,7 @@ class Explorer:
 
         Returns
         -------
-        list of dict
+        list[Step]
         """
         reads = [c for c in self.calls if c["method"] == "GET"]
         writes = [c for c in self.calls if c["method"] == "POST"]
@@ -1237,9 +1237,9 @@ class Explorer:
 
         Parameters
         ----------
-        bands : list, optional
+        bands : list[Band] | None, optional
             Defaults to the last live run.
-        used_calls : list of str, optional
+        used_calls : list[str] | None, optional
 
         Returns
         -------

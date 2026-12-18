@@ -81,7 +81,7 @@ class Account(Record):
     ----------
     account_id : str
         For example ``ACC-009``.
-    parent_account_id : str or None
+    parent_account_id : str | None
         The network this facility belongs to, if any.
     tier : str
         Commercial tier (Platinum, Gold, Standard).
@@ -186,7 +186,7 @@ class Product(Record):
 
         Returns
         -------
-        float or None
+        float | None
             The ceiling in degrees Celsius, or None where the handbook says
             "product-specific" without a number.
         """
@@ -223,7 +223,7 @@ class Shipment(Record):
     ----------
     subrogation_open : bool
         True while a carrier insurance claim is open (SOP-03, SOP-07).
-    sensor_log_id : str or None
+    sensor_log_id : str | None
         Link to the temperature log.
     """
 
@@ -305,7 +305,7 @@ class Staff(Record):
 
         Returns
         -------
-        str or None
+        str | None
             ``IN``, ``US`` or ``EU``, or None for an unknown hub.
         """
         return config.HUB_REGION.get(self.primary_hub)
@@ -381,7 +381,7 @@ class Ticket(Record):
     ----------
     ticket_id : str
         For example ``TKT-2026-1004``. Emails get an ID from their file name.
-    account_id, shipment_id : str or None
+    account_id, shipment_id : str | None
         IDs the sender gave. They are hints and are checked against the data.
     """
 

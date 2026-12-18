@@ -30,7 +30,7 @@ def read_jsonl(path: Path) -> list[Ticket]:
 
     Returns
     -------
-    list of Ticket
+    list[Ticket]
     """
     lines = Path(path).read_text(encoding="utf-8").splitlines()
     return [Ticket.model_validate(json.loads(line)) for line in lines if line.strip()]
@@ -45,7 +45,7 @@ def read_eml(path: Path) -> tuple[Ticket, str]:
 
     Returns
     -------
-    tuple of (Ticket, str)
+    tuple[Ticket, str]
         The ticket (ID from the file name) and the sender's display name.
     """
     message = email.message_from_bytes(Path(path).read_bytes(), policy=policy.default)
@@ -71,7 +71,7 @@ def _domain(sender: str | None) -> str:
 
     Parameters
     ----------
-    sender : str or None
+    sender : str | None
 
     Returns
     -------
@@ -92,7 +92,7 @@ def load_tickets(
 
     Returns
     -------
-    tuple of (list of Ticket, dict)
+    tuple[list[Ticket], dict[str, str]]
         The tickets in inbox order, and ticket ID to sender display name.
 
     Raises

@@ -96,7 +96,7 @@ def tickets():
 
     Returns
     -------
-    tuple of (dict, dict)
+    tuple[dict[str, Ticket], dict[str, str]]
     """
     from northstar.ai.intake import load_tickets
 
@@ -129,11 +129,14 @@ def make_pipeline(store, registry, graph, toolbox, tickets, llm=None):
 
     Parameters
     ----------
-    store, registry, graph, toolbox
-        Fixtures.
-    tickets : tuple
+    store : FileStore
+        Fixture, the same for the three below.
+    registry : Registry
+    graph : rdflib.Graph
+    toolbox : ToolBox
+    tickets : tuple[dict[str, Ticket], dict[str, str]]
         The ``tickets`` fixture.
-    llm : LLM, optional
+    llm : LLM | None, optional
 
     Returns
     -------
@@ -161,7 +164,7 @@ def pipeline_with(store, registry, graph, toolbox, tickets, spans):
 
     Returns
     -------
-    callable
+    Callable[[LLM | None], Pipeline]
         ``pipeline_with(llm)`` returns a Pipeline.
     """
     return lambda llm: make_pipeline(store, registry, graph, toolbox, tickets, llm)

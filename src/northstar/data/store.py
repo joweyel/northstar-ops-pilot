@@ -82,7 +82,7 @@ def _read_csv(path: Path) -> list[dict[str, str]]:
 
     Returns
     -------
-    list of dict
+    list[dict[str, str]]
         One dictionary per row.
     """
     with path.open(newline="", encoding="utf-8") as handle:
@@ -164,7 +164,7 @@ class FileStore:
 
         Returns
         -------
-        Account or None
+        Account | None
         """
         return self._accounts.get(account_id)
 
@@ -178,7 +178,7 @@ class FileStore:
 
         Returns
         -------
-        Product or None
+        Product | None
         """
         return self._products.get(product_id)
 
@@ -192,7 +192,7 @@ class FileStore:
 
         Returns
         -------
-        Lot or None
+        Lot | None
         """
         return self._lots.get(lot_id)
 
@@ -206,7 +206,7 @@ class FileStore:
 
         Returns
         -------
-        Shipment or None
+        Shipment | None
         """
         return self._shipments.get(shipment_id)
 
@@ -220,7 +220,7 @@ class FileStore:
 
         Returns
         -------
-        Staff or None
+        Staff | None
         """
         return self._staff.get(staff_id)
 
@@ -229,7 +229,7 @@ class FileStore:
 
         Returns
         -------
-        list of Staff
+        list[Staff]
         """
         return list(self._staff.values())
 
@@ -238,7 +238,7 @@ class FileStore:
 
         Returns
         -------
-        list of Account
+        list[Account]
         """
         return list(self._accounts.values())
 
@@ -247,7 +247,7 @@ class FileStore:
 
         Returns
         -------
-        list of Lot
+        list[Lot]
         """
         return list(self._lots.values())
 
@@ -256,7 +256,7 @@ class FileStore:
 
         Returns
         -------
-        list of Product
+        list[Product]
         """
         return list(self._products.values())
 
@@ -265,7 +265,7 @@ class FileStore:
 
         Returns
         -------
-        list of Shipment
+        list[Shipment]
         """
         return list(self._shipments.values())
 
@@ -279,7 +279,7 @@ class FileStore:
 
         Returns
         -------
-        TemperatureLog or None
+        TemperatureLog | None
         """
         return self._logs.get(shipment_id)
 
@@ -293,7 +293,7 @@ class FileStore:
 
         Returns
         -------
-        dict or None
+        dict | None
         """
         return self._rules.get(jurisdiction)
 
@@ -302,7 +302,7 @@ class FileStore:
 
         Returns
         -------
-        list of Incident
+        list[Incident]
         """
         return list(self._incidents)
 
@@ -312,7 +312,7 @@ def open_store(url: str | Path = config.DATA_DIR) -> DataStore:
 
     Parameters
     ----------
-    url : str or Path, optional
+    url : str | Path, optional
         A folder path loads the exported files. ``sqlite://`` and
         ``postgresql://`` are reserved for Phase 2.
 

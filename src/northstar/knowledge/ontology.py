@@ -79,7 +79,7 @@ def build_graph(store: DataStore) -> Graph:
 
     Returns
     -------
-    rdflib.Graph
+    Graph
         Schema and instances in one graph.
     """
     g = Graph()
@@ -180,7 +180,7 @@ def _add_products_and_shipments(g: Graph, store: DataStore) -> None:
 
     Parameters
     ----------
-    g : rdflib.Graph
+    g : Graph
         Graph to extend.
     store : DataStore
         Source of the records.
@@ -206,14 +206,14 @@ def own_licence(g: Graph, account_id: str) -> tuple[str, date | None] | None:
 
     Parameters
     ----------
-    g : rdflib.Graph
+    g : Graph
         Knowledge graph.
     account_id : str
         For example ``ACC-009``.
 
     Returns
     -------
-    tuple of (str, date or None) or None
+    tuple[str, date | None] | None
         None when the account holds no licence. Never the parent's licence.
     """
     rows = list(
@@ -235,7 +235,7 @@ def _effective(g: Graph, account_id: str, prop: URIRef) -> str | None:
 
     Parameters
     ----------
-    g : rdflib.Graph
+    g : Graph
         Knowledge graph.
     account_id : str
         Account to look up.
@@ -244,7 +244,7 @@ def _effective(g: Graph, account_id: str, prop: URIRef) -> str | None:
 
     Returns
     -------
-    str or None
+    str | None
         The last path segment of the value, for example ``Platinum``.
     """
     value = g.value(node("account", account_id), prop)
@@ -256,14 +256,14 @@ def effective_tier(g: Graph, account_id: str) -> str | None:
 
     Parameters
     ----------
-    g : rdflib.Graph
+    g : Graph
         Knowledge graph.
     account_id : str
         Account to look up.
 
     Returns
     -------
-    str or None
+    str | None
         For example ``Platinum``.
     """
     return _effective(g, account_id, NS.effectiveTier)
@@ -274,14 +274,14 @@ def effective_agreement(g: Graph, account_id: str) -> str | None:
 
     Parameters
     ----------
-    g : rdflib.Graph
+    g : Graph
         Knowledge graph.
     account_id : str
         Account to look up.
 
     Returns
     -------
-    str or None
+    str | None
         For example ``MSA-STJUDE-2024``.
     """
     return _effective(g, account_id, NS.effectiveAgreement)
@@ -292,7 +292,7 @@ def active_approver(g: Graph, role: str, region: str) -> list[str]:
 
     Parameters
     ----------
-    g : rdflib.Graph
+    g : Graph
         Knowledge graph.
     role : str
         Role name, for example ``Ops_Team_Lead``.
@@ -301,7 +301,7 @@ def active_approver(g: Graph, role: str, region: str) -> list[str]:
 
     Returns
     -------
-    list of str
+    list[str]
         Staff IDs, sorted. A holder who is not ACTIVE is replaced by the
         person in ``coveredBy`` when that person is ACTIVE.
 

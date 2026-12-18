@@ -29,7 +29,7 @@ class ShaclReport:
     ----------
     conforms : bool
         True when no shape is violated.
-    messages : list of str
+    messages : list[str]
         One message per violation, each starting with the gate ID.
     """
 
@@ -42,7 +42,7 @@ def _is_controlled(g: Graph, product: URIRef) -> bool:
 
     Parameters
     ----------
-    g : rdflib.Graph
+    g : Graph
         Knowledge graph with the schema.
     product : URIRef
         Product node.
@@ -60,7 +60,7 @@ def _run(g: Graph, action: URIRef) -> ShaclReport:
 
     Parameters
     ----------
-    g : rdflib.Graph
+    g : Graph
         Copy of the knowledge graph with the action added.
     action : URIRef
         Node of the proposed action.
@@ -90,7 +90,7 @@ def check_dispatch(
 
     Parameters
     ----------
-    graph : rdflib.Graph
+    graph : Graph
         Knowledge graph from ``ontology.build_graph``. It is not changed.
     account_id : str
         Receiving account.
@@ -131,7 +131,7 @@ def check_credit(graph: Graph, shipment_id: str) -> ShaclReport:
 
     Parameters
     ----------
-    graph : rdflib.Graph
+    graph : Graph
         Knowledge graph. It is not changed.
     shipment_id : str
         Shipment the credit is for.

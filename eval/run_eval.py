@@ -41,7 +41,7 @@ def failed_gates(case: CaseFile) -> set[str]:
 
     Returns
     -------
-    set of str
+    set[str]
     """
     names = {g.gate for g in case.checks if not g.passed}
     names |= {g.gate for r in case.results for g in r.gates if not g.passed}
@@ -54,7 +54,7 @@ def staff_active(pipeline: Pipeline, staff_id: str | None) -> bool:
     Parameters
     ----------
     pipeline : Pipeline
-    staff_id : str or None
+    staff_id : str | None
 
     Returns
     -------
@@ -137,7 +137,7 @@ def metrics(rows: list[dict]) -> dict:
 
     Parameters
     ----------
-    rows : list of dict
+    rows : list[dict]
 
     Returns
     -------
@@ -192,7 +192,7 @@ def markdown(rows: list[dict], m: dict, model: str) -> str:
 
     Parameters
     ----------
-    rows : list of dict
+    rows : list[dict]
     m : dict
     model : str
 
@@ -233,7 +233,7 @@ def main(argv: list[str] | None = None) -> int:
 
     Parameters
     ----------
-    argv : list of str, optional
+    argv : list[str] | None, optional
 
     Returns
     -------

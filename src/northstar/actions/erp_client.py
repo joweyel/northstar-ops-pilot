@@ -23,9 +23,9 @@ class ERPClient:
 
     Parameters
     ----------
-    base_url : str, optional
+    base_url : str | None, optional
         ERP URL. Defaults to ``NORTHSTAR_ERP_URL`` or ``http://127.0.0.1:8001``.
-    http : httpx.Client, optional
+    http : httpx.Client | None, optional
         Ready client, for example FastAPI's ``TestClient`` in tests.
     """
 
@@ -45,12 +45,12 @@ class ERPClient:
             ``GET`` or ``POST``.
         path : str
             Endpoint path.
-        **kwargs
+        **kwargs : Any
             Passed to ``httpx.Client.request`` (``json``, ``params``).
 
         Returns
         -------
-        dict or list
+        dict | list
 
         Raises
         ------
@@ -101,11 +101,11 @@ class ERPClient:
         Parameters
         ----------
         lot_id_or_product_id : str
-        hub : str, optional
+        hub : str | None, optional
 
         Returns
         -------
-        list of dict
+        list[dict]
         """
         params = {"lot_id_or_product_id": lot_id_or_product_id}
         if hub:
@@ -117,7 +117,7 @@ class ERPClient:
 
         Parameters
         ----------
-        **body
+        **body : Any
             Fields of ``CreditMemoIn``.
 
         Returns
@@ -132,7 +132,7 @@ class ERPClient:
 
         Parameters
         ----------
-        **body
+        **body : Any
             Fields of ``ReshipmentIn``.
 
         Returns
@@ -146,7 +146,7 @@ class ERPClient:
 
         Parameters
         ----------
-        **body
+        **body : Any
             Fields of ``RerouteIn``.
 
         Returns
@@ -160,7 +160,7 @@ class ERPClient:
 
         Parameters
         ----------
-        **body
+        **body : Any
             Fields of ``EscalationIn``.
 
         Returns
@@ -178,7 +178,7 @@ class ERPClient:
 
         Returns
         -------
-        list of dict
+        list[dict]
         """
         return self._call("GET", "/credit-memos", params={"shipment_id": shipment_id})
 
@@ -191,7 +191,7 @@ class ERPClient:
 
         Returns
         -------
-        list of dict
+        list[dict]
         """
         return self._call(
             "GET", "/reshipments", params={"original_shipment_id": shipment_id}

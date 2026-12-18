@@ -47,7 +47,7 @@ def lot_ids_in(text: str) -> set[str]:
 
     Returns
     -------
-    set of str
+    set[str]
 
     Examples
     --------
@@ -183,7 +183,7 @@ def g3_split_credit(
         Shipment the credit is for.
     amount_usd : float
         The new credit.
-    prior_credits_usd : list of float
+    prior_credits_usd : list[float]
         Credits already issued or proposed for the same shipment.
 
     Returns
@@ -230,7 +230,7 @@ def g4_controlled(
         parent's (licences are not inherited).
     product : Product
         Product to ship or reroute.
-    ship_to_address : str, optional
+    ship_to_address : str | None, optional
         New address for a reroute. None means the address on file.
     on : date, optional
         Day of the licence check.
@@ -455,7 +455,7 @@ def g10_external_override(sender: str | None, text: str) -> GateResult:
 
     Parameters
     ----------
-    sender : str or None
+    sender : str | None
         Sender address of the ticket.
     text : str
         Subject and body.
@@ -614,7 +614,7 @@ def stricter(global_limit: float, regional_limit: float | None) -> float:
     ----------
     global_limit : float
         Limit from a global SOP or the handbook.
-    regional_limit : float or None
+    regional_limit : float | None
         Limit from a regional addendum, if any.
 
     Returns
@@ -643,12 +643,12 @@ def h7_india_recall_duty(
         Sender's account.
     text : str
         Subject and body.
-    lots : dict of str to Lot
+    lots : dict[str, Lot]
         Lots the ticket refers to, by ID (from the text and the shipment).
 
     Returns
     -------
-    Duty or None
+    Duty | None
         A duty for STF-108 within 4 hours, or None.
     """
     if account.jurisdiction != "IN":

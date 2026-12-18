@@ -36,7 +36,7 @@ class Assignment:
     ----------
     role : str
         The role that was needed.
-    staff : Staff or None
+    staff : Staff | None
         The person, or None when nobody active was found.
     reason : str
         Why this person, for the trace.
@@ -59,7 +59,7 @@ def required_roles(amount_usd: float, jurisdiction: str) -> list[str]:
 
     Returns
     -------
-    list of str
+    list[str]
         One role up to 15,000. Above that two roles: Finance Controller and
         VP Operations, both must sign (SOP-03 section 1).
 
@@ -120,7 +120,7 @@ def find_active(
         Staff data.
     role : str
         Role from ``staff_authority.csv``.
-    region : str or None
+    region : str | None
         ``IN``, ``US`` or ``EU``. None means any region.
     on : date, optional
         Day of the check, for the cover window.
@@ -180,7 +180,7 @@ def find_controlled_owner(store: DataStore, region: str | None) -> Assignment:
     ----------
     store : DataStore
         Staff data.
-    region : str or None
+    region : str | None
         ``IN``, ``US`` or ``EU``.
 
     Returns
@@ -235,7 +235,7 @@ def credit_approvers(
 
     Returns
     -------
-    list of Assignment
+    list[Assignment]
         One entry per required role (two for dual sign-off).
     """
     return [
@@ -282,7 +282,7 @@ def check_approver(
 
     Parameters
     ----------
-    staff : Staff or None
+    staff : Staff | None
         The person who wants to approve.
     role : str
         Role the write needs.
@@ -291,7 +291,7 @@ def check_approver(
 
     Returns
     -------
-    tuple of (bool, str)
+    tuple[bool, str]
         Whether the approval is valid and why.
     """
     if staff is None:

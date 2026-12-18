@@ -81,7 +81,7 @@ class ERPDb:
 
     Parameters
     ----------
-    path : Path or str
+    path : Path | str
         SQLite file. ``":memory:"`` gives a throwaway database for tests.
 
     Examples
@@ -107,7 +107,7 @@ class ERPDb:
         ----------
         table : str
             One of the five write tables.
-        **values
+        **values : object
             Column values. Lists are stored as JSON, booleans as integers.
 
         Returns
@@ -172,7 +172,7 @@ class ERPDb:
 
         Returns
         -------
-        list of dict
+        list[dict]
         """
         if table not in _KEY:
             raise ValueError(f"unknown table: {table}")

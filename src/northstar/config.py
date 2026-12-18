@@ -86,12 +86,12 @@ def env(name: str, default: str | None = None) -> str | None:
     ----------
     name : str
         Name of the variable.
-    default : str or None, optional
+    default : str | None, optional
         Value returned when the variable is missing, empty or a placeholder.
 
     Returns
     -------
-    str or None
+    str | None
         The stripped value, or ``default``.
 
     Examples
@@ -133,12 +133,12 @@ def model_for(kind: str, provider: str | None = None) -> str | None:
     ----------
     kind : str
         ``router`` or ``strong``.
-    provider : str, optional
+    provider : str | None, optional
         ``anthropic`` or ``openai``. Defaults to ``LLM_PROVIDER``.
 
     Returns
     -------
-    str or None
+    str | None
         None when neither an override nor a default exists.
 
     Raises

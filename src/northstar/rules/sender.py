@@ -51,7 +51,7 @@ def _words(name: str) -> set[str]:
 
     Returns
     -------
-    set of str
+    set[str]
     """
     ascii_name = (
         unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
@@ -68,11 +68,11 @@ def sender_trusted(
 
     Parameters
     ----------
-    sender : str or None
+    sender : str | None
         Sender address.
-    account : Account or None
+    account : Account | None
         Account the ticket names.
-    parent : Account, optional
+    parent : Account | None, optional
         Parent network of the account.
 
     Returns

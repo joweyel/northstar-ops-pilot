@@ -48,11 +48,11 @@ def _iso(ns: int | None) -> str | None:
 
     Parameters
     ----------
-    ns : int or None
+    ns : int | None
 
     Returns
     -------
-    str or None
+    str | None
     """
     if ns is None:
         return None
@@ -115,7 +115,7 @@ class JsonTraceExporter(SpanExporter):
 
         Parameters
         ----------
-        spans : sequence of ReadableSpan
+        spans : Sequence[ReadableSpan]
 
         Returns
         -------
@@ -135,7 +135,7 @@ class JsonTraceExporter(SpanExporter):
         Parameters
         ----------
         root : ReadableSpan
-        spans : list of ReadableSpan
+        spans : list[ReadableSpan]
         """
         ticket_id = (root.attributes or {}).get(
             "ticket.id", format(root.context.trace_id, "032x")
@@ -159,7 +159,7 @@ def _langsmith_exporter() -> SpanExporter | None:
 
     Returns
     -------
-    SpanExporter or None
+    SpanExporter | None
         None when ``LANGSMITH_TRACING`` is off or no key is set.
     """
     key = config.env("LANGSMITH_API_KEY")
@@ -180,9 +180,9 @@ def setup_tracing(
 
     Parameters
     ----------
-    extra : sequence of SpanExporter
+    extra : Sequence[SpanExporter]
         Further exporters, for example an ``InMemorySpanExporter`` in tests.
-    json_folder : Path or None
+    json_folder : Path | None
         Folder for the JSON traces. None switches the JSON file off.
 
     Returns
@@ -208,7 +208,7 @@ def tracer() -> trace.Tracer:
 
     Returns
     -------
-    opentelemetry.trace.Tracer
+    trace.Tracer
     """
     if _provider is None:
         setup_tracing()
@@ -230,7 +230,7 @@ def _attr(value: object) -> AttrValue:
 
     Returns
     -------
-    str, bool, int, float or list
+    AttrValue
         Lists of plain values stay lists, everything else becomes JSON text.
     """
     if isinstance(value, (str, bool, int, float)):
@@ -247,8 +247,8 @@ def set_attrs(span: trace.Span, attrs: dict[str, Any]) -> None:
 
     Parameters
     ----------
-    span : opentelemetry.trace.Span
-    attrs : dict
+    span : trace.Span
+    attrs : dict[str, Any]
         Attribute name to value, for example ``{"gate.passed": False}``.
     """
     for key, value in attrs.items():
@@ -264,12 +264,12 @@ def span(name: str, attrs: dict[str, Any] | None = None) -> Iterator[trace.Span]
     ----------
     name : str
         Span name, for example ``gate`` or ``route``.
-    attrs : dict, optional
+    attrs : dict[str, Any] | None, optional
         Attributes, see ``set_attrs``.
 
     Yields
     ------
-    opentelemetry.trace.Span
+    trace.Span
     """
     with tracer().start_as_current_span(name) as current:
         set_attrs(current, attrs or {})

@@ -69,13 +69,13 @@ class Document:
     ----------
     doc_id : str
         For example ``SOP-03`` or ``MEMO-2026-11``.
-    version : str or None
+    version : str | None
         For example ``4.0``. Memos have no version.
     status : str
         ``CURRENT``, ``SUPERSEDED`` or ``ARCHIVED``.
-    effective_date : date or None
+    effective_date : date | None
         From "Effective Date", "Date" or "Last Updated".
-    owner : str or None
+    owner : str | None
         From "Owner" or "From".
     title : str
         The first heading.
@@ -83,9 +83,9 @@ class Document:
         Source file.
     text : str
         Full text, used for keyword search and citations.
-    topics : frozenset of str
+    topics : frozenset[str]
         Topic tags from ``TOPICS``.
-    jurisdictions : frozenset of str or None
+    jurisdictions : frozenset[str] | None
         None means global.
     """
 
@@ -214,7 +214,7 @@ def _words(text: str) -> list[str]:
 
     Returns
     -------
-    list of str
+    list[str]
     """
     return [w for w in _WORD.findall(text.lower()) if len(w) >= 3]
 
@@ -247,7 +247,7 @@ class Registry:
 
         Returns
         -------
-        list of Document
+        list[Document]
             CURRENT documents inside their validity window.
         """
         return [d for d in self.documents if d.valid_on(on)]
@@ -264,7 +264,7 @@ class Registry:
 
         Returns
         -------
-        Document or None
+        Document | None
             None when no version of the document is citable on that day.
         """
         return next((d for d in self.retrievable(on) if d.doc_id == doc_id), None)
@@ -283,9 +283,9 @@ class Registry:
         ----------
         query : str
             Free text, for example the resolved intent and terms.
-        topic : str, optional
+        topic : str | None, optional
             Keep only documents tagged with this topic.
-        jurisdiction : str, optional
+        jurisdiction : str | None, optional
             Keep global documents and those for this jurisdiction.
         on : date, optional
             Defaults to the scenario date.
@@ -294,7 +294,7 @@ class Registry:
 
         Returns
         -------
-        list of Document
+        list[Document]
             Best matches first. Documents without any keyword hit are dropped
             unless the query is empty.
         """

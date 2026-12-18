@@ -146,9 +146,9 @@ def create_app(
 
     Parameters
     ----------
-    store : DataStore, optional
+    store : DataStore | None, optional
         Source of the reads. Defaults to the exported client data.
-    db_path : Path or str, optional
+    db_path : Path | str, optional
         SQLite file for the writes. ``":memory:"`` for tests.
 
     Returns
@@ -169,7 +169,7 @@ def create_app(
 
         Parameters
         ----------
-        record : object or None
+        record : ERPRecord | None
             Looked-up record.
         kind : str
             Record kind for the message.
@@ -178,7 +178,7 @@ def create_app(
 
         Returns
         -------
-        object
+        ERPRecord
             The record.
 
         Raises

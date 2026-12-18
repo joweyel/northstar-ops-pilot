@@ -72,9 +72,13 @@ class Records:
 
     Attributes
     ----------
-    account, shipment, lot, product : record or None
-        Loaded from the store by the IDs in the ticket.
-    stability : StabilityVerdict or None
+    account : Account | None
+        Loaded from the store by the IDs in the ticket, the same for the
+        records below.
+    shipment : Shipment | None
+    lot : Lot | None
+    product : Product | None
+    stability : StabilityVerdict | None
         Verdict for the shipment's sensor log, if any.
     text : str
         Ticket text, used only for the customs cue.
@@ -98,11 +102,11 @@ class Resolution:
         Glossary term, for example ``hold``.
     meaning : str
         Company meaning, for example ``QA_QUARANTINE_HOLD``.
-    owner_role : str or None
+    owner_role : str | None
         Role that handles this meaning.
     reason : str
         Which record decided it.
-    model_guess : str or None
+    model_guess : str | None
         The model's meaning, if one was given.
     conflict : bool
         True when the model guess and the data disagree.
@@ -129,7 +133,7 @@ def find_terms(text: str) -> list[str]:
 
     Returns
     -------
-    list of str
+    list[str]
         Terms in glossary order, each at most once.
 
     Examples
@@ -157,7 +161,7 @@ def _meaning(term: str, rec: Records) -> tuple[str, str]:
 
     Returns
     -------
-    tuple of (str, str)
+    tuple[str, str]
         The meaning and the reason.
     """
     if term == "hold":
@@ -225,7 +229,7 @@ def resolve(term: str, rec: Records, model_guess: str | None = None) -> Resoluti
         Glossary term from ``SYNONYMS``.
     rec : Records
         The records the ticket points to.
-    model_guess : str, optional
+    model_guess : str | None, optional
         The meaning the model proposed.
 
     Returns
