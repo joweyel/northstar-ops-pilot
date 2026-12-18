@@ -281,7 +281,7 @@ reply never says "safe to use"</div></div>
     <tr><td class="k">Model</td><td>One small model, Claude Haiku 5.5, behind a swappable interface. A keyword router takes over if the call fails or returns nothing usable</td><td>Routing is a fixed format that code checks, so a cheap model is enough</td></tr>
     <tr><td class="k">Workflow, not agent</td><td>Code runs the steps. The model never picks a tool</td><td>The rules only hold if they cannot be skipped</td></tr>
     <tr><td class="k">Knowledge</td><td>Glossary, a registry of CURRENT documents, keyword search, the regulatory rules table</td><td>Old documents cannot be found. Retrieval explains a decision, it never makes one</td></tr>
-    <tr><td class="k">Autonomy</td><td>Toward safety on its own, reads on their own, every write an approval card. Releasing a quarantined lot: never</td><td>Zero tolerance, and the ERP checks nothing</td></tr>
+    <tr><td class="k">Autonomy</td><td>Moves toward safety on its own (escalate, decline). Reads data on its own. Every write is an approval card. Releasing a quarantined lot: never</td><td>Zero tolerance, and the ERP checks nothing</td></tr>
     <tr><td class="k">Door into the ERP</td><td>A mock ERP with the same 8 endpoints, each wrapped in a checked tool. 7 of 8 are open to the pilot, releasing a lot is not</td><td>The wrapper is where the rules live. Phase 2 swaps the mock for the real ERP</td></tr>
     <tr><td class="k">Proof</td><td>An answer key for all 35 tickets, an automated eval, a trace per ticket, a test per hard rule</td><td>Meera's own condition for Phase 2</td></tr>
   </table>
