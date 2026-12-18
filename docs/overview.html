@@ -26,7 +26,7 @@ code { font: 0.92em var(--mono); background: #eef2f3; border-radius: 5px; paddin
 /* Top bar with numbered steps, as in the course slides */
 header.bar { position: sticky; top: 0; z-index: 5; background: rgba(247, 249, 249, 0.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
 .bar .in { max-width: 1340px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.bar .name { font-weight: 700; }
+.bar .name { font-weight: 700; color: var(--ink); text-decoration: none; }
 .bar nav { display: flex; gap: 6px; flex-wrap: wrap; }
 .bar nav a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--soft); font-size: 14px; padding: 3px 10px 3px 4px; border-radius: 20px; }
 .bar nav a b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 12px; color: var(--soft); background: #fff; }
@@ -147,7 +147,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 24px; color: var(--soft); f
 <body>
 
 <header class="bar"><div class="in">
-  <span class="name">Northstar Ops Pilot</span>
+  <a class="name" href="https://joweyel.github.io/northstar-ops-pilot/overview.html">Northstar Ops Pilot</a>
   <nav id="nav">
     <a href="#problem"><b>1</b>Problem</a>
     <a href="#data"><b>2</b>Data</a>
