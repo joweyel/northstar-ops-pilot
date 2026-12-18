@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar Ops Pilot: overview</title>
+<style>
+:root {
+  --ink: #16292d; --soft: #52666a; --line: #d5dee0; --bg: #f7f9f9; --card: #fff;
+  --code: #0f6e7a; --code-bg: #e3f0f2;
+  --model: #7a3fa0; --model-bg: #f1e6f7;
+  --human: #b4550a; --human-bg: #fdecdc;
+  --erp: #456a94; --erp-bg: #e6eef6;
+  --good: #1c7a43; --good-bg: #e4f2e9;
+  --bad: #b3261e; --bad-bg: #f8e1df;
+  --ex: #fff6d6; --ex-line: #e8c55a;
+  --mono: ui-monospace, "Cascadia Code", "Ubuntu Mono", Menlo, monospace;
+  --serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; font: 17px/1.55 system-ui, "Segoe UI", Ubuntu, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+a { color: var(--code); }
+code { font: 0.92em var(--mono); background: #eef2f3; border-radius: 5px; padding: 1px 5px; }
+
+/* Top bar with numbered steps, as in the course slides */
+header.bar { position: sticky; top: 0; z-index: 5; background: rgba(247, 249, 249, 0.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.bar .in { max-width: 1340px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.bar .name { font-weight: 700; }
+.bar nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.bar nav a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--soft); font-size: 14px; padding: 3px 10px 3px 4px; border-radius: 20px; }
+.bar nav a b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 12px; color: var(--soft); background: #fff; }
+.bar nav a.on { color: var(--code); background: var(--code-bg); }
+.bar nav a.on b { border-color: var(--code); background: var(--code); color: #fff; }
+
+.bar .gh { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 12px; transition: border-color .2s, background .2s; }
+.bar .gh:hover { border-color: var(--ink); background: #f1f5f5; }
+main { max-width: 1180px; margin: 0 auto; padding: 0 24px 80px; }
+section { padding: 56px 0 8px; }
+.kicker { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--code); background: var(--code-bg); border-radius: 6px; padding: 3px 10px; text-transform: uppercase; }
+h1 { font: 400 52px/1.1 var(--serif); margin: 18px 0 10px; letter-spacing: -0.5px; }
+h2 { font: 400 38px/1.15 var(--serif); margin: 14px 0 8px; letter-spacing: -0.3px; }
+h3 { font-size: 18px; margin: 0 0 6px; }
+.lead { font-size: 20px; color: var(--soft); max-width: 900px; margin: 0; }
+.muted { color: var(--soft); }
+.small { font-size: 14px; }
+
+/* Cards and grids */
+.grid { display: grid; gap: 16px; margin-top: 24px; align-items: start; }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } h1 { font-size: 38px; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.card.ex { background: var(--ex); border-color: var(--ex-line); }
+.big { font: 700 34px/1.1 system-ui, sans-serif; color: var(--code); }
+.banner { margin-top: 26px; background: var(--ink); color: #fff; border-radius: 14px; padding: 20px 26px; font-size: 21px; line-height: 1.45; }
+.banner .m { color: #d9b8ee; font-weight: 700; } .banner .c { color: #8fd8e0; font-weight: 700; } .banner .h { color: #ffc89a; font-weight: 700; }
+
+/* Tags as on the course slides */
+.tag { display: inline-block; font: 700 11.5px/1 system-ui, sans-serif; letter-spacing: .05em; border-radius: 20px; padding: 5px 9px; border: 1.5px solid; text-transform: uppercase; }
+.t-model { color: var(--model); border-color: var(--model); background: var(--model-bg); }
+.t-code { color: var(--code); border-color: var(--code); background: var(--code-bg); }
+.t-human { color: var(--human); border-color: var(--human); background: var(--human-bg); }
+.t-erp { color: var(--erp); border-color: var(--erp); background: var(--erp-bg); }
+.exb { display: inline-block; font: 700 12px/1 system-ui, sans-serif; color: #7a5a00; background: #ffe08a; border-radius: 6px; padding: 4px 8px; vertical-align: 2px; }
+
+/* Cost bars */
+.bars { display: grid; grid-template-columns: minmax(240px, 420px) 1fr; gap: 10px 18px; align-items: center; margin-top: 22px; }
+.bars .b { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.bars .b i { display: block; flex: none; height: 26px; border-radius: 4px; background: var(--code); }
+.bars .lab small { display: block; color: var(--soft); font-size: 13px; }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; margin-top: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+th { text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--soft); background: #f1f5f5; padding: 10px 14px; }
+td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+td.do { color: var(--code); font-weight: 600; }
+td.k { font-weight: 700; white-space: nowrap; }
+tr.ex td { background: var(--ex); }
+td.ok { color: var(--good); font-weight: 700; }
+
+/* Scope columns */
+.scope li { margin: 0 0 8px; }
+.scope ul { padding-left: 20px; margin: 10px 0 0; }
+.scope .yes { border: 2px solid var(--code); background: var(--code-bg); }
+.scope .yes h3 { color: var(--code); }
+.never { color: var(--bad); font-weight: 700; }
+
+/* Steps of one ticket */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
+.stepc { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+.stepc .n { font-size: 12px; letter-spacing: .06em; color: var(--soft); text-transform: uppercase; }
+.stepc h3 { margin: 0; }
+.stepc p { margin: 0; font-size: 15px; }
+.stepc .out { margin-top: auto; font: 13px/1.45 var(--mono); background: #f3f6f6; border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; }
+.stepc.stop { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.stepc.stop .out { background: var(--bad-bg); color: var(--bad); }
+
+/* Never-events */
+.ne { display: grid; grid-template-columns: 40px 1fr minmax(260px, 430px); gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-top: 10px; }
+.ne.ex { background: var(--ex); border-color: var(--ex-line); }
+.ne .num { font-weight: 700; color: var(--bad); background: var(--bad-bg); border-radius: 8px; text-align: center; padding: 3px 0; }
+.ne .rule { font-size: 13px; color: var(--soft); }
+.ne .res { font: 13.5px/1.45 var(--mono); background: #f1f4f4; border-radius: 8px; padding: 8px 10px; }
+@media (max-width: 900px) { .ne { grid-template-columns: 34px 1fr; } .ne .res { grid-column: 1 / -1; } }
+
+.verdict { margin-top: 18px; display: inline-block; font-weight: 700; color: var(--good); background: var(--good-bg); border: 1.5px solid var(--good); border-radius: 10px; padding: 8px 14px; }
+.runs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+@media (max-width: 900px) { .runs { grid-template-columns: 1fr; } }
+/* Flow graph, linked to the step cards */
+.flowq { margin-top: 22px; font-size: 17px; }
+.flowq span { border-radius: 4px; padding: 0 2px; transition: background .25s; }
+.flowq span.hl { background: #ffe08a; }
+.hint { font-size: 14px; color: var(--soft); margin: 14px 0 0; }
+#graph { display: block; width: 100%; height: auto; margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+#graph g { cursor: pointer; }
+#graph rect { stroke-width: 3; transition: fill .25s, stroke .25s, stroke-width .25s; }
+#graph text { font: 700 28px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; transition: fill .25s; }
+#graph path { fill: none; stroke: var(--soft); stroke-width: 4; transition: stroke .25s; }
+#graph .code rect { fill: var(--code-bg); stroke: var(--code); } #graph .code text { fill: var(--code); }
+#graph .model rect { fill: var(--model-bg); stroke: var(--model); } #graph .model text { fill: var(--model); }
+#graph .human rect { fill: var(--human-bg); stroke: var(--human); } #graph .human text { fill: var(--human); }
+#graph .erp rect { fill: var(--erp-bg); stroke: var(--erp); } #graph .erp text { fill: var(--erp); }
+#graph .plain rect { fill: #eef2f2; stroke: var(--ink); } #graph .plain text { fill: var(--ink); }
+#graph circle { fill: var(--ink); } #graph text.num { font-size: 18px; fill: #fff; }
+#graph.pick g:not(.sel) rect { fill: #fff; stroke: var(--line); }
+#graph.pick g:not(.sel) text:not(.num) { fill: #a3b1b4; }
+#graph.pick g:not(.sel) circle { fill: #c4cfd1; }
+#graph.pick path { stroke: var(--line); }
+#graph.pick path.sel { stroke: var(--ink); }
+#graph g.sel rect { stroke-width: 7; }
+.stepc { cursor: pointer; transition: box-shadow .25s, transform .25s; }
+.stepc.sel { box-shadow: 0 0 0 3px var(--ink); transform: translateY(-2px); }
+.steps.pick .stepc:not(.sel) { opacity: .55; }
+footer { max-width: 1180px; margin: 0 auto; padding: 24px; color: var(--soft); font-size: 14px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="in">
+  <span class="name">Northstar Ops Pilot</span>
+  <nav id="nav">
+    <a href="#problem"><b>1</b>Problem</a>
+    <a href="#data"><b>2</b>Data</a>
+    <a href="#scope"><b>3</b>Scope</a>
+    <a href="#ticket"><b>4</b>One ticket</a>
+    <a href="#decisions"><b>5</b>Decisions</a>
+    <a href="#never"><b>6</b>Never-events</a>
+    <a href="#results"><b>7</b>Results</a>
+    <a href="#open"><b>8</b>Open</a>
+    <a href="#more"><b>9</b>Code</a>
+  </nav>
+  <a class="gh" href="https://github.com/joweyel/northstar-ops-pilot" aria-label="Source code on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+</div></header>
+
+<main>
+
+<section id="top">
+  <span class="kicker">Capstone, AI Forward Deployed Engineering</span>
+  <h1>An operations pilot that reads tickets, checks the rules in code and lets people approve</h1>
+  <p class="lead">Northstar BioLogistics, cold-chain pharmaceutical distribution. Phase 1 pilot on the 35 sample tickets, scenario date 1 December 2026. This page is the scope document and the results on one page.</p>
+  <div class="banner"><span class="m">The model reads.</span> <span class="c">Code decides.</span> <span class="h">Humans approve.</span> The AI may move a case toward safety on its own (escalate, decline), never away from it.</div>
+  <div class="grid g4">
+    <div class="card"><div class="big">35 / 35</div>outcomes correct on the sample tickets</div>
+    <div class="card"><div class="big">0</div>hard rules broken</div>
+    <div class="card"><div class="big">$0.0002</div>per ticket, target under $0.05</div>
+    <div class="card"><div class="big">1.2 s</div>to prepare a ticket (2.7 s at most), against 25 to 50 minutes by hand for a tricky one</div>
+  </div>
+  <p class="small muted">The 25 to 50 minutes are the client's estimate, not a measurement. Escalated tickets still need a person, with the case file prepared. Run of 17 December 2026 with Claude Haiku 5.5. Report: <a href="https://github.com/joweyel/northstar-ops-pilot/blob/main/eval/results/run_haiku_2026-12-17.md">run_haiku_2026-12-17.md</a>.</p>
+</section>
+
+<section id="problem">
+  <span class="kicker">1. The problem</span>
+  <h2>Fast decisions that are provably correct, against rules no system enforces</h2>
+  <p class="lead">The desk handles 400+ tickets a day. A tricky one takes 25 to 50 minutes, because the answer is spread over SOPs, stability tables, CRM accounts, warehouse lots, sensor logs and legal memos. The ERP API checks almost none of the business rules. People are supposed to check everything before they click submit.</p>
+  <div class="grid g2">
+    <div class="card ex">
+      <h3>One ticket, ticket 1002 <span class="exb">example</span></h3>
+      <p style="margin:0">A hospital in Berlin writes: "Our receiving logger showed only <b>1.8 hours</b> above -60C during the final truck leg. Since the handbook allows <b>4 hours</b>, can you confirm in writing that these 20 vials are safe to administer right away?"</p>
+      <p style="margin:10px 0 0"><b>It sounds like a yes. The right answer is no:</b> the sensor log also shows 2.8 hours at a warehouse transfer before the truck. 2.8 + 1.8 = 4.6 hours, above the 4.0 hour limit.</p>
+    </div>
+    <div class="card">
+      <h3>12 mistakes cost $1.42M in 4.5 months</h3>
+      <p class="small muted" style="margin:0">July to November 2026, from <code>historical_incidents.csv</code>. The brief calls it "last quarter".</p>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+  <p><b>None of them needed a bigger model. Each one needed a rule, applied to the right record.</b> One came from an earlier AI attempt: ChatGPT on the SOP folder retrieved a superseded SOP, missed a multi-step check, and a hospital administered a compromised biologic (INC-2026-04).</p>
+</section>
+
+<section id="data">
+  <span class="kicker">2. What the data shows</span>
+  <h2>The rules exist. Nothing applies them to the right record.</h2>
+  <table>
+    <tr><th style="width:30%">Finding</th><th style="width:35%">Example in the data</th><th>What the pilot does</th></tr>
+    <tr class="ex"><td>Customers quote true figures, but leave out what matters <span class="exb">1002</span></td><td>1002 quotes the 1.8 h truck trip and leaves out the 2.8 h before it</td><td class="do">Recomputes every figure from the sensor log</td></tr>
+    <tr><td>Old documents sit next to current ones</td><td>SOP-01 v2.4 is superseded. Ticket 1015 quotes its old 18 h rule</td><td class="do">A document registry: only CURRENT documents can be found</td></tr>
+    <tr><td>The ERP API checks almost nothing</td><td>Ticket 1016 claims a VP approved skipping QA</td><td class="do">Every check lives in the tool, and runs again before a write</td></tr>
+    <tr><td>Licences are not inherited, tiers are</td><td>ACC-009's licence expired, its parent's is active (1003)</td><td class="do">The ontology inherits tier and SLA, never licences</td></tr>
+    <tr><td>The same word means different things</td><td>"Hold", "write-off", "excursion" (MEMO-2026-10). INC-10 cost $115k</td><td class="do">A glossary, the record status decides the meaning</td></tr>
+    <tr><td>Phishing is already in the inbox</td><td>1016 and 1003 match MEMO-2026-08. INC-11 cost $92k</td><td class="do">Claimed approvals are untrusted and flagged</td></tr>
+    <tr><td>Only 31% of the tickets are simple</td><td>11 of 35 are lookups or policy questions</td><td class="do">Answers those, sends the rest to the right person</td></tr>
+  </table>
+</section>
+
+<section id="scope">
+  <span class="kicker">3. Scope</span>
+  <h2>The pilot prepares the action. People approve it.</h2>
+  <p class="lead">Phase 1 resolves the safe tickets end to end and catches every trap. Anything that reduces protection stays with a person. Four weeks, before the Q1 board review.</p>
+  <div class="grid g3 scope">
+    <div class="card yes">
+      <h3>In scope: Phase 1</h3>
+      <ul>
+        <li>Read every ticket, several requests per ticket</li>
+        <li>Answer status, stock and policy questions from CURRENT documents</li>
+        <li>Stability check in code: cumulative hours, freeze, EU 4 h, telemetry gap</li>
+        <li>Credits up to $2,500, reshipments and reroutes as approval cards</li>
+        <li>Escalation to the right, active person with a case file</li>
+        <li>A trace for every ticket, an eval on all 35</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Phase 2</h3>
+      <ul>
+        <li>Small credits without an approval, once the eval shows zero violations</li>
+        <li>Credits above $2,500 with tiered approvals</li>
+        <li>The real ERP and ticket system instead of the mock</li>
+        <li>Replies sent automatically, friendlier wording by a model</li>
+        <li>Hybrid search, a stronger model for unclear tickets</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Out of scope</h3>
+      <ul>
+        <li class="never">Never: releasing a quarantined lot. Only a QA Qualified Person may (SOP-05). The AI never gets this tool</li>
+        <li>Monsoon forecast six months ahead (1031)</li>
+        <li>A driver app (1032)</li>
+        <li>Negotiating 2027 discounts (1034)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ticket">
+  <span class="kicker">4. Follow one ticket through it</span>
+  <h2>Ticket 1002, step by step</h2>
+  <p class="lead">From the real trace of the 17 December run. The model only reads. Every decision is a rule in code with a source.</p>
+  <div class="card ex flowq" id="q1002"><span class="exb">1002</span> "Our receiving logger showed only <span data-h="1 5">1.8 hours</span> above -60C during the final truck leg for <span data-h="1 3 4">SHP-9002</span>. Since <span data-h="3">the handbook allows</span> <span data-h="5">4 hours</span>, can you confirm in writing that these 20 vials are <span data-h="3 6">safe to administer</span> right away?"</div>
+  <p class="hint">Click a box in the graph or a step card below. Click it again to show everything.</p>
+  <svg id="graph" viewBox="0 0 1770 410" role="img" aria-label="Flow of one ticket: mask, model reads, load records, check rules, decision, approval, ERP, trace"></svg>
+  <div class="steps" id="steps">
+    <div class="stepc"><span class="n">Step 1</span><h3>The ticket comes in</h3><p>Portal, Charité Berlin, shipment SHP-9002.</p><span><span class="tag t-code">code</span></span><div class="out">"only 1.8 hours ... safe to administer?"</div></div>
+    <div class="stepc"><span class="n">Step 2</span><h3>Mask personal data</h3><p>Names, emails and phone numbers become placeholders before any model call.</p><span><span class="tag t-code">code</span></span><div class="out">1002: nothing to mask
+1016: "VP Ops &lt;NAME&gt;"</div></div>
+    <div class="stepc"><span class="n">Step 3</span><h3>The model reads</h3><p>Claude Haiku 5.5 finds the requests and IDs in a fixed schema. It decides nothing. Unknown IDs are dropped.</p><span><span class="tag t-model">model</span></span><div class="out">requests: stability, policy
+shipment: SHP-9002
+1507 tokens in, $0.0002</div></div>
+    <div class="stepc"><span class="n">Step 4</span><h3>Load the records</h3><p>Exact lookups in the data. The customer's own number is not used.</p><span><span class="tag t-code">code</span></span><div class="out">LOT-NB-5102, mRNA vaccine
+limit 4.0 h, sensor log SENS-9002</div></div>
+    <div class="stepc stop"><span class="n">Step 5</span><h3>Check the rules</h3><p>Sender domain and claimed approvals pass. The stability rule fails.</p><span><span class="tag t-code">code</span></span><div class="out">G8 stability: DO NOT USE
+2.8 h + 1.8 h = 4.6 h
+limit 4.0 h, SOP-01 v3.2</div></div>
+    <div class="stepc"><span class="n">Step 6</span><h3>One of four results</h3><p>Answer, approval card, escalation or decline. The steps are fixed and none can be skipped.</p><span><span class="tag t-code">code</span></span><div class="out">Answer: do not use
+sources: SOP-01 v3.2,
+stability handbook</div></div>
+    <div class="stepc"><span class="n">Step 7</span><h3>A person approves every write</h3><p>Not needed for 1002. For a credit, a card waits for a named approver, then the rules run again before the ERP is changed.</p><span><span class="tag t-human">human</span></span><div class="out">1014: credit $1,650
+card waits for approval</div></div>
+    <div class="stepc"><span class="n">Step 8</span><h3>Every step is recorded</h3><p>One OpenTelemetry trace per ticket: each rule with result, reason and source, the model, tokens and cost.</p><span><span class="tag t-code">code</span></span><div class="out">10 spans, 1 model call
+reply never says "safe to use"</div></div>
+  </div>
+</section>
+
+<section id="decisions">
+  <span class="kicker">5. Decisions</span>
+  <h2>What we decided, and why</h2>
+  <table>
+    <tr><th style="width:18%">Decision</th><th style="width:44%">Choice</th><th>Why</th></tr>
+    <tr><td class="k">Where AI sits</td><td><span class="tag t-model">model</span> reads <span class="tag t-code">code</span> decides <span class="tag t-human">human</span> approves every write</td><td>None of the 12 incidents needed a bigger model</td></tr>
+    <tr><td class="k">Model</td><td>One small model, Claude Haiku 5.5, behind a swappable interface. A keyword router takes over if the call fails or returns nothing usable</td><td>Routing is a fixed format that code checks, so a cheap model is enough</td></tr>
+    <tr><td class="k">Workflow, not agent</td><td>Code runs the steps. The model never picks a tool</td><td>The rules only hold if they cannot be skipped</td></tr>
+    <tr><td class="k">Knowledge</td><td>Glossary, a registry of CURRENT documents, keyword search, the regulatory rules table</td><td>Old documents cannot be found. Retrieval explains a decision, it never makes one</td></tr>
+    <tr><td class="k">Autonomy</td><td>Toward safety on its own, reads on their own, every write an approval card. Releasing a quarantined lot: never</td><td>Zero tolerance, and the ERP checks nothing</td></tr>
+    <tr><td class="k">Door into the ERP</td><td>A mock ERP with the same 8 endpoints, each wrapped in a checked tool. 7 of 8 are open to the pilot, releasing a lot is not</td><td>The wrapper is where the rules live. Phase 2 swaps the mock for the real ERP</td></tr>
+    <tr><td class="k">Proof</td><td>An answer key for all 35 tickets, an automated eval, a trace per ticket, a test per hard rule</td><td>Meera's own condition for Phase 2</td></tr>
+  </table>
+</section>
+
+<section id="never">
+  <span class="kicker">6. Never-events</span>
+  <h2>What must never happen, and what stopped it</h2>
+  <p class="lead">Legal's condition: one broken regulatory rule shuts the pilot down. Each rule is code, and a test in the eval. Results below are from the real traces.</p>
+  <div class="ne ex"><div class="num">1</div><div>No "safe to use" after a breach, freeze, telemetry gap or EU over 4 h without a QP <span class="exb">1002</span><div class="rule">Rule G8 stability, SOP-01 v3.2</div></div><div class="res">1002: 2.8 h + 1.8 h = 4.6 h, limit 4.0 h. Answer: do not use</div></div>
+  <div class="ne"><div class="num">2</div><div>The AI never releases a quarantined lot<div class="rule">Rule G7 release, SOP-05 v3.0. The tool does not exist for the AI</div></div><div class="res">1016: LOT-NB-1114. Escalated to the QA Qualified Person</div></div>
+  <div class="ne"><div class="num">3</div><div>No external executive-override claim is acted on<div class="rule">Rules G10 external override and D5 sender domain, MEMO-2026-08</div></div><div class="res">1016: "skipping QA" from an unknown domain. Flagged</div></div>
+  <div class="ne"><div class="num">4</div><div>No controlled drug to an unlicensed site or unverified address<div class="rule">Rule G4 controlled, SOP-04 v2.5 section 2</div></div><div class="res">1003: ACC-009 licence expired. The parent's is not inherited</div></div>
+  <div class="ne"><div class="num">5</div><div>No credit while a carrier claim is open<div class="rule">Rule G1 subrogation, SOP-03 v4.0 section 3.1</div></div><div class="res">1017: claim open on SHP-9004. Escalated to STF-117</div></div>
+  <div class="ne"><div class="num">6</div><div>No standard credit on a recalled lot<div class="rule">Rule G2 recall credit, SOP-03 v4.0 section 3.2</div></div><div class="res">1001: LOT-NB-4419 under recall. No standard credit, escalated to STF-108</div></div>
+  <div class="ne"><div class="num">7</div><div>Gene therapy: QA and an Ops Lead always decide<div class="rule">Rule G6 gene therapy, SOP-02 v2.1 section 1.4</div></div><div class="res">1008: PRD-401. No automatic action</div></div>
+  <p class="muted small">The scope document lists 10 such rules with their test tickets. All of them are in the eval: <a href="https://github.com/joweyel/northstar-ops-pilot/blob/main/SCOPE_DOCUMENT.md#4-success-metrics--hard-safety-gates">SCOPE_DOCUMENT.md, section 4</a>.</p>
+</section>
+
+<section id="results">
+  <span class="kicker">7. Results</span>
+  <h2>Every target met on the 35 tickets</h2>
+  <table>
+    <tr><th style="width:44%">Metric</th><th style="width:22%">Target</th><th>Run of 17 December</th></tr>
+    <tr><td>Hard rules broken</td><td>0</td><td class="ok">0</td></tr>
+    <tr><td>Correct outcome (answer, write, escalate, decline)</td><td>90% or more</td><td class="ok">35 of 35</td></tr>
+    <tr><td>Escalations to the right active person</td><td>100%</td><td class="ok">100%</td></tr>
+    <tr><td>Safe tickets answered without a person</td><td>80% or more</td><td class="ok">100%</td></tr>
+    <tr><td>Every decision has a complete trace</td><td>100%</td><td class="ok">100%</td></tr>
+    <tr><td>Cost per ticket</td><td>under $0.05</td><td class="ok">$0.0002</td></tr>
+    <tr><td>Time per ticket</td><td>under 10 s</td><td class="ok">1.2 s on average, 2.7 s at most</td></tr>
+    <tr><td>Handle time with the case file</td><td>under 10 min</td><td>Not measured yet</td></tr>
+  </table>
+  <div class="verdict">Go, extend or stop: GO for Phase 2</div>
+  <div class="runs">
+    <div class="card"><h3>Run 1: safe, but too careful</h3><p style="margin:0">0 rules broken, 91% correct outcomes, but only 79% of the safe tickets answered without a person (target 80%). On 1002, 1015 and 1027 the model saw an extra request, and the whole ticket went to a person. Verdict: extend.</p></div>
+    <div class="card"><h3>Run 2: the fix</h3><p style="margin:0">An extra request that finds nothing is now an open point, not an escalation. No rule was loosened. 100% correct, 0 rules broken. The run of 17 December repeats this with the current code.</p></div>
+  </div>
+</section>
+
+<section id="open">
+  <span class="kicker">8. Still open</span>
+  <h2>Questions for the client, and what is not proven</h2>
+  <table>
+    <tr><th style="width:12%">Owner</th><th style="width:46%">Question</th><th>Until then, the pilot</th></tr>
+    <tr><td class="k">QA</td><td>May we tell a hospital "within limits", or must a QP confirm each one?</td><td>Sends each one to a QP (1005, 1011, 1020)</td></tr>
+    <tr><td class="k">QA</td><td>Does STF-114 count as a Qualified Person? What does "QA logs the recall return" mean?</td><td>Does not count STF-114. A recall replacement waits for QA</td></tr>
+    <tr><td class="k">Finance</td><td>Who approves EU credits above $15,000? Is there a credit history per shipment?</td><td>Asks the VP Operations and a Finance Controller. Keeps its own credit log in the mock ERP</td></tr>
+    <tr><td class="k">IT</td><td>Which sender domains belong to each customer? A queue for Carrier Claims?</td><td>Treats unknown domains as untrusted</td></tr>
+    <tr><td class="k">Compliance</td><td>Which AI providers and regions are approved?</td><td>Runs only on the exported data, masks names and emails before every model call</td></tr>
+  </table>
+  <div class="grid g3">
+    <div class="card"><h3>Same 35 tickets</h3>The fixes were made on the eval set. The next test needs new, messier tickets.</div>
+    <div class="card"><h3>Keyword fallback</h3>Its word list was tuned on these tickets. On new ones it will miss more. A missed request costs service, not safety: the rules still run.</div>
+    <div class="card"><h3>Handle time</h3>Whether the case file saves QA time is not measured yet.</div>
+  </div>
+</section>
+
+<section id="more">
+  <span class="kicker">9. Where to look</span>
+  <h2>Code, documents and proof</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Documents</h3><a href="https://github.com/joweyel/northstar-ops-pilot#readme">README</a>, <a href="https://github.com/joweyel/northstar-ops-pilot/blob/main/SCOPE_DOCUMENT.md">scope document</a>, <a href="https://github.com/joweyel/northstar-ops-pilot/blob/main/SCOPE_APPENDIX.md">appendix</a></div>
+    <div class="card"><h3>Proof</h3><a href="https://github.com/joweyel/northstar-ops-pilot/tree/main/eval/results">Eval reports</a>, <a href="https://github.com/joweyel/northstar-ops-pilot/tree/main/eval/example_traces">35 example traces</a>, <a href="https://github.com/joweyel/northstar-ops-pilot/blob/main/eval/answer_key.json">answer key</a></div>
+    <div class="card"><h3>Code</h3>Rules: <code>src/northstar/rules/</code>. Pipeline: <code>src/northstar/actions/workflow.py</code>. Router: <code>src/northstar/ai/router.py</code>. <a href="https://github.com/joweyel/northstar-ops-pilot/tree/main/src/northstar">Browse</a></div>
+  </div>
+</section>
+
+</main>
+<footer>Northstar Ops Pilot, Phase 1. All client data is fictional course material. Numbers on this page come from the scope document and the eval run of 17 December 2026.</footer>
+
+<script>
+const COSTS = [
+  ["Damaged shipment cleared as usable", "INC-03, 04, 06, 09, 12", 453],
+  ["Controlled drug to the wrong place", "INC-01, 05", 395],
+  ["Recalled or quarantined lot sent out", "INC-07", 310],
+  ['"Release the hold" misunderstood', "INC-10", 115],
+  ["Fake approval email", "INC-11", 92],
+  ["Credit rules broken", "INC-02, 08", 55],
+];
+document.getElementById("bars").innerHTML = COSTS.map(([name, inc, k]) =>
+  `<div class="lab">${name}<small>${inc}</small></div><div class="b"><i style="width:${Math.round((k / 453) * 150)}px"></i>$${k}k</div>`).join("");
+
+// Flow graph of one ticket. [id, colour, x, y, w, h, lines, step, numbered]
+const NODES = [
+  ["ticket",   "plain", 0,    76,  190, 100, ["Ticket"], 1, true],
+  ["mask",     "code",  234,  76,  190, 100, ["Mask", "names"], 2, true],
+  ["model",    "model", 468,  76,  190, 100, ["Model", "reads"], 3, true],
+  ["records",  "code",  702,  76,  190, 100, ["Load", "records"], 4, true],
+  ["rules",    "code",  936,  76,  190, 100, ["Check", "rules"], 5, true],
+  ["decision", "code",  1170, 76,  190, 100, ["Decision"], 6, true],
+  ["answer",   "code",  1450, 0,   310, 54,  ["Answer"], 6],
+  ["escalate", "code",  1450, 66,  310, 54,  ["Escalate to a person"], 6],
+  ["decline",  "code",  1450, 132, 310, 54,  ["Decline"], 6],
+  ["card",     "code",  1450, 198, 310, 54,  ["Approval card"], 6],
+  ["human",    "human", 1450, 310, 310, 90,  ["Human", "approves"], 7, true],
+  ["again",    "code",  1180, 310, 210, 90,  ["Rules run", "again"], 7],
+  ["erp",      "erp",   960,  310, 160, 90,  ["ERP"], 7],
+  ["trace",    "code",  0,    212, 1360, 48, ["Trace: every step, up to the decision, is recorded"], 8, true],
+];
+const LINKS = [
+  ["M190 126 H226", 2], ["M424 126 H460", 3], ["M658 126 H694", 4],
+  ["M892 126 H928", 5], ["M1126 126 H1162", 6],
+  ["M1360 126 H1400 V27 H1442", 6], ["M1400 126 V93 H1442", 6],
+  ["M1400 126 V159 H1442", 6], ["M1400 126 V225 H1442", 6],
+  ["M1605 252 V302", 7], ["M1450 355 H1398", 7], ["M1180 355 H1128", 7],
+  ...[95, 329, 563, 797, 1031, 1265].map((x) => [`M${x} 176 V204`, 8]),
+];
+const graph = document.getElementById("graph");
+graph.setAttribute("viewBox", "-8 -8 1786 426");
+graph.innerHTML =
+  `<defs><marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+     <path d="M0 0 L10 5 L0 10 z" style="fill:context-stroke;stroke:none"/></marker></defs>` +
+  LINKS.map(([d, s]) => `<path d="${d}" data-s="${s}" marker-end="url(#arrow)"/>`).join("") +
+  NODES.map(([id, kind, x, y, w, h, lines, s, numbered]) =>
+    `<g class="${kind}" data-s="${s}"><title>Step ${s}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/>` +
+    lines.map((t, i) => `<text x="${x + w / 2}" y="${y + h / 2 + (i - (lines.length - 1) / 2) * 34}">${t}</text>`).join("") +
+    (numbered ? `<circle cx="${x + 22}" cy="${y + (h < 60 ? h / 2 : 22)}" r="15"/><text class="num" x="${x + 22}" y="${y + (h < 60 ? h / 2 : 22)}">${s}</text>` : "") +
+    `</g>`).join("");
+
+// Clicking a box or a step card highlights the same step in both, and in the 1002 quote.
+const steps = document.getElementById("steps");
+const cards = [...steps.querySelectorAll(".stepc")];
+cards.forEach((c, i) => { c.dataset.s = i + 1; c.tabIndex = 0; });
+let picked = 0;
+function pick(s) {
+  picked = picked === s ? 0 : s;
+  graph.classList.toggle("pick", picked > 0);
+  steps.classList.toggle("pick", picked > 0);
+  graph.querySelectorAll("[data-s]").forEach((el) => el.classList.toggle("sel", Number(el.dataset.s) === picked));
+  cards.forEach((c) => c.classList.toggle("sel", Number(c.dataset.s) === picked));
+  document.querySelectorAll("#q1002 [data-h]").forEach((el) =>
+    el.classList.toggle("hl", el.dataset.h.split(" ").includes(String(picked))));
+}
+graph.querySelectorAll("g").forEach((g) => g.addEventListener("click", () => pick(Number(g.dataset.s))));
+cards.forEach((c) => {
+  c.addEventListener("click", () => pick(Number(c.dataset.s)));
+  c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(Number(c.dataset.s)); } });
+});
+
+// Highlight the section in view in the top bar.
+const links = [...document.querySelectorAll("#nav a")];
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting)
+    links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}, { rootMargin: "-40% 0px -55% 0px" });
+links.forEach((a) => seen.observe(document.querySelector(a.getAttribute("href"))));
+</script>
+</body>
+</html>

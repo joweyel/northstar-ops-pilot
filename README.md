@@ -2,6 +2,8 @@
 
 > **Walkthrough video:** will be added here after submission. Until then, the [demo walkthrough](#demo-walkthrough) below shows the same flow with screenshots.
 
+> **Overview on one page:** [problem, scope, decisions, never-events and results](https://joweyel.github.io/northstar-ops-pilot/overview.html) (source: [`docs/overview.html`](./docs/overview.html)).
+
 Capstone for **AI Forward Deployed Engineering** (Vizuara on Maven). Client: Northstar BioLogistics, cold-chain pharmaceutical distribution. The original brief is in [`CLIENT_BRIEF.md`](./CLIENT_BRIEF.md), the assignment in [`ASSIGNMENT.md`](./ASSIGNMENT.md).
 
 ## The problem in one paragraph
